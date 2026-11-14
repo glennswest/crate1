@@ -51,8 +51,8 @@ box-finger corners instead; cut both, compare.
 
 ## Stick
 `stick.py` → `/Volumes/MASSO/crate1/` numbered in cut order:
-00 side_wall_a, 01 side_wall_b, 02 front_wall, 03 back_wall,
-04 bottom, 05 lid. Kills `._*` + dot_clean after copy.
+00 side_wall_a, 01 side_wall_b, 02 front_wall_grip,
+03 front_wall, 04 back_wall_grip, 05 back_wall, 06 bottom, 07 lid. Kills `._*` + dot_clean after copy.
 
 ## Work plan
 - [x] v0.1.0 generator: 6 parts, pre-flighted (extents in reach,

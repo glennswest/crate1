@@ -47,7 +47,7 @@ The end walls butt BETWEEN the side walls. Per corner, 3 tenons
    both directions, check diagonals, drive the 8 lock screws.
 5. Sand the tenon ends flush on the outer faces.
 6. Slide the lid in from the front: it rides the side grooves over
-   the front wall's top edge. Finger-pull slot removes it; one
+   the front wall's top edge. The blind finger-pull scoop slides it out; one
    optional screw through the lid dimple into the front wall top
    edge locks it for transport.
 
