@@ -17,3 +17,7 @@
   start + end park verified.
 
 ## [Unreleased]
+
+### 2026-11-14
+- **docs:** docs/ASSEMBLY.md - cut order, tenon joinery, assembly
+  sequence, stacking
