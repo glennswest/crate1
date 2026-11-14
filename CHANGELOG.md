@@ -1,5 +1,19 @@
 # Changelog
 
+## [v0.5.0] — 2026-11-14
+
+### Added
+- **feat:** Full-sheet two-sided route (owner: "short run, long run,
+  done") — `sheet_short_run.nc` (future bottom face up) bores the
+  two d8 flip pins thru + 6 into the spoilboard (sockets
+  self-align) and cuts the end-wall grips mirrored; flip the panel
+  left-right onto the pins; `sheet_long_run.nc` cuts all features
+  then all outlines on tabs. Pins are the registration (panel edges
+  don't matter; pins flush or below the top). Saw-cut blanks +
+  per-part files stay as the fallback. sheet_layout.svg now draws
+  the parts in place with the pin positions. Stick adds
+  10_sheet_short_run + 11_sheet_long_run. `PARAMS["sheet"]["pins"]`.
+
 ## [v0.4.0] — 2026-11-14
 
 ### Added

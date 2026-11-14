@@ -13,7 +13,8 @@ src = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 NUM = {"side_wall_a": "00", "side_wall_b": "01",
        "front_wall_grip": "02", "front_wall": "03",
        "back_wall_grip": "04", "back_wall": "05",
-       "bottom": "06", "lid": "07"}
+       "bottom": "06", "lid": "07",
+       "sheet_short_run": "10", "sheet_long_run": "11"}
 if not os.path.isdir(STICK):
     sys.exit("MASSO stick not mounted")
 d = os.path.join(STICK, SUB)

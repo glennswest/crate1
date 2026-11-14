@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 
 PARAMS = {
     "t": 13.0,              # measured primed-panel thickness
@@ -71,7 +71,13 @@ PARAMS = {
                    "depth": 2.8},
     # 48x48 panel saw-cut layout (output/sheet_layout.svg): blanks =
     # part + margin each way, kerf between saw cuts
-    "sheet": {"w": 1219.2, "h": 1219.2, "margin": 8.0, "kerf": 3.0},
+    "sheet": {"w": 1219.2, "h": 1219.2, "margin": 8.0, "kerf": 3.0,
+              # d8 flip pins: bored thru + socket into the
+              # spoilboard by the SHORT RUN; symmetric about the
+              # sheet centerline so the left-right flip lands on
+              # them. Pins must sit flush or below the panel top.
+              "pins": {"d": 8.0, "x_off": 200.0, "y": 1120.0,
+                       "socket": 6.0}},
     "engrave_d": 0.5,       # Kreg centerline ticks
     "gcode": {"tool_d": 6.35, "feed": 1800.0, "plunge": 500.0,
               "engrave_feed": 1200.0, "rpm": 18000, "stepdown": 4.0,
@@ -83,6 +89,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
 # end-of-file park: mid-X at the FRONT at full height (the owner's
 # machine park, spindle within reach)
 PARK = ["G53 Z0", "G53 X610.000 Y30.000"]
+PARTS = {}   # every written part, for the sheet files
 COLORS = {"CUT": "#000000", "POCKET": "#1f6fd0", "BLIND": "#e07b00",
           "THRU": "#c0169c", "ENGRAVE": "#1a8a3c", "MARK": "#9a9a9a"}
 
@@ -327,6 +334,7 @@ class Part:
         return "\n".join(C["L"]) + "\n"
 
     def write(self):
+        PARTS[self.name] = self
         with open(os.path.join(OUT, self.name + ".svg"), "w") as f:
             f.write(self.svg())
         with open(os.path.join(OUT, self.name + ".nc"), "w") as f:
@@ -618,9 +626,10 @@ def build():
     print(f"hardware: 12 Kreg tenons {tn['t']:.0f}x{tn['w']:.0f} "
           f"(edge plunge = len - {t:.0f}), 8 lock screws, glue")
 
-    sheet_layout(((("lid", lw, ll), ("bottom", bw, bd)),
+    pos = sheet_layout(((("lid", lw, ll), ("bottom", bw, bd)),
                   (("side_wall_a", D, H), ("side_wall_b", D, H),
                    ("front_wall", iw, fw_h), ("back_wall", iw, bw_h))))
+    sheet_files(pos)
 
 
 def sheet_layout(cols):
@@ -662,6 +671,17 @@ def sheet_layout(cols):
              f'{rip + kf / 2:.0f}. Blanks include {mg:.0f} margin '
              f'per side; kerf {kf:.0f}. Saw the blanks, then run '
              f'the numbered .nc per blank.</text>')
+    for nm, bwx, bhy, x, yy in place:
+        if nm in PARTS:
+            L += PARTS[nm].svg_elems(x + mg, yy + mg)
+    pn = sh["pins"]
+    for px in (pn["x_off"], W - pn["x_off"]):
+        L.append(f'<circle cx="{px}" cy="{pn["y"]}" r="{pn["d"] / 2}" '
+                 f'fill="none" stroke="#c0169c" stroke-width="1.2"/>')
+    L.append(f'<text x="{pn["x_off"] + 12}" y="{pn["y"] + 5}" '
+             f'font-size="16" fill="#c0169c">d8 flip pins - short '
+             f'run bores thru + {pn["socket"]:.0f} into the '
+             f'spoilboard</text>')
     L.append("</svg>")
     with open(os.path.join(OUT, "sheet_layout.svg"), "w") as f:
         f.write("\n".join(L) + "\n")
@@ -669,6 +689,69 @@ def sheet_layout(cols):
     tall = max(p[4] + p[2] for p in place)
     print(f"sheet layout -> output/sheet_layout.svg "
           f"(uses {used:.0f} x {tall:.0f} of {W:.0f} sq)")
+    return {nm: (x + mg, yy + mg) for nm, bwx, bhy, x, yy in place}
+
+def sheet_files(pos):
+    """Two-sided full-panel route (the owner's: short run, long run,
+    done): the SHORT RUN, with the future bottom face up, bores the
+    two d8 flip pins (through the panel and on into the spoilboard,
+    so the sockets self-align) and cuts the end-wall grips at
+    mirrored positions. Flip the panel left-right onto the pins and
+    the LONG RUN cuts everything else. The pins are the registration
+    - the panel edges don't matter."""
+    P = PARAMS
+    G, sh, t = P["gcode"], P["sheet"], P["t"]
+    SW, pn, hg = sh["w"], sh["pins"], P["hand_grip"]
+
+    C = _nc_ctx("sheet_short_run",
+                "SHORT RUN - full 48x48 panel, future BOTTOM face "
+                "up: d8 flip-pin bores thru + spoilboard socket, "
+                "then the end wall grips mirrored. Flip left-right "
+                "onto the pins and run the long run.")
+    L, rapid, up = C["L"], C["rapid"], C["up"]
+    ro = (pn["d"] - G["tool_d"]) / 2.0
+    zf = -(t + pn["socket"])
+    for px in (pn["x_off"], SW - pn["x_off"]):
+        rapid(px - ro, pn["y"])
+        z = 0.0
+        while z > zf + 1e-6:
+            z = max(zf, z - 2.0)
+            L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
+            L.append(f"G2 X{px - ro:.3f} Y{pn['y']:.3f} I{ro:.3f} "
+                     f"J0.000 F{G['feed']:.0f}")
+        up()
+    g = Part("sheet_grips", "", SW, sh["h"], outline=False)
+    for nm in ("front_wall", "back_wall"):
+        wall, (ox, oy) = PARTS[nm], pos[nm]
+        cx = SW - (ox + wall.w / 2.0)
+        cy = oy + hg["center_z"] - P["foot_h"]
+        g.pocket(cx - hg["w"] / 2, cy - hg["h"] / 2,
+                 cx + hg["w"] / 2, cy + hg["h"] / 2, hg["depth"],
+                 f"{nm} grip, mirrored (far side)")
+    g.nc_features(C)
+    C["L"] += ["M5"] + PARK + ["M30"]
+    with open(os.path.join(OUT, "sheet_short_run.nc"), "w") as f:
+        f.write("\n".join(C["L"]) + "\n")
+
+    C = _nc_ctx("sheet_long_run",
+                "LONG RUN - panel flipped left-right onto the d8 "
+                "pins, cut face up: all part features first, then "
+                "all outlines with snap-out tabs. Pins stay in; "
+                "brad the waste zones after the flip.")
+    order = ("lid", "bottom", "side_wall_a", "side_wall_b",
+             "front_wall", "back_wall")
+    for nm in order:
+        C["L"].append(f"(==== {nm} features ====)")
+        PARTS[nm].nc_features(C, *pos[nm])
+    for nm in order:
+        C["L"].append(f"(==== {nm} outline ====)")
+        PARTS[nm].nc_outline(C, *pos[nm])
+    C["L"] += ["M5"] + PARK + ["M30"]
+    with open(os.path.join(OUT, "sheet_long_run.nc"), "w") as f:
+        f.write("\n".join(C["L"]) + "\n")
+    print("sheet route -> sheet_short_run.nc + sheet_long_run.nc "
+          "(flip left-right onto the d8 pins between runs)")
+
 
 
 if __name__ == "__main__":

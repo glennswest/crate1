@@ -5,6 +5,8 @@ pocket/groove, magenta = through window/bore, orange = screw dimple,
 green = engraved line, grey dashed = reference mark).
 
 ## Cut order (stick: /Volumes/MASSO/crate1/)
+10 sheet_short_run + 11 sheet_long_run = the full-sheet route
+(see Sheet routes below). Per-blank files:
 00 side_wall_a → 01 side_wall_b → 02 front_wall_grip →
 03 front_wall → 04 back_wall_grip → 05 back_wall → 06 bottom →
 07 lid. The *_grip files are OUTER-FACE-UP pre-ops: run the grip
@@ -19,8 +21,25 @@ side-wall blanks, keep that lane clear too.
 (grooves live on the inner face; the lid groove exits the front).
 Cut one of each, never A twice.
 
-## Sheet layout
-One 48 x 48 in panel yields the whole crate: `output/sheet_layout.svg` shows the saw diagram - rip at 358, crosscut the left strip into lid + bottom blanks, crosscut the right piece into the four wall strips. Blanks include 8 mm margin per side (kerf 3). Everything cuts ONE-SIDED except the two end-wall blanks (grip pre-op, then the left-right flip).
+## Sheet routes (one 48 x 48 panel = one crate)
+`output/sheet_layout.svg` is the map (parts drawn in place, pin
+positions marked). Two ways to cut it:
+
+**Full-sheet route — short run, long run, done (preferred):**
+1. Panel on the machine, future BOTTOM face up, XY0 = lower-left.
+   Run `10_sheet_short_run`: bores the two d8 flip pins (through the
+   panel AND 6 into the spoilboard, so the sockets self-align) and
+   cuts both end-wall grips at mirrored positions. Brad the corners.
+2. Pull the brads, drop d8 pins into the sockets, flip the panel
+   LEFT-RIGHT onto them (pins flush or below the panel top). The
+   pins are the registration - panel edges don't matter.
+3. Brad the waste zones, run `11_sheet_long_run`: every feature,
+   then every outline on snap-out tabs. Done - snap out the parts.
+
+**Blank route (fallback):** saw the panel into blanks per the
+diagram (rip at 358, then crosscut; blanks = part + 8 mm per side,
+kerf 3) and run files 00-07 per blank - one-sided except the two
+end-wall grip pre-op flips.
 
 ## Joinery: Kreg EDGE loose tenons
 The end walls butt BETWEEN the side walls. Per corner, 3 tenons

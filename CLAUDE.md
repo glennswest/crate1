@@ -9,7 +9,7 @@ cheap stock. Sibling repo **crate2** is the identical crate with CNC
 box-finger corners instead; cut both, compare.
 
 ## Version
-- Current: **0.4.0**
+- Current: **0.5.0**
 - Version locations: this file, `CHANGELOG.md`, `generate.py` (`VERSION`)
 
 ## Owner constraints
@@ -63,7 +63,7 @@ box-finger corners instead; cut both, compare.
 ## Stick
 `stick.py` → `/Volumes/MASSO/crate1/` numbered in cut order:
 00 side_wall_a, 01 side_wall_b, 02 front_wall_grip,
-03 front_wall, 04 back_wall_grip, 05 back_wall, 06 bottom, 07 lid. Kills `._*` + dot_clean after copy.
+03 front_wall, 04 back_wall_grip, 05 back_wall, 06 bottom, 07 lid, 10 sheet_short_run, 11 sheet_long_run. Kills `._*` + dot_clean after copy.
 
 ## Work plan
 - [x] v0.1.0 generator: 6 parts, pre-flighted (extents in reach,

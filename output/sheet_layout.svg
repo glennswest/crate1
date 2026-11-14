@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -25 1269.2 1304.2" width="951.9000000000001" height="978.1500000000001">
-<title>sheet_layout - crate v0.4.0</title>
+<title>sheet_layout - crate v0.5.0</title>
 <rect x="0" y="0" width="1219.2" height="1219.2" fill="none" stroke="#000" stroke-width="1.5"/>
 <line x1="358.3" y1="0" x2="358.3" y2="1219.2" stroke="#c0169c" stroke-width="0.8" stroke-dasharray="8,5"/>
 <rect x="0.0" y="0.0" width="356.8" height="510.5" fill="#1f6fd0" fill-opacity="0.12" stroke="#1f6fd0" stroke-width="0.8"/>
@@ -15,4 +15,274 @@
 <rect x="359.8" y="499.0" width="345.6" height="166.5" fill="#1f6fd0" fill-opacity="0.12" stroke="#1f6fd0" stroke-width="0.8"/>
 <text x="367.8" y="519.0" font-size="16" fill="#222">back_wall  346 x 166 blank</text>
 <text x="0" y="1249.2" font-size="16" fill="#555">48 x 48 in panel (1219 sq). Dashed = first rip at 358. Blanks include 8 margin per side; kerf 3. Saw the blanks, then run the numbered .nc per blank.</text>
+<g transform="translate(8.0,8.0)">
+<path d="M 0.00 0.00 L 340.80 0.00 L 340.80 489.50 L 335.80 494.50 L 5.00 494.50 L 0.00 489.50 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
+<rect x="140.4" y="22.5" width="60.0" height="25.0" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>finger pull scoop, blind - slide the lid by its rear wall</title></rect>
+<circle cx="170.4" cy="6.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>optional retention screw - down into the front wall top edge</title></circle>
+<line x1="0" y1="0" x2="340.8" y2="0" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>FRONT edge (slides in this end first)</title></line>
+<text x="0" y="504.5" font-size="5" fill="#555">lid 341x494 - crate1 v0.5.0</text>
+</g>
+<g transform="translate(8.0,521.5)">
+<path d="M 0.00 0.00 L 340.60 0.00 L 340.60 493.00 L 0.00 493.00 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
+<rect x="25.400000000000013" y="17.6" width="37.8" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="59.6" width="37.8" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="101.6" width="37.8" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="143.6" width="37.8" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="185.6" width="37.8" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="227.6" width="37.8" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="269.6" width="37.8" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="311.6" width="37.8" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="353.6" width="37.8" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="395.6" width="37.8" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="437.6" width="37.8" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="17.6" width="37.80000000000001" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="59.6" width="37.80000000000001" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="101.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="143.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="185.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="227.6" width="37.80000000000001" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="269.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="311.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="353.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="395.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="437.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="17.6" width="37.80000000000001" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="59.6" width="37.80000000000001" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="101.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="143.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="185.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="227.6" width="37.80000000000001" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="269.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="311.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="353.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="395.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="437.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="17.6" width="37.80000000000001" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="59.6" width="37.80000000000001" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="101.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="143.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="185.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="227.6" width="37.80000000000001" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="269.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="311.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="353.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="395.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="437.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="17.6" width="37.80000000000001" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="59.6" width="37.80000000000001" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="101.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="143.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="185.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="227.6" width="37.80000000000001" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="269.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="311.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="353.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="395.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="437.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="17.6" width="37.79999999999998" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="59.6" width="37.79999999999998" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="101.6" width="37.79999999999998" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="143.6" width="37.79999999999998" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="185.6" width="37.79999999999998" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="227.6" width="37.79999999999998" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="269.6" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="311.6" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="353.6" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="395.6" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="437.6" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="17.6" width="37.799999999999955" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="59.6" width="37.799999999999955" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="101.6" width="37.799999999999955" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="143.6" width="37.799999999999955" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="185.6" width="37.799999999999955" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="227.6" width="37.799999999999955" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="269.6" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="311.6" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="353.6" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="395.6" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="437.6" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<circle cx="23.30000000000001" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<text x="23.30000000000001" y="8" font-size="5" fill="#555">gridfinity 7x11 @ 42 - sockets 37.8 sq x 2.8 deep</text>
+<text x="0" y="503.0" font-size="5" fill="#555">bottom 341x493 - crate1 v0.5.0</text>
+</g>
+<g transform="translate(367.8,8.0)">
+<path d="M 0.00 8.00 L 70.00 8.00 L 70.00 0.00 L 130.00 0.00 L 130.00 8.00 L 378.00 8.00 L 378.00 0.00 L 438.00 0.00 L 438.00 8.00 L 508.00 8.00 L 508.00 158.50 L 438.50 158.50 L 438.50 150.50 L 377.50 150.50 L 377.50 158.50 L 130.50 158.50 L 130.50 150.50 L 69.50 150.50 L 69.50 158.50 L 0.00 158.50 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
+<rect x="0" y="8.0" width="13.5" height="125.0" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>primer skim - front wall butt face glue band</title></rect>
+<rect x="494.5" y="8.0" width="13.5" height="150.5" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>primer skim - back wall butt face glue band</title></rect>
+<rect x="7.0" y="12.0" width="494.0" height="13.5" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>bottom panel groove, stopped both ends</title></rect>
+<rect x="-8.0" y="133.0" width="503.0" height="13.5" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>lid groove - OPEN at the front edge, stopped at the back wall inner face</title></rect>
+<rect x="2.4000000000000004" y="28.9" width="8.2" height="22.200000000000003" fill="#c0169c" fill-opacity="0.25" stroke="#c0169c" stroke-width="0.4"><title>Kreg loose-tenon slot, THROUGH - tenon into the end wall edge, end flush outside</title></rect>
+<rect x="2.4000000000000004" y="63.85" width="8.2" height="22.199999999999996" fill="#c0169c" fill-opacity="0.25" stroke="#c0169c" stroke-width="0.4"><title>Kreg loose-tenon slot, THROUGH - tenon into the end wall edge, end flush outside</title></rect>
+<rect x="2.4000000000000004" y="98.80000000000001" width="8.2" height="22.19999999999999" fill="#c0169c" fill-opacity="0.25" stroke="#c0169c" stroke-width="0.4"><title>Kreg loose-tenon slot, THROUGH - tenon into the end wall edge, end flush outside</title></rect>
+<rect x="497.4" y="28.9" width="8.200000000000045" height="22.200000000000003" fill="#c0169c" fill-opacity="0.25" stroke="#c0169c" stroke-width="0.4"><title>Kreg loose-tenon slot, THROUGH - tenon into the end wall edge, end flush outside</title></rect>
+<rect x="497.4" y="77.35000000000001" width="8.200000000000045" height="22.19999999999999" fill="#c0169c" fill-opacity="0.25" stroke="#c0169c" stroke-width="0.4"><title>Kreg loose-tenon slot, THROUGH - tenon into the end wall edge, end flush outside</title></rect>
+<rect x="497.4" y="125.80000000000001" width="8.200000000000045" height="22.19999999999999" fill="#c0169c" fill-opacity="0.25" stroke="#c0169c" stroke-width="0.4"><title>Kreg loose-tenon slot, THROUGH - tenon into the end wall edge, end flush outside</title></rect>
+<circle cx="6.5" cy="57.475" r="3.0" fill="none" stroke="#c0169c" stroke-width="0.7"><title>lock screw clearance d6 into the end wall edge</title></circle>
+<circle cx="6.5" cy="92.42500000000001" r="3.0" fill="none" stroke="#c0169c" stroke-width="0.7"><title>lock screw clearance d6 into the end wall edge</title></circle>
+<circle cx="501.5" cy="64.225" r="3.0" fill="none" stroke="#c0169c" stroke-width="0.7"><title>lock screw clearance d6 into the end wall edge</title></circle>
+<circle cx="501.5" cy="112.67500000000001" r="3.0" fill="none" stroke="#c0169c" stroke-width="0.7"><title>lock screw clearance d6 into the end wall edge</title></circle>
+<circle cx="71.75425" cy="152.75425" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<circle cx="128.24575" cy="152.75425" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<circle cx="379.75425" cy="152.75425" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<circle cx="436.24575" cy="152.75425" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<circle cx="67.74575" cy="5.74575" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<circle cx="132.25425" cy="5.74575" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<circle cx="375.74575" cy="5.74575" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<circle cx="440.25425" cy="5.74575" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<line x1="0" y1="133.0" x2="0" y2="146.5" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>lid slides IN here</title></line>
+<text x="150" y="133.5" font-size="5" fill="#555">INNER face up - grooves on this face</text>
+<text x="0" y="168.5" font-size="5" fill="#555">side_wall_a 508x158 - crate1 v0.5.0</text>
+</g>
+<g transform="translate(367.8,185.5)">
+<path d="M 508.00 158.50 L 438.50 158.50 L 438.50 150.50 L 377.50 150.50 L 377.50 158.50 L 130.50 158.50 L 130.50 150.50 L 69.50 150.50 L 69.50 158.50 L 0.00 158.50 L 0.00 8.00 L 70.00 8.00 L 70.00 0.00 L 130.00 0.00 L 130.00 8.00 L 378.00 8.00 L 378.00 0.00 L 438.00 0.00 L 438.00 8.00 L 508.00 8.00 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
+<rect x="494.5" y="8.0" width="13.5" height="125.0" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>primer skim - front wall butt face glue band</title></rect>
+<rect x="0.0" y="8.0" width="13.5" height="150.5" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>primer skim - back wall butt face glue band</title></rect>
+<rect x="7.0" y="12.0" width="494.0" height="13.5" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>bottom panel groove, stopped both ends</title></rect>
+<rect x="13.0" y="133.0" width="503.0" height="13.5" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>lid groove - OPEN at the front edge, stopped at the back wall inner face</title></rect>
+<rect x="497.4" y="28.9" width="8.200000000000045" height="22.200000000000003" fill="#c0169c" fill-opacity="0.25" stroke="#c0169c" stroke-width="0.4"><title>Kreg loose-tenon slot, THROUGH - tenon into the end wall edge, end flush outside</title></rect>
+<rect x="497.4" y="63.85" width="8.200000000000045" height="22.199999999999996" fill="#c0169c" fill-opacity="0.25" stroke="#c0169c" stroke-width="0.4"><title>Kreg loose-tenon slot, THROUGH - tenon into the end wall edge, end flush outside</title></rect>
+<rect x="497.4" y="98.80000000000001" width="8.200000000000045" height="22.19999999999999" fill="#c0169c" fill-opacity="0.25" stroke="#c0169c" stroke-width="0.4"><title>Kreg loose-tenon slot, THROUGH - tenon into the end wall edge, end flush outside</title></rect>
+<rect x="2.3999999999999773" y="28.9" width="8.200000000000045" height="22.200000000000003" fill="#c0169c" fill-opacity="0.25" stroke="#c0169c" stroke-width="0.4"><title>Kreg loose-tenon slot, THROUGH - tenon into the end wall edge, end flush outside</title></rect>
+<rect x="2.3999999999999773" y="77.35000000000001" width="8.200000000000045" height="22.19999999999999" fill="#c0169c" fill-opacity="0.25" stroke="#c0169c" stroke-width="0.4"><title>Kreg loose-tenon slot, THROUGH - tenon into the end wall edge, end flush outside</title></rect>
+<rect x="2.3999999999999773" y="125.80000000000001" width="8.200000000000045" height="22.19999999999999" fill="#c0169c" fill-opacity="0.25" stroke="#c0169c" stroke-width="0.4"><title>Kreg loose-tenon slot, THROUGH - tenon into the end wall edge, end flush outside</title></rect>
+<circle cx="501.5" cy="57.475" r="3.0" fill="none" stroke="#c0169c" stroke-width="0.7"><title>lock screw clearance d6 into the end wall edge</title></circle>
+<circle cx="501.5" cy="92.42500000000001" r="3.0" fill="none" stroke="#c0169c" stroke-width="0.7"><title>lock screw clearance d6 into the end wall edge</title></circle>
+<circle cx="6.5" cy="64.225" r="3.0" fill="none" stroke="#c0169c" stroke-width="0.7"><title>lock screw clearance d6 into the end wall edge</title></circle>
+<circle cx="6.5" cy="112.67500000000001" r="3.0" fill="none" stroke="#c0169c" stroke-width="0.7"><title>lock screw clearance d6 into the end wall edge</title></circle>
+<circle cx="436.24575" cy="152.75425" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<circle cx="379.75425" cy="152.75425" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<circle cx="128.24575" cy="152.75425" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<circle cx="71.75425000000001" cy="152.75425" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<circle cx="440.25425" cy="5.74575" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<circle cx="375.74575" cy="5.74575" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<circle cx="132.25425" cy="5.74575" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<circle cx="67.74574999999999" cy="5.74575" r="3.18" fill="none" stroke="#c0169c" stroke-width="0.4" stroke-dasharray="1.5,1.5"><title>corner relief</title></circle>
+<line x1="508.0" y1="133.0" x2="508.0" y2="146.5" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>lid slides IN here</title></line>
+<text x="278.0" y="133.5" font-size="5" fill="#555">INNER face up - grooves on this face</text>
+<text x="0" y="168.5" font-size="5" fill="#555">side_wall_b 508x158 - crate1 v0.5.0</text>
+</g>
+<g transform="translate(367.8,363.0)">
+<path d="M 0.00 0.00 L 329.60 0.00 L 329.60 125.00 L 0.00 125.00 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
+<rect x="-8.0" y="4.0" width="345.6" height="13.5" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>bottom panel groove, open both ends (exits hidden in the corner joints)</title></rect>
+<path d="M 0.00 32.00 L 15.00 32.00" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
+<path d="M 314.60 32.00 L 329.60 32.00" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
+<path d="M 0.00 66.95 L 15.00 66.95" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
+<path d="M 314.60 66.95 L 329.60 66.95" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
+<path d="M 0.00 101.90 L 15.00 101.90" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
+<path d="M 314.60 101.90 L 329.60 101.90" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
+<circle cx="164.8" cy="62.0" r="20.0" fill="none" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>blind hand grip on the OUTER face - cut by the _grip pre-op, not this file</title></circle>
+<text x="20" y="115.0" font-size="5" fill="#555">Kreg EDGE: plunge the end edges at the engraved ticks - mortise depth = tenon len - 13</text>
+<text x="0" y="135.0" font-size="5" fill="#555">front_wall 330x125 - crate1 v0.5.0</text>
+</g>
+<g transform="translate(367.8,507.0)">
+<path d="M 0.00 0.00 L 329.60 0.00 L 329.60 150.50 L 0.00 150.50 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
+<rect x="-8.0" y="4.0" width="345.6" height="13.5" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>bottom panel groove, open both ends (exits hidden in the corner joints)</title></rect>
+<path d="M 0.00 32.00 L 15.00 32.00" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
+<path d="M 314.60 32.00 L 329.60 32.00" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
+<path d="M 0.00 80.45 L 15.00 80.45" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
+<path d="M 314.60 80.45 L 329.60 80.45" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
+<path d="M 0.00 128.90 L 15.00 128.90" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
+<path d="M 314.60 128.90 L 329.60 128.90" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
+<circle cx="164.8" cy="62.0" r="20.0" fill="none" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>blind hand grip on the OUTER face - cut by the _grip pre-op, not this file</title></circle>
+<text x="20" y="140.5" font-size="5" fill="#555">Kreg EDGE: plunge the end edges at the engraved ticks - mortise depth = tenon len - 13</text>
+<text x="0" y="160.5" font-size="5" fill="#555">back_wall 330x150 - crate1 v0.5.0</text>
+</g>
+<circle cx="200.0" cy="1120.0" r="4.0" fill="none" stroke="#c0169c" stroke-width="1.2"/>
+<circle cx="1019.2" cy="1120.0" r="4.0" fill="none" stroke="#c0169c" stroke-width="1.2"/>
+<text x="212.0" y="1125.0" font-size="16" fill="#c0169c">d8 flip pins - short run bores thru + 6 into the spoilboard</text>
 </svg>
