@@ -36,8 +36,22 @@ The end walls butt BETWEEN the side walls. Per corner, 3 tenons
   tenons; GRK #8 into the end-wall edge. Dry-build rule: tenons
   align, screws lock, glue makes it permanent.
 
+## Glue prep — strip the primer on the glue surfaces
+PVA doesn't bond to primer; a glued joint on primed stock is only as
+strong as the primer's grip on the panel. The tenons, slots and Kreg
+mortises are all freshly machined bare wood, so the primary joint is
+fine as cut. The primed surface in the joint is the **butt face**:
+end-wall edge (bare) against side-wall inner face (primed). The lock
+screws carry that interface mechanically, but for the glue there to
+count — and for a fair A/B against crate2 — sand the 13 mm band at
+each end of both side walls' INNER faces with 80-grit to bare wood.
+Stay inside the band (it hides inside the joint). Do NOT sand the
+lid/bottom groove walls (dry-fit panels) or anything outside the
+joint — the remaining primer is the finish coat.
+
 ## Assembly sequence
-1. Dry-fit everything first — no glue.
+1. Dry-fit everything first — no glue. Then sand the glue bands to
+   bare wood (see Glue prep above).
 2. Lay side_wall_a inner-face-up. Glue + insert tenons into the
    front and back wall edge mortises, drop the walls onto A's slots
    (tenons pass through; tap flush from outside).

@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### 2026-11-14
+- **docs:** Glue prep — strip the primer on the glue surfaces (owner
+  question): sand the 13 mm butt-face bands on the side walls' inner
+  faces to bare wood before glue-up; PVA doesn't bond to primer.
+  Tenons/slots/mortises are machined bare and need nothing. Groove
+  walls stay primed (dry-fit panels). Added to ASSEMBLY.md and the
+  published guide.
+
 ## [v0.2.0] — 2026-11-14
 
 ### Changed
