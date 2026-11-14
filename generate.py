@@ -1,0 +1,547 @@
+#!/usr/bin/env python3
+"""crate1 - stackable crate with a slide-in lid, from 13 mm primed
+panels - and the Kreg EDGE loose-tenon integration test.
+
+A 14 x 20 in OUTSIDE footprint crate, 4.25 in (108 mm) usable inside:
+  - SLIDE-IN LID: 6-deep grooves in the side wall inner faces, open
+    at the front; the front wall stops at the groove bottom so the
+    lid slides in over it. Finger-pull slot + optional retention
+    screw dimple into the front wall top edge.
+  - STACKABLE: each side wall carries 2 feet on its bottom edge and
+    2 matching notches on its top edge - the crate above registers
+    positively. The notch floor sits 4 above the lid groove so the
+    lid stays captured under a stacked crate. Stack pitch 150.5.
+  - KREG EDGE CORNERS (the owner's loose-tenon joiner - thetable's
+    rail->wall joint, tried here on cheap stock): the end walls butt
+    between the side walls; the CNC cuts THROUGH slots in the side
+    walls (13 stock cannot hide a face mortise - the tenon end shows
+    flush outside, paint it or call it a detail) and ENGRAVES tick
+    lines on the end wall faces where the Kreg plunges the edge
+    mortises. Set the edge plunge to (tenon length - 13) or trim the
+    tenons. Lock screws between the tenons (dry-build rule: tenons
+    align, screws lock, glue makes it permanent).
+  - bottom panel floats in stopped grooves (no exit holes).
+
+Pure Python 3, no deps. Per-part SVG + MASSO .nc, single d6.35 end
+mill, Z0 = stock top, snap-out tabs, SAFE START (G53 Z0 -> XY -> Z),
+machine-top end park. All dimensions mm. Conventions follow
+glennswest/thetable + benchbox.
+"""
+import math
+import os
+
+VERSION = "0.1.0"
+
+PARAMS = {
+    "t": 13.0,              # measured primed-panel thickness
+    # OUTSIDE footprint: 14 x 20 in. (Meant inside? Set these to
+    # inside + 2*t and regenerate.)
+    "crate": {"w": 355.6, "d": 508.0},
+    "inside_h": 108.0,      # usable: bottom panel top -> lid underside
+    "groove_d": 6.0,        # panel/lid grooves into the wall faces
+    "fit": 0.5,             # groove width over t; top notch over foot
+    "slide": 0.8,           # lid width clearance across its grooves
+    "panel_clear": 1.0,     # bottom panel undersize (both dims)
+    "foot_h": 8.0,          # stacking feet height = top notch depth
+    "bot_clear": 4.0,       # bottom panel underside above the bottom line
+    "rim": 12.0,            # wall top above the lid groove top
+    "foot_w": 60.0,
+    "foot_from_end": 100.0,  # foot/notch centers from each wall end
+    # Kreg EDGE loose tenons through the side walls into the end wall
+    # edges. slot = t x w + fit each way; tenon end flush OUTSIDE.
+    "tenon": {"t": 8.0, "w": 22.0, "fit": 0.2, "len": 38.0},
+    "hand_slot": {"on": True, "w": 100.0, "h": 30.0,
+                  "center_z": 70.0},   # center height above the feet
+    "pull": {"w": 60.0, "h": 25.0, "from_front": 35.0},
+    "engrave_d": 0.5,       # Kreg centerline ticks
+    "gcode": {"tool_d": 6.35, "feed": 1800.0, "plunge": 500.0,
+              "engrave_feed": 1200.0, "rpm": 18000, "stepdown": 4.0,
+              "stepover": 2.4, "safe_z": 6.0, "overcut": 0.2,
+              "tab_h": 3.0, "tab_w": 8.0},
+}
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
+# end-of-file park: mid-X at the FRONT at full height (the owner's
+# machine park, spindle within reach)
+PARK = ["G53 Z0", "G53 X610.000 Y30.000"]
+COLORS = {"CUT": "#000000", "POCKET": "#1f6fd0", "BLIND": "#e07b00",
+          "THRU": "#c0169c", "ENGRAVE": "#1a8a3c", "MARK": "#9a9a9a"}
+
+
+def offset_poly(pts, r):
+    """Offset a closed polygon OUTWARD by r (miter corners) -
+    thetable's method. Returns the toolpath polygon."""
+    if pts[0] == pts[-1]:
+        pts = pts[:-1]
+    n = len(pts)
+    area = sum(pts[i][0] * pts[(i + 1) % n][1]
+               - pts[(i + 1) % n][0] * pts[i][1] for i in range(n))
+    s = 1.0 if area > 0 else -1.0
+    lines = []
+    for i in range(n):
+        (x0, y0), (x1, y1) = pts[i], pts[(i + 1) % n]
+        dx, dy = x1 - x0, y1 - y0
+        ll = math.hypot(dx, dy)
+        if ll < 1e-9:
+            continue
+        lines.append((x0 + s * dy / ll * r, y0 - s * dx / ll * r,
+                      dx, dy))
+    out = []
+    for i in range(len(lines)):
+        px, py, dx1, dy1 = lines[i - 1]
+        qx, qy, dx2, dy2 = lines[i]
+        den = dx1 * dy2 - dy1 * dx2
+        if abs(den) < 1e-9:
+            out.append((qx, qy))
+            continue
+        t = ((qx - px) * dy2 - (qy - py) * dx2) / den
+        out.append((px + dx1 * t, py + dy1 * t))
+    return out
+
+
+class Part:
+    """outline: True = the w x h rect, or a closed polygon point
+    list. reliefs = thru bores clearing concave corners for the
+    round bit (placed in the WASTE, so the mating edge stays square).
+    Pockets with depth >= stock are THROUGH windows (no drop piece -
+    serpentine-cleared)."""
+
+    def __init__(self, name, desc, w, h, outline=True):
+        self.name, self.desc, self.w, self.h = name, desc, w, h
+        self.outline = outline
+        self.dims, self.thrus, self.pockets = [], [], []
+        self.engraves, self.marks, self.notes = [], [], []
+        self.reliefs = []
+
+    def dimple(self, x, y, label, depth=2.0):
+        self.dims.append((x, y, depth, label))
+
+    def thru(self, x, y, label):
+        self.thrus.append((x, y, label))
+
+    def relief(self, x, y):
+        self.reliefs.append((x, y))
+
+    def pocket(self, x0, y0, x1, y1, depth, label):
+        self.pockets.append((x0, y0, x1, y1, depth, label))
+
+    def engrave_line(self, x0, y0, x1, y1):
+        self.engraves.append([(x0, y0), (x1, y1)])
+
+    def mark_circle(self, x, y, d, label):
+        self.marks.append(("c", x, y, d, label))
+
+    def mark_line(self, x0, y0, x1, y1, label):
+        self.marks.append(("l", x0, y0, x1, y1, label))
+
+    def note(self, x, y, text):
+        self.notes.append((x, y, text))
+
+    def outline_pts(self):
+        if self.outline is True:
+            return [(0, 0), (self.w, 0), (self.w, self.h),
+                    (0, self.h)]
+        return self.outline
+
+    # ---------------- SVG ----------------
+    def svg_elems(self, ox=0.0, oy=0.0):
+        L = [f'<g transform="translate({ox},{oy})">']
+        if self.outline:
+            pts = self.outline_pts()
+            d = "M " + " L ".join(f"{x:.2f} {y:.2f}" for x, y in pts) \
+                + " Z"
+            L.append(f'<path d="{d}" fill="none" '
+                     f'stroke="{COLORS["CUT"]}" stroke-width="0.8"/>')
+        for x0, y0, x1, y1, dp, lb in self.pockets:
+            col = COLORS["THRU"] if dp >= PARAMS["t"] else \
+                COLORS["POCKET"]
+            L.append(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" '
+                     f'height="{y1 - y0}" fill="{col}" '
+                     f'fill-opacity="0.25" stroke="{col}" '
+                     f'stroke-width="0.4"><title>{lb}</title></rect>')
+        for x, y, dp, lb in self.dims:
+            L.append(f'<circle cx="{x}" cy="{y}" r="3.0" fill="none" '
+                     f'stroke="{COLORS["BLIND"]}" stroke-width="0.5">'
+                     f'<title>{lb}</title></circle>')
+        for x, y, lb in self.thrus:
+            L.append(f'<circle cx="{x}" cy="{y}" r="3.0" fill="none" '
+                     f'stroke="{COLORS["THRU"]}" stroke-width="0.7">'
+                     f'<title>{lb}</title></circle>')
+        for x, y in self.reliefs:
+            L.append(f'<circle cx="{x}" cy="{y}" r="3.18" fill="none" '
+                     f'stroke="{COLORS["THRU"]}" stroke-width="0.4" '
+                     f'stroke-dasharray="1.5,1.5">'
+                     '<title>corner relief</title></circle>')
+        for pts in self.engraves:
+            d = "M " + " L ".join(f"{x:.2f} {y:.2f}" for x, y in pts)
+            L.append(f'<path d="{d}" fill="none" '
+                     f'stroke="{COLORS["ENGRAVE"]}" stroke-width="0.5"/>')
+        for mk in self.marks:
+            if mk[0] == "c":
+                _, x, y, d, lb = mk
+                L.append(f'<circle cx="{x}" cy="{y}" r="{d / 2}" '
+                         f'fill="none" stroke="{COLORS["MARK"]}" '
+                         f'stroke-width="0.4" stroke-dasharray="2,2">'
+                         f'<title>{lb}</title></circle>')
+            else:
+                _, x0, y0, x1, y1, lb = mk
+                L.append(f'<line x1="{x0}" y1="{y0}" x2="{x1}" '
+                         f'y2="{y1}" stroke="{COLORS["MARK"]}" '
+                         f'stroke-width="0.4" stroke-dasharray="2,2">'
+                         f'<title>{lb}</title></line>')
+        for x, y, t in self.notes:
+            L.append(f'<text x="{x}" y="{y}" font-size="5" '
+                     f'fill="#555">{t}</text>')
+        L.append(f'<text x="0" y="{self.h + 10}" font-size="5" '
+                 f'fill="#555">{self.name} {self.w:.0f}x{self.h:.0f} '
+                 f'- crate1 v{VERSION}</text>')
+        L.append("</g>")
+        return L
+
+    def svg(self):
+        m = 15.0
+        L = [f'<svg xmlns="http://www.w3.org/2000/svg" '
+             f'viewBox="{-m} {-m} {self.w + 2 * m} {self.h + 2 * m}" '
+             f'width="{(self.w + 2 * m) * 3}" '
+             f'height="{(self.h + 2 * m) * 3}">',
+             f'<title>{self.name} - crate1 v{VERSION}</title>',
+             f'<desc>{self.desc}</desc>']
+        L += self.svg_elems()
+        L.append("</svg>")
+        return "\n".join(L) + "\n"
+
+    # ---------------- MASSO g-code ----------------
+    def nc_features(self, C, ox=0.0, oy=0.0):
+        L, G, rapid, up = C["L"], C["G"], C["rapid"], C["up"]
+        td, r = G["tool_d"], G["tool_d"] / 2.0
+        st = PARAMS["t"]
+        thru_z = -(st + G["overcut"])
+        L.append(f"(-- {self.name} features --)")
+        for x0, y0, dp, lb in self.dims:
+            rapid(x0 + ox, y0 + oy)
+            L.append(f"G1 Z{-dp:.3f} F{G['plunge']:.0f}")
+            up()
+        for px0, py0, px1, py1, dp, lb in self.pockets:
+            x0, y0 = px0 + ox, py0 + oy
+            x1, y1 = px1 + ox, py1 + oy
+            ix0, iy0, ix1, iy1 = x0 + r, y0 + r, x1 - r, y1 - r
+            if ix1 < ix0:
+                ix0 = ix1 = (x0 + x1) / 2
+            if iy1 < iy0:
+                iy0 = iy1 = (y0 + y1) / 2
+            zf = -min(dp, st + G["overcut"]) if dp < st \
+                else thru_z
+            z = 0.0
+            while z > zf + 1e-6:
+                z = max(zf, z - G["stepdown"])
+                rapid(ix0, iy0)
+                L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
+                L.append(f"G1 X{ix1:.3f} F{G['feed']:.0f}")
+                at_right, y = True, iy0
+                while y < iy1 - 1e-6:
+                    y = min(iy1, y + G["stepover"])
+                    L.append(f"G1 Y{y:.3f} F{G['feed']:.0f}")
+                    L.append(f"G1 X{(ix0 if at_right else ix1):.3f} "
+                             f"F{G['feed']:.0f}")
+                    at_right = not at_right
+                up()
+        for pts in self.engraves:
+            rapid(pts[0][0] + ox, pts[0][1] + oy)
+            L.append(f"G1 Z{-PARAMS['engrave_d']:.3f} "
+                     f"F{G['plunge']:.0f}")
+            for x, y in pts[1:]:
+                L.append(f"G1 X{x + ox:.3f} Y{y + oy:.3f} "
+                         f"F{G['engrave_feed']:.0f}")
+            up()
+        for x0, y0, lb in list(self.thrus) \
+                + [(x, y, "relief") for x, y in self.reliefs]:
+            rapid(x0 + ox, y0 + oy)
+            z = 0.0
+            while z > thru_z + 1e-6:
+                z = max(thru_z, z - td)
+                L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
+                if z > thru_z + 1e-6:
+                    L.append("G0 Z1.00")
+            up()
+
+    def nc_outline(self, C, ox=0.0, oy=0.0):
+        if not self.outline:
+            return
+        L, G, rapid, up = C["L"], C["G"], C["rapid"], C["up"]
+        r = G["tool_d"] / 2.0
+        st = PARAMS["t"]
+        thru_z = -(st + G["overcut"])
+        tab_z = -(st - G["tab_h"])
+        path = offset_poly([(x + ox, y + oy)
+                            for x, y in self.outline_pts()], r)
+        L.append(f"(-- {self.name} outline, snap-out tabs --)")
+        z = 0.0
+        while z > thru_z + 1e-6:
+            z = max(thru_z, z - G["stepdown"])
+            rapid(*path[0])
+            L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
+            for i in range(len(path)):
+                sx, sy = path[i]
+                ex, ey = path[(i + 1) % len(path)]
+                seg = math.hypot(ex - sx, ey - sy)
+                if z < tab_z and seg > 3 * G["tab_w"]:
+                    mx, my = (sx + ex) / 2, (sy + ey) / 2
+                    ux, uy = (ex - sx) / seg, (ey - sy) / seg
+                    t0 = (mx - ux * G["tab_w"] / 2,
+                          my - uy * G["tab_w"] / 2)
+                    t1 = (mx + ux * G["tab_w"] / 2,
+                          my + uy * G["tab_w"] / 2)
+                    L.append(f"G1 X{t0[0]:.3f} Y{t0[1]:.3f} "
+                             f"F{G['feed']:.0f}")
+                    L.append(f"G1 Z{tab_z:.3f} F{G['plunge']:.0f}")
+                    L.append(f"G1 X{t1[0]:.3f} Y{t1[1]:.3f} "
+                             f"F{G['feed']:.0f}")
+                    L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
+                L.append(f"G1 X{ex:.3f} Y{ey:.3f} F{G['feed']:.0f}")
+            up()
+
+    def nc(self):
+        C = _nc_ctx(self.name, self.desc)
+        self.nc_features(C)
+        self.nc_outline(C)
+        C["L"] += ["M5"] + PARK + ["M30"]
+        return "\n".join(C["L"]) + "\n"
+
+    def write(self):
+        with open(os.path.join(OUT, self.name + ".svg"), "w") as f:
+            f.write(self.svg())
+        with open(os.path.join(OUT, self.name + ".nc"), "w") as f:
+            f.write(self.nc())
+        print(f"  {self.name}  ({self.w:.1f} x {self.h:.1f})")
+
+
+def _nc_ctx(name, desc):
+    """Shared preamble + rapid/up helpers (SAFE START: the first XY
+    rapid injects the descent to safe Z)."""
+    G = PARAMS["gcode"]
+    L = [f"({name} - crate1 v{VERSION})",
+         f"({(desc or '').replace('(', '').replace(')', '')[:90]})",
+         f"(MASSO / ISO; single d{G['tool_d']:.2f} end mill; units "
+         "mm; Z0 = STOCK TOP)",
+         "(SAFE START: full Z retract, XY move, only then Z down)",
+         "(G54 XY0 = the BLANK lower-left corner; Z0 = stock top)",
+         "G21 G90 G94 G17",
+         "G53 Z0",
+         f"M3 S{G['rpm']:.0f}"]
+    first = [True]
+
+    def rapid(x, y):
+        L.append(f"G0 X{x:.3f} Y{y:.3f}")
+        if first[0]:
+            first[0] = False
+            L.append(f"G0 Z{G['safe_z']:.2f}")
+
+    def up():
+        L.append(f"G0 Z{G['safe_z']:.2f}")
+
+    return {"L": L, "G": G, "rapid": rapid, "up": up}
+
+
+def mirrored(p, name, desc):
+    """Mirror a part about its vertical centerline (x -> w - x). The
+    two side walls are chiral - the grooves live on the INNER face
+    and the lid groove exits the front - so B is A mirrored, both
+    cut inner-face-up."""
+    q = Part(name, desc, p.w, p.h,
+             outline=True if p.outline is True else
+             [(p.w - x, y) for x, y in reversed(p.outline_pts())])
+    q.dims = [(p.w - x, y, d, lb) for x, y, d, lb in p.dims]
+    q.thrus = [(p.w - x, y, lb) for x, y, lb in p.thrus]
+    q.reliefs = [(p.w - x, y) for x, y in p.reliefs]
+    q.pockets = [(p.w - x1, y0, p.w - x0, y1, dp, lb)
+                 for x0, y0, x1, y1, dp, lb in p.pockets]
+    q.engraves = [[(p.w - x, y) for x, y in pts]
+                  for pts in p.engraves]
+    for mk in p.marks:
+        if mk[0] == "c":
+            _, x, y, d, lb = mk
+            q.marks.append(("c", p.w - x, y, d, lb))
+        else:
+            _, x0, y0, x1, y1, lb = mk
+            q.marks.append(("l", p.w - x0, y0, p.w - x1, y1, lb))
+    q.notes = [(max(0.0, p.w - x - 80), y, t) for x, y, t in p.notes]
+    return q
+
+
+def build():
+    P = PARAMS
+    t = P["t"]
+    W, D = P["crate"]["w"], P["crate"]["d"]
+    gd, fit = P["groove_d"], P["fit"]
+    base = P["foot_h"]                   # relieved bottom line
+    g1y0 = base + P["bot_clear"]         # bottom groove (panel under)
+    g1y1 = g1y0 + t + fit
+    floor_top = g1y0 + t
+    lid_u = floor_top + P["inside_h"]    # lid underside = groove bottom
+    g2y0, g2y1 = lid_u, lid_u + t + fit  # lid groove
+    H = g2y1 + P["rim"]                  # side wall total height
+    nf = H - P["foot_h"]                 # top stacking-notch floor
+    fw_h = lid_u - base                  # front wall height (lid slides over)
+    bw_h = H - base                      # back wall height
+    iw, idp = W - 2 * t, D - 2 * t       # interior
+    r = P["gcode"]["tool_d"] / 2.0
+    off = r * 0.71                       # relief bore center offset
+
+    # stacking feet / top notches (side walls only)
+    fe, fw2 = P["foot_from_end"], P["foot_w"] / 2.0
+    nw2 = fw2 + fit
+    feet = [(fe - fw2, fe + fw2), (D - fe - fw2, D - fe + fw2)]
+    nots = [(fe - nw2, fe + nw2), (D - fe - nw2, D - fe + nw2)]
+
+    # Kreg tenon slots: through the side walls into the end wall
+    # edges. Slot center 6.5 off each end (= mid end-wall thickness).
+    tn = P["tenon"]
+    sw2, sh2 = (tn["t"] + tn["fit"]) / 2.0, (tn["w"] + tn["fit"]) / 2.0
+    # heights (crate Z): clear of the bottom groove (top 25.5) and,
+    # at the front, below the lid groove (bottom 133)
+    front_tz = [40.0, 0.0, lid_u - 12.0 - sh2]
+    front_tz[1] = (front_tz[0] + front_tz[2]) / 2.0
+    rear_tz = [40.0, 0.0, H - 10.5 - sh2]
+    rear_tz[1] = (rear_tz[0] + rear_tz[2]) / 2.0
+    front_lock = [(front_tz[0] + front_tz[1]) / 2,
+                  (front_tz[1] + front_tz[2]) / 2]
+    rear_lock = [(rear_tz[0] + rear_tz[1]) / 2,
+                 (rear_tz[1] + rear_tz[2]) / 2]
+
+    print(f"heights: wall {H:.1f}, front wall {fw_h:.1f}, back wall "
+          f"{bw_h:.1f}, lid under {lid_u:.1f}, stack pitch "
+          f"{H - P['foot_h']:.1f}")
+
+    # ---------------- side walls (chiral pair) --------------------
+    (f1a, f1b), (f2a, f2b) = feet
+    (n1a, n1b), (n2a, n2b) = nots
+    pts = [(0, base), (f1a, base), (f1a, 0), (f1b, 0), (f1b, base),
+           (f2a, base), (f2a, 0), (f2b, 0), (f2b, base), (D, base),
+           (D, H),
+           (n2b, H), (n2b, nf), (n2a, nf), (n2a, H),
+           (n1b, H), (n1b, nf), (n1a, nf), (n1a, H),
+           (0, H)]
+    p = Part("side_wall_a",
+             f"LEFT side wall {D:.0f} x {H:.1f} - drawn INNER FACE "
+             "UP, front end at x=0. Feet below, stacking notches "
+             "above, lid groove exits the FRONT, bottom groove "
+             "stopped. Kreg tenon slots are THROUGH - tenon ends "
+             "show flush on the outer face.",
+             D, H, outline=pts)
+    # corner reliefs: notch floors + feet roots (the mating foot /
+    # notch mouth needs the fillet gone)
+    for na, nb in nots:
+        p.relief(na + off, nf + off)
+        p.relief(nb - off, nf + off)
+    for fa, fb in feet:
+        p.relief(fa - off, base - off)
+        p.relief(fb + off, base - off)
+    # grooves (INNER face): bottom stopped, lid open at the front
+    p.pocket(t - gd, g1y0, D - t + gd, g1y1, gd,
+             "bottom panel groove, stopped both ends")
+    p.pocket(-(gd + 2), g2y0, D - t, g2y1, gd,
+             "lid groove - OPEN at the front edge, stopped at the "
+             "back wall inner face")
+    # Kreg tenon slots + lock screw clearances, both ends
+    for cx, tzs, lks in ((t / 2.0, front_tz, front_lock),
+                         (D - t / 2.0, rear_tz, rear_lock)):
+        for cz in tzs:
+            p.pocket(cx - sw2, cz - sh2, cx + sw2, cz + sh2,
+                     t + 1.0,
+                     "Kreg loose-tenon slot, THROUGH - tenon into "
+                     "the end wall edge, end flush outside")
+        for cz in lks:
+            p.thru(cx, cz, "lock screw clearance d6 into the end "
+                   "wall edge")
+    p.mark_line(0, g2y0, 0, g2y1, "lid slides IN here")
+    p.note(150, H - 25, "INNER face up - grooves on this face")
+    p.write()
+    q = mirrored(p, "side_wall_b",
+                 f"RIGHT side wall {D:.0f} x {H:.1f} - side_wall_a "
+                 "MIRRORED (chiral pair), drawn INNER FACE UP, front "
+                 "end at x=D side. Cut this file, not A twice.")
+    q.write()
+
+    # ---------------- end walls -----------------------------------
+    def end_wall(name, wh, tzs, desc):
+        p = Part(name, desc, iw, wh)
+        # bottom groove: OPEN both ends (the floor panel runs past
+        # into the side wall grooves; the exits hide in the butt
+        # joint faces)
+        p.pocket(-(gd + 2), P["bot_clear"],
+                 iw + gd + 2, P["bot_clear"] + t + fit, gd,
+                 "bottom panel groove, open both ends (exits hidden "
+                 "in the corner joints)")
+        # Kreg edge-mortise centerline ticks (tool registers on this
+        # INNER face; plunge the end edges at these lines)
+        for cz in tzs:
+            y = cz - base
+            p.engrave_line(0, y, 15, y)
+            p.engrave_line(iw - 15, y, iw, y)
+        p.note(20, wh - 10,
+               "Kreg EDGE: plunge the end edges at the engraved "
+               f"ticks - mortise depth = tenon len - {t:.0f}")
+        if P["hand_slot"]["on"]:
+            hs = P["hand_slot"]
+            cy = hs["center_z"] - base
+            p.pocket(iw / 2 - hs["w"] / 2, cy - hs["h"] / 2,
+                     iw / 2 + hs["w"] / 2, cy + hs["h"] / 2,
+                     t + 1.0, "hand slot, THROUGH")
+        return p
+
+    end_wall("front_wall", fw_h, front_tz,
+             f"front wall {iw:.1f} x {fw_h:.1f} - SHORT: its top "
+             "edge is the lid groove bottom, the lid slides in over "
+             "it (and the retention screw lands in it). Butts "
+             "between the side walls - Kreg tenons + lock screws."
+             ).write()
+    end_wall("back_wall", bw_h, rear_tz,
+             f"back wall {iw:.1f} x {bw_h:.1f} - full height. Butts "
+             "between the side walls - Kreg tenons + lock screws."
+             ).write()
+
+    # ---------------- bottom panel --------------------------------
+    bw = iw + 2 * gd - P["panel_clear"]
+    bd = idp + 2 * gd - P["panel_clear"]
+    Part("bottom",
+         f"bottom panel {bw:.1f} x {bd:.1f} - floats in the stopped "
+         "grooves, captured at glue-up. Plain rectangle.",
+         bw, bd).write()
+
+    # ---------------- lid -----------------------------------------
+    lw = iw + 2 * gd - P["slide"]
+    ll = (D - t) - 0.5
+    ch = 5.0   # rear corner chamfers clear the groove-end fillets
+    p = Part("lid",
+             f"slide-in lid {lw:.1f} x {ll:.1f} - front edge y=0, "
+             "flush with the crate front; rear corners chamfered to "
+             "clear the groove-end fillets. Rides the side grooves "
+             "over the front wall top edge.",
+             lw, ll,
+             outline=[(0, 0), (lw, 0), (lw, ll - ch), (lw - ch, ll),
+                      (ch, ll), (0, ll - ch)])
+    pu = P["pull"]
+    p.pocket(lw / 2 - pu["w"] / 2, pu["from_front"] - pu["h"] / 2,
+             lw / 2 + pu["w"] / 2, pu["from_front"] + pu["h"] / 2,
+             t + 1.0, "finger pull, THROUGH")
+    p.dimple(lw / 2, t / 2.0,
+             "optional retention screw - down into the front wall "
+             "top edge")
+    p.mark_line(0, 0, lw, 0, "FRONT edge (slides in this end first)")
+    p.write()
+
+    print(f"\nblanks needed (part + ~8 margin each way, 13 mm "
+          f"primed stock):")
+    for nm, w, h, n in (("side_wall", D, H, 2), ("front_wall", iw,
+                        fw_h, 1), ("back_wall", iw, bw_h, 1),
+                        ("bottom", bw, bd, 1), ("lid", lw, ll, 1)):
+        print(f"  {nm:12s} {w:6.1f} x {h:6.1f}  x{n}")
+    print(f"hardware: 12 Kreg tenons {tn['t']:.0f}x{tn['w']:.0f} "
+          f"(edge plunge = len - {t:.0f}), 8 lock screws, glue")
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    print(f"crate1 v{VERSION}")
+    build()
+    print("done -> output/")

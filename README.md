@@ -1,0 +1,32 @@
+# crate1
+
+A stackable crate with a slide-in lid, cut from 13 mm primed panels
+on a MASSO CNC — and the **Kreg EDGE loose-tenon** integration test
+(the sibling [crate2](https://github.com/glennswest/crate2) is the
+same crate with CNC box-finger corners).
+
+- **14 × 20 in OUTSIDE footprint** (355.6 × 508), 108 mm (4.25 in)
+  usable inside, 158.5 tall over the feet.
+- **Slide-in lid**: 6-deep grooves in the side walls, open at the
+  front; the front wall is short so the lid slides in over its top
+  edge. Finger-pull slot, optional retention screw.
+- **Stackable**: 2 feet per side wall register into matching top
+  notches on the crate below (stack pitch 150.5); the notch floor
+  sits above the lid groove so a stacked crate keeps the lid captured.
+- **Corners**: end walls butt between the side walls on Kreg EDGE
+  loose tenons. The CNC cuts THROUGH slots in the side walls (13 mm
+  stock can't hide a face mortise — the tenon end shows flush
+  outside) and engraves tick lines where the Kreg plunges the end
+  wall edges. Edge plunge = tenon length − 13. Lock screws between
+  tenons; glue makes it permanent.
+- Bottom panel floats in stopped grooves — no exit holes.
+
+```
+python3 generate.py     # -> output/*.svg + output/*.nc
+python3 stick.py        # -> /Volumes/MASSO/crate1/ (numbered)
+```
+
+Blanks (part + ~8 mm margin each way): side wall 508 × 158.5 ×2
+(chiral pair — cut A and B, not A twice), front 329.6 × 125, back
+329.6 × 150.5, bottom 340.6 × 493, lid 340.8 × 494.5. Hardware: 12
+Kreg tenons 8 × 22, 8 screws, glue.

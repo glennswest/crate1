@@ -1,0 +1,62 @@
+# crate1 — Stackable Slide-Lid Crate (Kreg loose-tenon variant)
+
+Stackable crate from the owner's existing 13 mm primed panels:
+14 × 20 in OUTSIDE footprint, 108 mm (4.25 in) usable inside,
+slide-in lid, positive stacking registration. Corner joinery =
+**Kreg EDGE loose tenons** (the owner: "Dont you want to try the new
+tool") — the CNC half of thetable's rail→wall joint, proven here on
+cheap stock. Sibling repo **crate2** is the identical crate with CNC
+box-finger corners instead; cut both, compare.
+
+## Version
+- Current: **0.1.0**
+- Version locations: this file, `CHANGELOG.md`, `generate.py` (`VERSION`)
+
+## Owner constraints
+- Existing primed panels, measured 13.0 mm actual ("+/- 1/2 inch").
+- 14 × 20 width/depth taken as OUTSIDE; 4.25 in is usable inside
+  height. If 14 × 20 was meant INSIDE, set PARAMS crate w/d to
+  (inside + 26) and regenerate.
+- Machine conventions from thetable/spoilboard: SAFE START (G53 Z0 →
+  XY → Z), end park G53 X610 Y30 at full height, G54 XY0 = blank
+  lower-left, Z0 = stock top, single ∅6.35 end mill, snap-out tabs,
+  brad-nail hold-down in waste ≥15 mm off the cut lines.
+- GitHub: private repo glennswest/crate1.
+
+## Design (PARAMS in generate.py)
+- Heights (crate Z): feet 0–8, bottom groove 12–25.5 (panel top 25),
+  lid underside 133, lid groove 133–146.5, wall top 158.5, stacking
+  notch floor 150.5 (4 above the lid groove → lid stays captured
+  under a stacked crate). Stack pitch 150.5.
+- Front wall is SHORT (top = 133 = lid groove bottom): the lid
+  slides in over it and the optional retention screw lands in it.
+- Side walls are a CHIRAL PAIR (grooves on the inner face, lid
+  groove exits the front): side_wall_b is a mirrored program, both
+  cut inner-face-up. Never cut A twice.
+- Tenons: 8 × 22 Kreg loose tenons, 3 per corner (12 total), slots
+  8.2 × 22.2 THROUGH the side walls, centered on the end wall
+  thickness (6.5 off the wall end → 2.4 mm outer shoulder). Heights
+  front 40/75/109.9, rear 40/88.5/136.9 (clear of both grooves and
+  the top notches). Engraved ticks on the end wall inner faces mark
+  the Kreg edge plunges; mortise depth = tenon len − 13 (trim 38s to
+  fit the tool's max plunge if needed). 2 lock screws per corner
+  between tenons (d6 clearance thru the side wall, GRK #8 into the
+  end wall edge).
+- Hand slots 100 × 30 THROUGH pockets in both end walls (PARAMS
+  hand_slot.on). All through "holes" are serpentine-cleared pockets —
+  no drop pieces, no inner tabs.
+- Bottom groove stopped in the side walls, open-ended in the end
+  walls (exits hide inside the butt joints).
+
+## Stick
+`stick.py` → `/Volumes/MASSO/crate1/` numbered in cut order:
+00 side_wall_a, 01 side_wall_b, 02 front_wall, 03 back_wall,
+04 bottom, 05 lid. Kills `._*` + dot_clean after copy.
+
+## Work plan
+- [x] v0.1.0 generator: 6 parts, pre-flighted (extents in reach,
+  Z −13.2 thru, safe start + park verified on every file)
+- [ ] Owner: mic a panel — if not 13.0, set PARAMS t, regenerate
+- [ ] Owner: confirm the Kreg EDGE max plunge ≥ 25 (for flush 38
+  tenons) or plan to trim tenons to plunge + 13
+- [ ] Cut, assemble dry (tenons + lock screws), compare with crate2

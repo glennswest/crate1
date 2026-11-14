@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Copy crate1's stick files into /Volumes/MASSO/crate1/, numbered
+in cut order."""
+import glob
+import os
+import shutil
+import subprocess
+import sys
+
+STICK, SUB = "/Volumes/MASSO", "crate1"
+src = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                   "output")
+NUM = {"side_wall_a": "00", "side_wall_b": "01", "front_wall": "02",
+       "back_wall": "03", "bottom": "04", "lid": "05"}
+if not os.path.isdir(STICK):
+    sys.exit("MASSO stick not mounted")
+d = os.path.join(STICK, SUB)
+os.makedirs(d, exist_ok=True)
+for f in glob.glob(os.path.join(d, "*.nc")) \
+        + glob.glob(os.path.join(d, "._*")):
+    try:
+        os.remove(f)
+    except FileNotFoundError:
+        pass
+n = 0
+for base, num in sorted(NUM.items(), key=lambda kv: kv[1]):
+    p = os.path.join(src, base + ".nc")
+    if os.path.exists(p):
+        shutil.copyfile(p, os.path.join(d, f"{num}_{base}.nc"))
+        n += 1
+subprocess.run(["dot_clean", "-m", STICK], capture_output=True)
+for f in glob.glob(os.path.join(d, "._*")):
+    try:
+        os.remove(f)
+    except FileNotFoundError:
+        pass
+print(f"{SUB}: {n} nc files -> {d}")
