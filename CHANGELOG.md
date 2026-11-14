@@ -1,14 +1,27 @@
 # Changelog
 
-## [Unreleased]
+## [v0.3.0] — 2026-11-14
 
-### 2026-11-14
-- **docs:** Glue prep — strip the primer on the glue surfaces (owner
-  question): sand the 13 mm butt-face bands on the side walls' inner
-  faces to bare wood before glue-up; PVA doesn't bond to primer.
-  Tenons/slots/mortises are machined bare and need nothing. Groove
-  walls stay primed (dry-fit panels). Added to ASSEMBLY.md and the
-  published guide.
+### Added
+- **feat:** Primer skims cut by the bit (owner: "take it off with the
+  bit", no sanding) — 0.3-deep, 13.5-wide pockets on the side walls'
+  inner faces strip the butt-face glue bands to bare wood; PVA
+  doesn't bond to primer. Tenons/slots/mortises are machined bare
+  already. Side effect: end walls seat 0.3 deeper, tenon ends up to
+  0.3 proud outside (flush-sand covers it); clamp corners flush on
+  the outer faces. `PARAMS["skim"]`.
+- **feat:** Gridfinity floor — 7×11 blind socket grid (42 pitch) in
+  the bottom panel's inside face: 37.8 sq × 2.8 pockets capture each
+  bin foot's straight band (full-profile 41.5 sockets would leave
+  0.5 webs that crumble; this leaves 4.2), one blind relief bore per
+  lattice junction clears the foot corners (junction-to-corner 2.97
+  < bit r 3.175). No through cuts — the floor stays a pest seal.
+  Cut the bottom INSIDE face up. `PARAMS["gridfinity"]` (switchable).
+
+### Documentation
+- **docs:** Glue prep + Gridfinity floor sections in ASSEMBLY.md and
+  the published guide (interim sanding advice replaced the same day
+  by the machine skims).
 
 ## [v0.2.0] — 2026-11-14
 

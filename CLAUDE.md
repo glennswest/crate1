@@ -9,7 +9,7 @@ cheap stock. Sibling repo **crate2** is the identical crate with CNC
 box-finger corners instead; cut both, compare.
 
 ## Version
-- Current: **0.2.0**
+- Current: **0.3.0**
 - Version locations: this file, `CHANGELOG.md`, `generate.py` (`VERSION`)
 
 ## Owner constraints
@@ -48,6 +48,17 @@ box-finger corners instead; cut both, compare.
   60×25×7 top-face scoop. No open penetrations when assembled.
 - Bottom groove stopped in the side walls, open-ended in the end
   walls (exits hide inside the butt joints).
+- PRIMER SKIMS (v0.3.0, owner: no sanding): PVA won't bond to
+  primer, so the side-wall files skim the butt-face glue bands
+  (0.3 deep × 13.5 wide, inner faces, both ends) to bare wood.
+  End walls seat 0.3 deeper → tenon ends up to 0.3 proud outside;
+  clamp corners flush OUTSIDE, flush-sand covers the rest. Groove
+  walls stay primed (dry-fit panels ride nicer on primer).
+- GRIDFINITY floor (v0.3.0): 7×11 blind sockets, 42 pitch, 37.8 sq
+  × 2.8 (captures the bin foot's straight 37.2 band below its top
+  chamfer; full-profile sockets would leave 0.5 webs), one blind
+  relief bore per lattice junction (junction→corner 2.97 < r 3.175).
+  Bottom cuts INSIDE FACE UP now. PARAMS["gridfinity"].
 
 ## Stick
 `stick.py` → `/Volumes/MASSO/crate1/` numbered in cut order:

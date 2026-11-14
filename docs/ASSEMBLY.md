@@ -36,22 +36,35 @@ The end walls butt BETWEEN the side walls. Per corner, 3 tenons
   tenons; GRK #8 into the end-wall edge. Dry-build rule: tenons
   align, screws lock, glue makes it permanent.
 
-## Glue prep — strip the primer on the glue surfaces
+## Glue prep — the machine strips the primer (v0.3.0)
 PVA doesn't bond to primer; a glued joint on primed stock is only as
 strong as the primer's grip on the panel. The tenons, slots and Kreg
-mortises are all freshly machined bare wood, so the primary joint is
-fine as cut. The primed surface in the joint is the **butt face**:
-end-wall edge (bare) against side-wall inner face (primed). The lock
-screws carry that interface mechanically, but for the glue there to
-count — and for a fair A/B against crate2 — sand the 13 mm band at
-each end of both side walls' INNER faces with 80-grit to bare wood.
-Stay inside the band (it hides inside the joint). Do NOT sand the
-lid/bottom groove walls (dry-fit panels) or anything outside the
-joint — the remaining primer is the finish coat.
+mortises are all freshly machined bare wood. The one primed glue
+surface is the **butt face** — end-wall edge against side-wall inner
+face — and the side-wall files now **skim it off with the bit**: a
+0.3-deep, 13.5-wide primer-skim pocket at each end of both side
+walls' inner faces. No sanding. Two consequences to know about:
+- The end walls seat 0.3 deeper into the skims, so the tenon ends
+  can sit up to 0.3 proud outside — the flush-sand step already
+  covers it. Clamp the corners flush on the OUTER faces.
+- Groove walls stay primed on purpose (the lid and bottom float dry;
+  primer is the better bearing surface), and everything outside the
+  skims keeps its primer as the finish coat.
+
+## Gridfinity floor (v0.3.0)
+The bottom panel's INSIDE face carries a **7 × 11 Gridfinity socket
+grid** (42 mm pitch): blind 37.8 sq × 2.8 pockets that capture each
+bin foot's straight band below its top chamfer, with one blind
+relief bore at every lattice junction for the foot corners. Nothing
+goes through — the floor stays a pest seal. Webs are 4.2 mm; any
+multi-cell bin fits (feet are per-cell). Cut the bottom blank
+**inside face up**. Set `PARAMS["gridfinity"]["on"] = False` for a
+plain floor.
 
 ## Assembly sequence
-1. Dry-fit everything first — no glue. Then sand the glue bands to
-   bare wood (see Glue prep above).
+1. Dry-fit everything first — no glue. Check the skim strips are
+   through the primer (touch up with a card scrape if a low spot
+   kept paint).
 2. Lay side_wall_a inner-face-up. Glue + insert tenons into the
    front and back wall edge mortises, drop the walls onto A's slots
    (tenons pass through; tap flush from outside).

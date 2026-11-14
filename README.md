@@ -24,6 +24,12 @@ same crate with CNC box-finger corners).
   the outer end-wall faces (small flip pre-ops), the lid pull is a
   blind scoop, and every through cut is filled at assembly. Nothing
   for insects or rodents.
+- **Primer skims** — the bit strips the primed glue bands (butt
+  faces on the side walls' inner faces, 0.3 deep) so the glue meets
+  bare wood. No sanding.
+- **Gridfinity floor** — 7×11 blind socket grid (42 pitch, 37.8 sq
+  × 2.8 + lattice relief bores) in the bottom's inside face; the
+  floor stays sealed. `PARAMS["gridfinity"]["on"]` switches it off.
 
 ```
 python3 generate.py     # -> output/*.svg + output/*.nc

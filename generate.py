@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 PARAMS = {
     "t": 13.0,              # measured primed-panel thickness
@@ -55,6 +55,20 @@ PARAMS = {
     "hand_grip": {"on": True, "w": 100.0, "h": 30.0, "depth": 7.0,
                   "center_z": 70.0},   # center height above the feet
     "pull": {"w": 60.0, "h": 25.0, "depth": 7.0, "from_front": 35.0},
+    # PVA won't bond to primer: skim the glue bands to bare wood
+    # with the bit (owner: no sanding). ext = overshoot past the
+    # mating wall face, hidden margin inside the joint.
+    "skim": {"d": 0.3, "ext": 0.5},
+    # Gridfinity sockets in the bottom panel's INSIDE face, blind
+    # (the floor is the pest seal - nothing goes through). A straight
+    # 37.8 sq x 2.8 pocket on the 42 pitch captures the bin foot's
+    # vertical band (37.2 wide, h 0.8-2.6) below the top chamfer:
+    # full-profile 41.5 sockets would leave 0.5 webs that crumble in
+    # panel stock; this leaves 4.2 webs and fits any multi-cell bin
+    # (feet are per-cell). Blind corner dimples relieve the bit
+    # radius for the foot corners.
+    "gridfinity": {"on": True, "pitch": 42.0, "cell": 37.8,
+                   "depth": 2.8},
     "engrave_d": 0.5,       # Kreg centerline ticks
     "gcode": {"tool_d": 6.35, "feed": 1800.0, "plunge": 500.0,
               "engrave_feed": 1200.0, "rpm": 18000, "stepdown": 4.0,
@@ -438,6 +452,14 @@ def build():
     for fa, fb in feet:
         p.relief(fa - off, base - off)
         p.relief(fb + off, base - off)
+    # primer skims (INNER face): the butt-joint glue bands where the
+    # end-wall edges land - 0.3 off, glue meets bare wood. Cut before
+    # the slots (list order); hidden inside the joints.
+    sk = P["skim"]
+    p.pocket(0, base, t + sk["ext"], base + fw_h, sk["d"],
+             "primer skim - front wall butt face glue band")
+    p.pocket(D - t - sk["ext"], base, D, base + bw_h, sk["d"],
+             "primer skim - back wall butt face glue band")
     # grooves (INNER face): bottom stopped, lid open at the front
     p.pocket(t - gd, g1y0, D - t + gd, g1y1, gd,
              "bottom panel groove, stopped both ends")
@@ -530,10 +552,36 @@ def build():
     # ---------------- bottom panel --------------------------------
     bw = iw + 2 * gd - P["panel_clear"]
     bd = idp + 2 * gd - P["panel_clear"]
-    Part("bottom",
-         f"bottom panel {bw:.1f} x {bd:.1f} - floats in the stopped "
-         "grooves, captured at glue-up. Plain rectangle.",
-         bw, bd).write()
+    gf = P["gridfinity"]
+    gfnx, gfny = int(iw // gf["pitch"]), int(idp // gf["pitch"])
+    p = Part("bottom",
+             f"bottom panel {bw:.1f} x {bd:.1f} - floats in the "
+             "stopped grooves, captured at glue-up. "
+             + (f"Gridfinity {gfnx}x{gfny} blind socket grid on the "
+                "INSIDE face - cut that face UP."
+                if gf["on"] else "Plain rectangle."),
+             bw, bd)
+    if gf["on"]:
+        cs2, gdp = gf["cell"] / 2.0, gf["depth"]
+        gx0 = (bw - gfnx * gf["pitch"]) / 2.0
+        gy0 = (bd - gfny * gf["pitch"]) / 2.0
+        for i in range(gfnx):
+            for j in range(gfny):
+                cx = gx0 + (i + 0.5) * gf["pitch"]
+                cy = gy0 + (j + 0.5) * gf["pitch"]
+                p.pocket(cx - cs2, cy - cs2, cx + cs2, cy + cs2,
+                         gdp, "gridfinity socket")
+        # one blind relief bore per lattice junction clears the foot
+        # corners of all 4 surrounding sockets (corner dist 2.97 < r)
+        for i in range(gfnx + 1):
+            for j in range(gfny + 1):
+                p.dimple(gx0 + i * gf["pitch"],
+                         gy0 + j * gf["pitch"],
+                         "lattice relief - foot corners, blind",
+                         depth=gdp)
+        p.note(gx0, 8, f"gridfinity {gfnx}x{gfny} @ {gf['pitch']:.0f}"
+               f" - sockets {gf['cell']:.1f} sq x {gdp:.1f} deep")
+    p.write()
 
     # ---------------- lid -----------------------------------------
     lw = iw + 2 * gd - P["slide"]
