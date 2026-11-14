@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### 2026-11-14
+- **docs:** ASSEMBLY sheet route names the flip-dog options: 32 mm
+  chamfered 3/4in dowel, or the printed two-step dogs in spoilboard
+  `print/flip_dog.stl` (O19.2 upper section halves the panel-hole
+  clearance).
+
 ## [v0.7.0] — 2026-11-14
 
 ### Changed

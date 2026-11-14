@@ -36,7 +36,10 @@ flip on the bed's own dog grid — no new holes in the spoilboard:
 3. Flip the panel LEFT-RIGHT, same bottom edge down. The holes land
    on the LEFT dog column (x=349.2, same heights): drop a 3/4in dog
    in each. Dog stick-up above the slat must be <= 18 (panel 13 +
-   safe-Z margin 5). Registration ~0.2 mm end to end.
+   safe-Z margin 5). Registration ~0.2 mm end to end. Dogs: 32 mm
+   lengths of hardwood dowel (chamfer the tops), or better, print
+   the two-step dogs in spoilboard `print/flip_dog.stl` — their
+   Ø19.2 upper section halves the panel-hole clearance.
 4. Brad the waste zones, run `11_sheet_long_run`: every feature for
    both crates, then every outline on snap-out tabs. Done.
 
