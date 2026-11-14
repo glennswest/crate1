@@ -9,7 +9,7 @@ same crate with CNC box-finger corners).
   usable inside, 158.5 tall over the feet.
 - **Slide-in lid**: 6-deep grooves in the side walls, open at the
   front; the front wall is short so the lid slides in over its top
-  edge. Finger-pull slot, optional retention screw.
+  edge. Blind finger-pull scoop, optional retention screw.
 - **Stackable**: 2 feet per side wall register into matching top
   notches on the crate below (stack pitch 150.5); the notch floor
   sits above the lid groove so a stacked crate keeps the lid captured.
@@ -19,7 +19,11 @@ same crate with CNC box-finger corners).
   outside) and engraves tick lines where the Kreg plunges the end
   wall edges. Edge plunge = tenon length − 13. Lock screws between
   tenons; glue makes it permanent.
-- Bottom panel floats in stopped grooves — no exit holes.
+- Bottom panel floats in stopped grooves.
+- **Sealed** — no through windows: hand grips are blind pockets on
+  the outer end-wall faces (small flip pre-ops), the lid pull is a
+  blind scoop, and every through cut is filled at assembly. Nothing
+  for insects or rodents.
 
 ```
 python3 generate.py     # -> output/*.svg + output/*.nc

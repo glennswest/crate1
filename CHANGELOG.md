@@ -1,5 +1,18 @@
 # Changelog
 
+## [v0.2.0] — 2026-11-14
+
+### Changed
+- **feat:** NO through windows (owner: insects and rodents) — the
+  hand slots became BLIND 100×30×7 grip pockets on the OUTER faces
+  of the end walls, cut by new `front_wall_grip` / `back_wall_grip`
+  pre-op files (outer face up, flip the blank left-right for the
+  wall file; a grip tolerates a few mm of registration error). The
+  lid finger pull became a blind 60×25×7 scoop in the top face (no
+  flip). The assembled crate has no open penetrations: the through tenon
+  slots and screw bores are filled at assembly. Stick
+  renumbered 00–07 with the grip pre-ops in cut order.
+
 ## [v0.1.0] — 2026-11-14
 
 ### Added

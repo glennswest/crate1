@@ -5,8 +5,12 @@ pocket/groove, magenta = through window/bore, orange = screw dimple,
 green = engraved line, grey dashed = reference mark).
 
 ## Cut order (stick: /Volumes/MASSO/crate1/)
-00 side_wall_a → 01 side_wall_b → 02 front_wall → 03 back_wall →
-04 bottom → 05 lid. Blanks cut inner-face-up; XY0 = blank lower-left,
+00 side_wall_a → 01 side_wall_b → 02 front_wall_grip →
+03 front_wall → 04 back_wall_grip → 05 back_wall → 06 bottom →
+07 lid. The *_grip files are OUTER-FACE-UP pre-ops: run the grip
+pocket on the blank's outer face first, flip the blank left-right
+(same bottom edge down), then run the wall file. A grip tolerates a
+few mm of registration error — no pins needed. Blanks cut inner-face-up; XY0 = blank lower-left,
 Z0 = stock top. Brad-nail the margins ≥15 mm off every cut line —
 the lid groove toolpath runs 8 mm PAST the front edge of the
 side-wall blanks, keep that lane clear too.
@@ -52,3 +56,7 @@ Feet (2 per side wall) drop into the top-edge notches of the crate
 below — positive X/Y registration, pitch 150.5 mm, works rotated
 180°. The notch floor sits 4 mm above the lid groove, so a stacked
 crate holds the lid captured.
+
+## Sealed against pests
+No through windows anywhere: hand grips (100×30×7) and the lid pull
+(60×25×7) are blind pockets — the through tenon slots and screw bores are filled at assembly.

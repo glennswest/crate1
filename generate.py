@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 PARAMS = {
     "t": 13.0,              # measured primed-panel thickness
@@ -50,9 +50,11 @@ PARAMS = {
     # Kreg EDGE loose tenons through the side walls into the end wall
     # edges. slot = t x w + fit each way; tenon end flush OUTSIDE.
     "tenon": {"t": 8.0, "w": 22.0, "fit": 0.2, "len": 38.0},
-    "hand_slot": {"on": True, "w": 100.0, "h": 30.0,
+    # NO through windows (insects/rodents): grips are BLIND pockets
+    # on the OUTER faces, cut as a pre-op with the blank flipped
+    "hand_grip": {"on": True, "w": 100.0, "h": 30.0, "depth": 7.0,
                   "center_z": 70.0},   # center height above the feet
-    "pull": {"w": 60.0, "h": 25.0, "from_front": 35.0},
+    "pull": {"w": 60.0, "h": 25.0, "depth": 7.0, "from_front": 35.0},
     "engrave_d": 0.5,       # Kreg centerline ticks
     "gcode": {"tool_d": 6.35, "feed": 1800.0, "plunge": 500.0,
               "engrave_feed": 1200.0, "rpm": 18000, "stepdown": 4.0,
@@ -481,12 +483,11 @@ def build():
         p.note(20, wh - 10,
                "Kreg EDGE: plunge the end edges at the engraved "
                f"ticks - mortise depth = tenon len - {t:.0f}")
-        if P["hand_slot"]["on"]:
-            hs = P["hand_slot"]
-            cy = hs["center_z"] - base
-            p.pocket(iw / 2 - hs["w"] / 2, cy - hs["h"] / 2,
-                     iw / 2 + hs["w"] / 2, cy + hs["h"] / 2,
-                     t + 1.0, "hand slot, THROUGH")
+        if P["hand_grip"]["on"]:
+            hg = P["hand_grip"]
+            p.mark_circle(iw / 2, hg["center_z"] - base, 40,
+                          "blind hand grip on the OUTER face - cut "
+                          "by the _grip pre-op, not this file")
         return p
 
     end_wall("front_wall", fw_h, front_tz,
@@ -499,6 +500,32 @@ def build():
              f"back wall {iw:.1f} x {bw_h:.1f} - full height. Butts "
              "between the side walls - Kreg tenons + lock screws."
              ).write()
+
+    # hand grips: BLIND pockets on the OUTER faces, their own
+    # pre-op files (outer face up, flip the blank for the wall file;
+    # a grip tolerates a few mm of registration error)
+    if P["hand_grip"]["on"]:
+        hg = P["hand_grip"]
+
+        def grip(name, ww, wh):
+            p = Part(name, "hand grip pre-op - OUTER FACE UP: run "
+                     "on the blank BEFORE the wall file, then flip "
+                     "the blank left-right (same bottom edge down). "
+                     "Blind - no through windows (insects/rodents).",
+                     ww, wh, outline=False)
+            cy = hg["center_z"] - base
+            p.pocket(ww / 2 - hg["w"] / 2, cy - hg["h"] / 2,
+                     ww / 2 + hg["w"] / 2, cy + hg["h"] / 2,
+                     hg["depth"],
+                     f"hand grip {hg['depth']:.0f} deep, blind")
+            for x0, y0, x1, y1 in ((0, 0, ww, 0), (ww, 0, ww, wh),
+                                   (ww, wh, 0, wh), (0, wh, 0, 0)):
+                p.mark_line(x0, y0, x1, y1,
+                            "blank/part boundary - NOT cut here")
+            p.write()
+
+        grip("front_wall_grip", iw, fw_h)
+        grip("back_wall_grip", iw, bw_h)
 
     # ---------------- bottom panel --------------------------------
     bw = iw + 2 * gd - P["panel_clear"]
@@ -523,7 +550,8 @@ def build():
     pu = P["pull"]
     p.pocket(lw / 2 - pu["w"] / 2, pu["from_front"] - pu["h"] / 2,
              lw / 2 + pu["w"] / 2, pu["from_front"] + pu["h"] / 2,
-             t + 1.0, "finger pull, THROUGH")
+             pu["depth"], "finger pull scoop, blind - slide the lid "
+             "by its rear wall")
     p.dimple(lw / 2, t / 2.0,
              "optional retention screw - down into the front wall "
              "top edge")

@@ -9,7 +9,7 @@ cheap stock. Sibling repo **crate2** is the identical crate with CNC
 box-finger corners instead; cut both, compare.
 
 ## Version
-- Current: **0.1.0**
+- Current: **0.2.0**
 - Version locations: this file, `CHANGELOG.md`, `generate.py` (`VERSION`)
 
 ## Owner constraints
@@ -42,9 +42,10 @@ box-finger corners instead; cut both, compare.
   fit the tool's max plunge if needed). 2 lock screws per corner
   between tenons (d6 clearance thru the side wall, GRK #8 into the
   end wall edge).
-- Hand slots 100 × 30 THROUGH pockets in both end walls (PARAMS
-  hand_slot.on). All through "holes" are serpentine-cleared pockets —
-  no drop pieces, no inner tabs.
+- SEALED (v0.2.0, insects/rodents): hand grips are BLIND 100×30×7
+  pockets on the OUTER end-wall faces via _grip pre-op files (flip
+  the blank, few-mm registration tolerance); lid pull is a blind
+  60×25×7 top-face scoop. No open penetrations when assembled.
 - Bottom groove stopped in the side walls, open-ended in the end
   walls (exits hide inside the butt joints).
 
