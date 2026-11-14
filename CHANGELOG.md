@@ -1,5 +1,27 @@
 # Changelog
 
+## [v0.7.0] — 2026-11-14
+
+### Changed
+- **feat:** TWO-PIN flip on the bed's own dog grid (owner: "really
+  want pins that we can flip on... reuse our pin positions") — the
+  short run bores two 3/4in holes directly over the spoilboard
+  grid's x=834.6 column holes (y 50.8 / 965.2, 914 baseline); after
+  the left-right flip they land on the x=349.2 column: two dogs,
+  ~0.2 registration, no new holes in the bed. Flip axis = the
+  grid's own symmetry column (591.936), so the grip mirror and the
+  nest are centered on it. Left fence pins stay out (panel
+  overhangs); side-1 placement needs only a +-4 pencil mark.
+
+### Fixed
+- **fix:** The v0.6.0 nest exceeded the measured machine Y window
+  (toolpaths to 1174 vs 1160.1 work travel) — rediscovered while
+  placing the pins. Nest rearranged (walls in left columns, big
+  panels around the pin lane, one flat front on top, max y 1145.7)
+  and a TRAVEL GUARD added to generate.py (warns whenever a
+  parameter change pushes toolpaths outside the window measured in
+  spoilboard PARAMS).
+
 ## [v0.6.0] — 2026-11-14
 
 ### Added

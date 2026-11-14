@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 
 PARAMS = {
     "t": 13.0,              # measured primed-panel thickness
@@ -71,12 +71,36 @@ PARAMS = {
                    "depth": 2.8},
     # 48x48 panel saw-cut layout (output/sheet_layout.svg): blanks =
     # part + margin each way, kerf between saw cuts
-    "sheet": {"w": 1219.2, "h": 1219.2,   # MIC the panel; the
-              # left-right flip registers on the spoilboard FENCE
-              # PINS, so the cross-side (grip) error = the panel's
-              # width error vs this value
-              "edge": 6.0,   # nest margin off the panel edges
-              "gap": 12.0},  # web between neighboring toolpaths
+    "sheet": {"w": 1219.2, "h": 1219.2,  # nominal 48x48 panel
+              # Nest frame: centered on the FLIP DOG column, not the
+              # panel. nest_x0 is travel-limited (work x >= -15 on
+              # the slats); the side-2 panel spans [-35.3, 1183.9].
+              # Panel width must be >= 1217 to cover the nest.
+              "nest_x0": -10.0, "edge_y": 6.0,
+              "gap_x": 7.0, "gap_y": 12.0,
+              # machine window in WORK coords (spoilboard origin vs
+              # travel): toolpaths must stay inside
+              "win": (-15.0, 1201.8, 1160.1),
+              # FLIP registration (owner: reuse bed pin positions,
+              # better accuracy): ONE 3/4in dog in the spoilboard
+              # grid's MIDDLE column, TOP hole (x = mid slat row
+              # 591.936 = (470.581+713.291)/2 from 09_pins, y =
+              # 50.8 + 10*101.6). 591.936 is the grid's symmetry
+              # axis, so the flipped hole lands on the SAME dog.
+              # Rotation + y come from the BOTTOM fence pins; the
+              # LEFT fence pins come OUT for the long run (the
+              # panel overhangs them). Dog stick-up above the slat
+              # must be <= 18 (panel 13 + safe_z margin 5).
+              # TWO 3/4in flip dogs (owner: pins to flip on,
+              # good registration). Holes bored over the bed grid's
+              # x=834.646 column (right slat midline) at y 50.8 and
+              # 965.2 - a 914 baseline. After the left-right flip
+              # (axis = mid column 591.936) they land on the LEFT
+              # column (349.226) holes at the same heights: drop two
+              # dogs there. Dog stick-up <= 18 above the slat.
+              "flip": {"axis_x": 591.936, "dog_d": 19.05,
+                       "fit": 0.3,
+                       "dogs": ((834.646, 50.8), (834.646, 965.2))}},  # web between neighboring toolpaths
     "engrave_d": 0.5,       # Kreg centerline ticks
     "gcode": {"tool_d": 6.35, "feed": 1800.0, "plunge": 500.0,
               "engrave_feed": 1200.0, "rpm": 18000, "stepdown": 4.0,
@@ -661,24 +685,36 @@ def sheet_nest():
     on the right; lids + bottoms stack on the left; the last
     front/back lie flat in the top band."""
     sh = PARAMS["sheet"]
-    e, g = sh["edge"], sh["gap"]
+    x1, ey = sh["nest_x0"], sh["edge_y"]
+    gx, gy = sh["gap_x"], sh["gap_y"]
     lid, bot = PARTS["lid"], PARTS["bottom"]
     fw, bw = PARTS["front_wall"], PARTS["back_wall"]
     rsa = rotated(PARTS["side_wall_a"], "side_wall_a_r")
     rsb = rotated(PARTS["side_wall_b"], "side_wall_b_r")
     rfw = rotated(fw, "front_wall_r")
     rbw = rotated(bw, "back_wall_r")
-    cw = max(lid.w, bot.w)
-    x2 = e + cw + g              # second big column
-    x0 = x2 + cw + g             # wall column
-    sp = rsa.w + g               # wall slot pitch
-    y2 = e + rsa.h + g           # wall row 2
-    return [(lid, e, e), (bot, e, e + lid.h + g),
-            (lid, x2, e), (bot, x2, e + lid.h + g),
-            (rsa, x0, e), (rsb, x0 + sp, e), (rsa, x0 + 2 * sp, e),
-            (rsb, x0, y2), (rbw, x0 + sp, y2), (rfw, x0 + 2 * sp, y2),
-            (bw, e, e + lid.h + g + bot.h + g),
-            (fw, x0, y2 + rsa.h + g)]
+    # Wall block LEFT (machine Y window is only 1160 - no tall top
+    # band), big panels RIGHT, one flat front wall over the big
+    # columns' seam, clear of the flip dog at (591.9, 1066.8).
+    xs1 = x1                       # side wall col 1
+    xs2 = xs1 + rsa.w + gx         # side wall col 2
+    xe = xs2 + rsa.w + gx          # end-wall col: 2 backs + 1 front
+    xb1 = xe + rbw.w + gx          # big col 1
+    # big col 2 sits RIGHT of the flip-pin lane (the x=834.646 dog
+    # column): lane edge = hole radius + web + tool radius
+    fl = sh["flip"]
+    xb2 = fl["dogs"][0][0] + (fl["dog_d"] + fl["fit"]) / 2.0 \
+        + 3.0 + PARAMS["gcode"]["tool_d"] / 2.0
+    y2 = ey + rsa.h + gy           # side wall row 2
+    yb2 = ey + lid.h + gy          # bottoms above lids
+    yt = yb2 + bot.h + gy          # top band over the big cols
+    return [(rsa, xs1, ey), (rsb, xs1, y2),
+            (rsb, xs2, ey), (rsa, xs2, y2),
+            (rbw, xe, ey), (rbw, xe, ey + rbw.h + gy),
+            (rfw, xe, ey + 2 * (rbw.h + gy)),
+            (lid, xb1, ey), (bot, xb1, yb2),
+            (lid, xb2, ey), (bot, xb2, yb2),
+            (fw, xb1 + 131.5, yt)]
 
 
 def sheet_layout(pl):
@@ -700,40 +736,80 @@ def sheet_layout(pl):
             L.append(f'<circle cx="{cx}" cy="{cy}" r="4" '
                      f'fill="none" stroke="#c0169c" '
                      f'stroke-width="1.2"/>')
+    fl = sh["flip"]
+    for hx, hy in fl["dogs"]:
+        L.append(f'<circle cx="{hx}" cy="{hy}" '
+                 f'r="{fl["dog_d"] / 2}" fill="none" '
+                 f'stroke="#c0169c" stroke-width="1.6"/>')
+        mx = 2 * fl["axis_x"] - hx
+        L.append(f'<circle cx="{mx}" cy="{hy}" '
+                 f'r="{fl["dog_d"] / 2}" fill="none" '
+                 f'stroke="#c0169c" stroke-width="0.8" '
+                 f'stroke-dasharray="4,3"/>')
+    L.append(f'<text x="{fl["dogs"][0][0] - 240}" '
+             f'y="{fl["dogs"][0][1] - 16}" font-size="16" '
+             f'fill="#c0169c">3/4in flip holes (solid) - land on '
+             f'the dashed bed dogs after the flip</text>')
     L.append(f'<text x="0" y="{H + 45}" font-size="16" fill="#555">'
-             f'48 x 48 panel, TWO crates, no sawing. Magenta = the '
-             f'spoilboard fence pins (d8, 09_pins) - butt bottom + '
-             f'left edges for BOTH runs; flip left-right between '
-             f'them.</text>')
+             f'48 x 48 panel, TWO crates, no sawing. Short run: '
+             f'panel on the fence (d8 pins, magenta). Flip '
+             f'left-right onto the 3/4in dog + bottom fence; pull '
+             f'the LEFT fence pins (panel overhangs them). The nest '
+             f'is centered on the dog column.</text>')
     L.append("</svg>")
     with open(os.path.join(OUT, "sheet_layout.svg"), "w") as f:
         f.write("\n".join(L) + "\n")
     used = max(ox + p.w for p, ox, oy in pl)
     tall = max(oy + p.h for p, ox, oy in pl)
+    wn = sh["win"]
+    if used + 3.3 > wn[1] or tall + 3.3 > wn[2] \
+            or min(ox for p, ox, oy in pl) - 8.1 < wn[0]:
+        print("  *** TRAVEL GUARD: nest exceeds the machine window"
+              f" {wn} - DO NOT CUT, fix the layout")
     print(f"sheet layout -> output/sheet_layout.svg (2 crates, "
-          f"uses {used:.0f} x {tall:.0f} of {W:.0f} sq)")
+          f"uses {used:.0f} x {tall:.0f}, window x<={wn[1]:.0f} "
+          f"y<={wn[2]:.0f})")
 
 
 def sheet_files(pl):
-    """Short run, long run, done - registered on the spoilboard
-    FENCE PINS both times (no holes in the panel, no sockets in the
-    bed): butt bottom + left edges, SHORT RUN cuts the four end-wall
-    grips mirrored about the panel centerline (future bottom face
-    up); flip LEFT-RIGHT, same bottom edge down, butt the fence
-    again; LONG RUN cuts everything. Cross-side error = the panel's
-    width error (a grip tolerates a few mm) - mic the panel and set
-    PARAMS sheet w if it is not 1219.2."""
+    """Short run, long run, done - TWO-PIN flip on the bed's own
+    dog grid (owner: pins to flip on, good registration): the SHORT
+    RUN bores two 3/4in holes directly over the x=834.646 dog
+    column's holes at y 50.8 and 965.2 (a 914 baseline), plus the 4
+    end-wall grips mirrored about the grid's symmetry axis x =
+    591.936. Flip LEFT-RIGHT, same bottom edge down: the holes land
+    on the LEFT dog column (349.226) - drop a 3/4in dog in each and
+    the panel is registered to ~0.2 end to end. The left fence pins
+    stay out for both runs (the panel overhangs their line);
+    side-1 placement only needs the left edge ~17mm (+-4) past the
+    left pin line, bottom edge on the bottom fence.
+    """
     P = PARAMS
-    sh, hg = P["sheet"], P["hand_grip"]
-    SW = sh["w"]
+    sh, hg, G = P["sheet"], P["hand_grip"], P["gcode"]
+    A = sh["flip"]["axis_x"]
 
     C = _nc_ctx("sheet_short_run",
-                "SHORT RUN - full 48x48 panel, future BOTTOM face "
-                "up, bottom+left edges on the spoilboard fence "
-                "pins: the 4 end-wall grips, mirrored. Then flip "
-                "the panel left-right (same bottom edge down), "
-                "fence again, run the long run.")
-    g = Part("sheet_grips", "", SW, sh["h"], outline=False)
+                "SHORT RUN - full 48x48 panel, future BOTTOM "
+                "face up: LEFT fence pins OUT, bottom edge on the "
+                "bottom fence, left edge 17mm (+-4) past the left "
+                "pin line. Bores 2 3/4in flip holes over bed dog "
+                "holes + the 4 grips mirrored. Flip left-right "
+                "onto 2 dogs in the LEFT column (y 50.8 + 965.2), "
+                "run the long run.")
+    L, rapid, up = C["L"], C["rapid"], C["up"]
+    fl = sh["flip"]
+    ro = (fl["dog_d"] + fl["fit"] - G["tool_d"]) / 2.0
+    zf = -(P["t"] + G["overcut"])
+    for hx, hy in fl["dogs"]:
+        rapid(hx - ro, hy)
+        z = 0.0
+        while z > zf + 1e-6:
+            z = max(zf, z - 2.0)
+            L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
+            L.append(f"G2 X{hx - ro:.3f} Y{hy:.3f} I{ro:.3f} "
+                     f"J0.000 F{G['feed']:.0f}")
+        up()
+    g = Part("sheet_grips", "", sh["w"], sh["h"], outline=False)
     for p, ox, oy in pl:
         if not (p.name.startswith("front_wall")
                 or p.name.startswith("back_wall")):
@@ -745,8 +821,9 @@ def sheet_files(pl):
             cx, cy = p.w / 2.0, hg["center_z"] - P["foot_h"]
             gw, gh = hg["w"], hg["h"]
         ax, ay = ox + cx, oy + cy
-        g.pocket(SW - ax - gw / 2, ay - gh / 2,
-                 SW - ax + gw / 2, ay + gh / 2, hg["depth"],
+        mx = 2 * A - ax
+        g.pocket(mx - gw / 2, ay - gh / 2,
+                 mx + gw / 2, ay + gh / 2, hg["depth"],
                  f"{p.name} grip, mirrored (far side)")
     g.nc_features(C)
     C["L"] += ["M5"] + PARK + ["M30"]
@@ -754,10 +831,12 @@ def sheet_files(pl):
         f.write("\n".join(C["L"]) + "\n")
 
     C = _nc_ctx("sheet_long_run",
-                "LONG RUN - panel flipped left-right onto the "
-                "fence pins, cut face up: all features for both "
-                "crates, then all outlines on snap-out tabs. Brad "
-                "the waste zones first.")
+                "LONG RUN - panel flipped onto the two 3/4in "
+                "dogs (LEFT dog column, holes y 50.8 + 965.2; left "
+                "fence pins stay OUT), cut face up: all features "
+                "for both crates, then all outlines on snap-out "
+                "tabs. Brad the waste first; dog stick-up <= 5 "
+                "above the panel top.")
     for p, ox, oy in pl:
         C["L"].append(f"(==== {p.name} @ {ox:.0f},{oy:.0f} "
                       f"features ====)")
@@ -770,7 +849,7 @@ def sheet_files(pl):
     with open(os.path.join(OUT, "sheet_long_run.nc"), "w") as f:
         f.write("\n".join(C["L"]) + "\n")
     print("sheet route -> sheet_short_run.nc + sheet_long_run.nc "
-          "(2 crates; flip left-right on the fence pins between)")
+          "(2 crates; flip left-right onto the two 3/4in dogs)")
 
 
 if __name__ == "__main__":

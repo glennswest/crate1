@@ -1,4 +1,4 @@
-(side_wall_a - crate1 v0.6.0)
+(side_wall_a - crate1 v0.7.0)
 (LEFT side wall 508 x 158.5 - drawn INNER FACE UP, front end at x=0. Feet below, stacking n)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)

@@ -27,10 +27,10 @@ same crate with CNC box-finger corners).
 - **Primer skims** — the bit strips the primed glue bands (butt
   faces on the side walls' inner faces, 0.3 deep) so the glue meets
   bare wood. No sanding.
-- **One panel, TWO crates, two runs** — no sawing: register the
-  panel on the spoilboard fence pins, `sheet_short_run.nc` cuts the
-  four mirrored grips (bottom face up), flip left-right, fence
-  again, `sheet_long_run.nc` cuts both crates complete.
+- **One panel, TWO crates, two runs** — no sawing: the short run
+  bores two 3/4in flip holes over the bed's own dog grid + the four
+  mirrored grips; flip left-right onto two dogs (914 mm baseline,
+  ~0.2 mm registration) and the long run cuts both crates complete.
   `output/sheet_layout.svg` is the map; files 00-07 remain for
   single-part re-cuts.
 - **Gridfinity floor** — 7×11 blind socket grid (42 pitch, 37.8 sq

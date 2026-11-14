@@ -22,25 +22,31 @@ side-wall blanks, keep that lane clear too.
 Cut one of each, never A twice.
 
 ## Sheet route (one 48 x 48 panel = TWO crates, no sawing)
-`output/sheet_layout.svg` is the map: lids + bottoms in two columns
-left, all four side walls rotated 90 in the right column plus one
-rotated front/back pair in its spare slots, the last front/back flat
-in the top band. Registration for BOTH runs is the spoilboard
-**fence pins** (09_pins: d8 at the X/Y zero lines) - no holes in the
-panel, no sockets in the bed:
+`output/sheet_layout.svg` is the map. Registration is a TWO-PIN
+flip on the bed's own dog grid — no new holes in the spoilboard:
 
-1. Panel future BOTTOM face up, bottom + left edges butted on the
-   fence pins. Brad the corners, run `10_sheet_short_run`: the four
-   end-wall grips, mirrored about the panel centerline.
-2. Pull the brads, flip the panel LEFT-RIGHT (same bottom edge
-   down), butt the same fence again.
-3. Brad the waste zones, run `11_sheet_long_run`: every feature for
-   both crates, then every outline on snap-out tabs. Snap out, done.
+1. Pull the three LEFT fence pins (the panel overhangs their line
+   on both runs). Panel future BOTTOM face up: bottom edge on the
+   bottom fence pins, left edge ~17 mm (±4) past the left pin line
+   (pencil mark — side-1 placement is only coverage, not accuracy).
+2. Run `10_sheet_short_run`: bores two 3/4in flip holes directly
+   over the x=834.6 dog column's holes (y 50.8 and 965.2 — a 914 mm
+   baseline) and cuts the four end-wall grips mirrored about the
+   grid's symmetry axis (x=591.9).
+3. Flip the panel LEFT-RIGHT, same bottom edge down. The holes land
+   on the LEFT dog column (x=349.2, same heights): drop a 3/4in dog
+   in each. Dog stick-up above the slat must be <= 18 (panel 13 +
+   safe-Z margin 5). Registration ~0.2 mm end to end.
+4. Brad the waste zones, run `11_sheet_long_run`: every feature for
+   both crates, then every outline on snap-out tabs. Done.
 
-The only cross-side alignment error is the panel's width error vs
-`PARAMS["sheet"]["w"]` (1219.2) - a grip tolerates a few mm, but mic
-the panel and set the param if the stock runs off-size. Per-part
-files 00-07 remain for re-cuts of a single part on an offcut.
+The nest: side walls rotated in two left columns, both back walls +
+one front rotated in a third column, lids + bottoms in two big
+columns around the pin lane, the last front wall flat on top. The
+layout respects the measured machine window (x<=1201.8, y<=1160.1
+work coords) — a TRAVEL GUARD in generate.py warns if a parameter
+change pushes the nest outside it. Per-part files 00-07 remain for
+re-cuts of a single part on an offcut.
 
 ## Joinery: Kreg EDGE loose tenons
 The end walls butt BETWEEN the side walls. Per corner, 3 tenons
