@@ -1,5 +1,25 @@
 # Changelog
 
+## [v0.6.0] — 2026-11-14
+
+### Added
+- **feat:** TWO crates per 48x48 panel (owner: "can we get a second
+  in the 48x48?") — the sheet route now nests both crates (~80%
+  utilization): side walls + one front/back pair rotated 90 (new
+  `rotated()` emitter), verified no toolpath overlaps, all inside
+  the panel.
+
+### Changed
+- **feat:** Flip registration moved to the EXISTING spoilboard
+  fence pins (owner: "reuse our pin positions, instead of random
+  holes") — the short run no longer bores pin holes or spoilboard
+  sockets; both runs butt the panel's bottom + left edges on the
+  09_pins d8 fence, flip left-right between. Cross-side error = the
+  panel's width error vs PARAMS["sheet"]["w"] (mic and set it).
+  Short run is now grips-only (4, mirrored). PARAMS sheet pins
+  removed; edge/gap nest params added; saw-fallback layout dropped
+  from sheet_layout.svg (it draws the 2-crate nest + fence pins).
+
 ## [v0.5.0] — 2026-11-14
 
 ### Added

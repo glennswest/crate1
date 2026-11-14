@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 
 PARAMS = {
     "t": 13.0,              # measured primed-panel thickness
@@ -71,13 +71,12 @@ PARAMS = {
                    "depth": 2.8},
     # 48x48 panel saw-cut layout (output/sheet_layout.svg): blanks =
     # part + margin each way, kerf between saw cuts
-    "sheet": {"w": 1219.2, "h": 1219.2, "margin": 8.0, "kerf": 3.0,
-              # d8 flip pins: bored thru + socket into the
-              # spoilboard by the SHORT RUN; symmetric about the
-              # sheet centerline so the left-right flip lands on
-              # them. Pins must sit flush or below the panel top.
-              "pins": {"d": 8.0, "x_off": 200.0, "y": 1120.0,
-                       "socket": 6.0}},
+    "sheet": {"w": 1219.2, "h": 1219.2,   # MIC the panel; the
+              # left-right flip registers on the spoilboard FENCE
+              # PINS, so the cross-side (grip) error = the panel's
+              # width error vs this value
+              "edge": 6.0,   # nest margin off the panel edges
+              "gap": 12.0},  # web between neighboring toolpaths
     "engrave_d": 0.5,       # Kreg centerline ticks
     "gcode": {"tool_d": 6.35, "feed": 1800.0, "plunge": 500.0,
               "engrave_feed": 1200.0, "rpm": 18000, "stepdown": 4.0,
@@ -626,132 +625,152 @@ def build():
     print(f"hardware: 12 Kreg tenons {tn['t']:.0f}x{tn['w']:.0f} "
           f"(edge plunge = len - {t:.0f}), 8 lock screws, glue")
 
-    pos = sheet_layout(((("lid", lw, ll), ("bottom", bw, bd)),
-                  (("side_wall_a", D, H), ("side_wall_b", D, H),
-                   ("front_wall", iw, fw_h), ("back_wall", iw, bw_h))))
-    sheet_files(pos)
+    pl = sheet_nest()
+    sheet_layout(pl)
+    sheet_files(pl)
 
 
-def sheet_layout(cols):
-    """48x48 panel saw diagram: left column (lid+bottom) ripped off
-    first, then the right piece crosscut into wall strips. cols =
-    (left parts, right parts), each (name, part_w, part_h)."""
+def rotated(p, name):
+    """90-degree rotation for the sheet nest only: (x, y) ->
+    (y, w - x). The cut part is identical - it just lies sideways
+    on the panel."""
+    q = Part(name, p.desc, p.h, p.w,
+             outline=True if p.outline is True else
+             [(y, p.w - x) for x, y in p.outline_pts()])
+    q.dims = [(y, p.w - x, d, lb) for x, y, d, lb in p.dims]
+    q.thrus = [(y, p.w - x, lb) for x, y, lb in p.thrus]
+    q.reliefs = [(y, p.w - x) for x, y in p.reliefs]
+    q.pockets = [(y0, p.w - x1, y1, p.w - x0, dp, lb)
+                 for x0, y0, x1, y1, dp, lb in p.pockets]
+    q.engraves = [[(y, p.w - x) for x, y in pts]
+                  for pts in p.engraves]
+    for mk in p.marks:
+        if mk[0] == "c":
+            _, x, y, d, lb = mk
+            q.marks.append(("c", y, p.w - x, d, lb))
+        else:
+            _, x0, y0, x1, y1, lb = mk
+            q.marks.append(("l", y0, p.w - x0, y1, p.w - x1, lb))
+    q.notes = [(y, p.w - x, tx) for x, y, tx in p.notes]
+    return q
+
+
+def sheet_nest():
+    """TWO crates nested on one 48x48 panel - no sawing. The four
+    side walls and one front/back pair lie rotated 90 in a column
+    on the right; lids + bottoms stack on the left; the last
+    front/back lie flat in the top band."""
     sh = PARAMS["sheet"]
-    mg, kf = sh["margin"], sh["kerf"]
-    place, rip = [], 0.0
-    for (nm, pw, ph) in cols[0]:
-        rip = max(rip, pw + 2 * mg)
-    y = 0.0
-    for nm, pw, ph in cols[0]:
-        place.append((nm, pw + 2 * mg, ph + 2 * mg, 0.0, y))
-        y += ph + 2 * mg + kf
-    x1, y = rip + kf, 0.0
-    for nm, pw, ph in cols[1]:
-        place.append((nm, pw + 2 * mg, ph + 2 * mg, x1, y))
-        y += ph + 2 * mg + kf
+    e, g = sh["edge"], sh["gap"]
+    lid, bot = PARTS["lid"], PARTS["bottom"]
+    fw, bw = PARTS["front_wall"], PARTS["back_wall"]
+    rsa = rotated(PARTS["side_wall_a"], "side_wall_a_r")
+    rsb = rotated(PARTS["side_wall_b"], "side_wall_b_r")
+    rfw = rotated(fw, "front_wall_r")
+    rbw = rotated(bw, "back_wall_r")
+    cw = max(lid.w, bot.w)
+    x2 = e + cw + g              # second big column
+    x0 = x2 + cw + g             # wall column
+    sp = rsa.w + g               # wall slot pitch
+    y2 = e + rsa.h + g           # wall row 2
+    return [(lid, e, e), (bot, e, e + lid.h + g),
+            (lid, x2, e), (bot, x2, e + lid.h + g),
+            (rsa, x0, e), (rsb, x0 + sp, e), (rsa, x0 + 2 * sp, e),
+            (rsb, x0, y2), (rbw, x0 + sp, y2), (rfw, x0 + 2 * sp, y2),
+            (bw, e, e + lid.h + g + bot.h + g),
+            (fw, x0, y2 + rsa.h + g)]
+
+
+def sheet_layout(pl):
+    """The nest map: both crates' parts in place + the spoilboard
+    FENCE PINS (09_pins d8 at the X/Y zero lines) that register the
+    panel for both runs."""
+    sh = PARAMS["sheet"]
     W, H = sh["w"], sh["h"]
     L = [f'<svg xmlns="http://www.w3.org/2000/svg" '
-         f'viewBox="-25 -25 {W + 50} {H + 85}" '
-         f'width="{(W + 50) * 0.75}" height="{(H + 85) * 0.75}">',
+         f'viewBox="-30 -30 {W + 60} {H + 95}" '
+         f'width="{(W + 60) * 0.75}" height="{(H + 95) * 0.75}">',
          f'<title>sheet_layout - crate v{VERSION}</title>',
          f'<rect x="0" y="0" width="{W}" height="{H}" fill="none" '
-         f'stroke="#000" stroke-width="1.5"/>',
-         f'<line x1="{rip + kf / 2}" y1="0" x2="{rip + kf / 2}" '
-         f'y2="{H}" stroke="#c0169c" stroke-width="0.8" '
-         f'stroke-dasharray="8,5"/>']
-    for nm, bwx, bhy, x, yy in place:
-        L.append(f'<rect x="{x}" y="{yy}" width="{bwx}" '
-                 f'height="{bhy}" fill="#1f6fd0" fill-opacity="0.12" '
-                 f'stroke="#1f6fd0" stroke-width="0.8"/>')
-        L.append(f'<text x="{x + 8}" y="{yy + 20}" font-size="16" '
-                 f'fill="#222">{nm}  {bwx:.0f} x {bhy:.0f} blank'
-                 f'</text>')
-    L.append(f'<text x="0" y="{H + 30}" font-size="16" fill="#555">'
-             f'48 x 48 in panel ({W:.0f} sq). Dashed = first rip at '
-             f'{rip + kf / 2:.0f}. Blanks include {mg:.0f} margin '
-             f'per side; kerf {kf:.0f}. Saw the blanks, then run '
-             f'the numbered .nc per blank.</text>')
-    for nm, bwx, bhy, x, yy in place:
-        if nm in PARTS:
-            L += PARTS[nm].svg_elems(x + mg, yy + mg)
-    pn = sh["pins"]
-    for px in (pn["x_off"], W - pn["x_off"]):
-        L.append(f'<circle cx="{px}" cy="{pn["y"]}" r="{pn["d"] / 2}" '
-                 f'fill="none" stroke="#c0169c" stroke-width="1.2"/>')
-    L.append(f'<text x="{pn["x_off"] + 12}" y="{pn["y"] + 5}" '
-             f'font-size="16" fill="#c0169c">d8 flip pins - short '
-             f'run bores thru + {pn["socket"]:.0f} into the '
-             f'spoilboard</text>')
+         f'stroke="#000" stroke-width="1.5"/>']
+    for p, ox, oy in pl:
+        L += p.svg_elems(ox, oy)
+    for v in (80.0, 610.0, 1140.0):
+        for cx, cy in ((v, -4.0), (-4.0, v)):
+            L.append(f'<circle cx="{cx}" cy="{cy}" r="4" '
+                     f'fill="none" stroke="#c0169c" '
+                     f'stroke-width="1.2"/>')
+    L.append(f'<text x="0" y="{H + 45}" font-size="16" fill="#555">'
+             f'48 x 48 panel, TWO crates, no sawing. Magenta = the '
+             f'spoilboard fence pins (d8, 09_pins) - butt bottom + '
+             f'left edges for BOTH runs; flip left-right between '
+             f'them.</text>')
     L.append("</svg>")
     with open(os.path.join(OUT, "sheet_layout.svg"), "w") as f:
         f.write("\n".join(L) + "\n")
-    used = max(p[3] + p[1] for p in place)
-    tall = max(p[4] + p[2] for p in place)
-    print(f"sheet layout -> output/sheet_layout.svg "
-          f"(uses {used:.0f} x {tall:.0f} of {W:.0f} sq)")
-    return {nm: (x + mg, yy + mg) for nm, bwx, bhy, x, yy in place}
+    used = max(ox + p.w for p, ox, oy in pl)
+    tall = max(oy + p.h for p, ox, oy in pl)
+    print(f"sheet layout -> output/sheet_layout.svg (2 crates, "
+          f"uses {used:.0f} x {tall:.0f} of {W:.0f} sq)")
 
-def sheet_files(pos):
-    """Two-sided full-panel route (the owner's: short run, long run,
-    done): the SHORT RUN, with the future bottom face up, bores the
-    two d8 flip pins (through the panel and on into the spoilboard,
-    so the sockets self-align) and cuts the end-wall grips at
-    mirrored positions. Flip the panel left-right onto the pins and
-    the LONG RUN cuts everything else. The pins are the registration
-    - the panel edges don't matter."""
+
+def sheet_files(pl):
+    """Short run, long run, done - registered on the spoilboard
+    FENCE PINS both times (no holes in the panel, no sockets in the
+    bed): butt bottom + left edges, SHORT RUN cuts the four end-wall
+    grips mirrored about the panel centerline (future bottom face
+    up); flip LEFT-RIGHT, same bottom edge down, butt the fence
+    again; LONG RUN cuts everything. Cross-side error = the panel's
+    width error (a grip tolerates a few mm) - mic the panel and set
+    PARAMS sheet w if it is not 1219.2."""
     P = PARAMS
-    G, sh, t = P["gcode"], P["sheet"], P["t"]
-    SW, pn, hg = sh["w"], sh["pins"], P["hand_grip"]
+    sh, hg = P["sheet"], P["hand_grip"]
+    SW = sh["w"]
 
     C = _nc_ctx("sheet_short_run",
                 "SHORT RUN - full 48x48 panel, future BOTTOM face "
-                "up: d8 flip-pin bores thru + spoilboard socket, "
-                "then the end wall grips mirrored. Flip left-right "
-                "onto the pins and run the long run.")
-    L, rapid, up = C["L"], C["rapid"], C["up"]
-    ro = (pn["d"] - G["tool_d"]) / 2.0
-    zf = -(t + pn["socket"])
-    for px in (pn["x_off"], SW - pn["x_off"]):
-        rapid(px - ro, pn["y"])
-        z = 0.0
-        while z > zf + 1e-6:
-            z = max(zf, z - 2.0)
-            L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
-            L.append(f"G2 X{px - ro:.3f} Y{pn['y']:.3f} I{ro:.3f} "
-                     f"J0.000 F{G['feed']:.0f}")
-        up()
+                "up, bottom+left edges on the spoilboard fence "
+                "pins: the 4 end-wall grips, mirrored. Then flip "
+                "the panel left-right (same bottom edge down), "
+                "fence again, run the long run.")
     g = Part("sheet_grips", "", SW, sh["h"], outline=False)
-    for nm in ("front_wall", "back_wall"):
-        wall, (ox, oy) = PARTS[nm], pos[nm]
-        cx = SW - (ox + wall.w / 2.0)
-        cy = oy + hg["center_z"] - P["foot_h"]
-        g.pocket(cx - hg["w"] / 2, cy - hg["h"] / 2,
-                 cx + hg["w"] / 2, cy + hg["h"] / 2, hg["depth"],
-                 f"{nm} grip, mirrored (far side)")
+    for p, ox, oy in pl:
+        if not (p.name.startswith("front_wall")
+                or p.name.startswith("back_wall")):
+            continue
+        if p.name.endswith("_r"):
+            cx, cy = hg["center_z"] - P["foot_h"], p.h / 2.0
+            gw, gh = hg["h"], hg["w"]
+        else:
+            cx, cy = p.w / 2.0, hg["center_z"] - P["foot_h"]
+            gw, gh = hg["w"], hg["h"]
+        ax, ay = ox + cx, oy + cy
+        g.pocket(SW - ax - gw / 2, ay - gh / 2,
+                 SW - ax + gw / 2, ay + gh / 2, hg["depth"],
+                 f"{p.name} grip, mirrored (far side)")
     g.nc_features(C)
     C["L"] += ["M5"] + PARK + ["M30"]
     with open(os.path.join(OUT, "sheet_short_run.nc"), "w") as f:
         f.write("\n".join(C["L"]) + "\n")
 
     C = _nc_ctx("sheet_long_run",
-                "LONG RUN - panel flipped left-right onto the d8 "
-                "pins, cut face up: all part features first, then "
-                "all outlines with snap-out tabs. Pins stay in; "
-                "brad the waste zones after the flip.")
-    order = ("lid", "bottom", "side_wall_a", "side_wall_b",
-             "front_wall", "back_wall")
-    for nm in order:
-        C["L"].append(f"(==== {nm} features ====)")
-        PARTS[nm].nc_features(C, *pos[nm])
-    for nm in order:
-        C["L"].append(f"(==== {nm} outline ====)")
-        PARTS[nm].nc_outline(C, *pos[nm])
+                "LONG RUN - panel flipped left-right onto the "
+                "fence pins, cut face up: all features for both "
+                "crates, then all outlines on snap-out tabs. Brad "
+                "the waste zones first.")
+    for p, ox, oy in pl:
+        C["L"].append(f"(==== {p.name} @ {ox:.0f},{oy:.0f} "
+                      f"features ====)")
+        p.nc_features(C, ox, oy)
+    for p, ox, oy in pl:
+        C["L"].append(f"(==== {p.name} @ {ox:.0f},{oy:.0f} "
+                      f"outline ====)")
+        p.nc_outline(C, ox, oy)
     C["L"] += ["M5"] + PARK + ["M30"]
     with open(os.path.join(OUT, "sheet_long_run.nc"), "w") as f:
         f.write("\n".join(C["L"]) + "\n")
     print("sheet route -> sheet_short_run.nc + sheet_long_run.nc "
-          "(flip left-right onto the d8 pins between runs)")
-
+          "(2 crates; flip left-right on the fence pins between)")
 
 
 if __name__ == "__main__":

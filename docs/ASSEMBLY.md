@@ -21,25 +21,26 @@ side-wall blanks, keep that lane clear too.
 (grooves live on the inner face; the lid groove exits the front).
 Cut one of each, never A twice.
 
-## Sheet routes (one 48 x 48 panel = one crate)
-`output/sheet_layout.svg` is the map (parts drawn in place, pin
-positions marked). Two ways to cut it:
+## Sheet route (one 48 x 48 panel = TWO crates, no sawing)
+`output/sheet_layout.svg` is the map: lids + bottoms in two columns
+left, all four side walls rotated 90 in the right column plus one
+rotated front/back pair in its spare slots, the last front/back flat
+in the top band. Registration for BOTH runs is the spoilboard
+**fence pins** (09_pins: d8 at the X/Y zero lines) - no holes in the
+panel, no sockets in the bed:
 
-**Full-sheet route — short run, long run, done (preferred):**
-1. Panel on the machine, future BOTTOM face up, XY0 = lower-left.
-   Run `10_sheet_short_run`: bores the two d8 flip pins (through the
-   panel AND 6 into the spoilboard, so the sockets self-align) and
-   cuts both end-wall grips at mirrored positions. Brad the corners.
-2. Pull the brads, drop d8 pins into the sockets, flip the panel
-   LEFT-RIGHT onto them (pins flush or below the panel top). The
-   pins are the registration - panel edges don't matter.
-3. Brad the waste zones, run `11_sheet_long_run`: every feature,
-   then every outline on snap-out tabs. Done - snap out the parts.
+1. Panel future BOTTOM face up, bottom + left edges butted on the
+   fence pins. Brad the corners, run `10_sheet_short_run`: the four
+   end-wall grips, mirrored about the panel centerline.
+2. Pull the brads, flip the panel LEFT-RIGHT (same bottom edge
+   down), butt the same fence again.
+3. Brad the waste zones, run `11_sheet_long_run`: every feature for
+   both crates, then every outline on snap-out tabs. Snap out, done.
 
-**Blank route (fallback):** saw the panel into blanks per the
-diagram (rip at 358, then crosscut; blanks = part + 8 mm per side,
-kerf 3) and run files 00-07 per blank - one-sided except the two
-end-wall grip pre-op flips.
+The only cross-side alignment error is the panel's width error vs
+`PARAMS["sheet"]["w"]` (1219.2) - a grip tolerates a few mm, but mic
+the panel and set the param if the stock runs off-size. Per-part
+files 00-07 remain for re-cuts of a single part on an offcut.
 
 ## Joinery: Kreg EDGE loose tenons
 The end walls butt BETWEEN the side walls. Per corner, 3 tenons
