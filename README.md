@@ -27,6 +27,8 @@ same crate with CNC box-finger corners).
 - **Primer skims** — the bit strips the primed glue bands (butt
   faces on the side walls' inner faces, 0.3 deep) so the glue meets
   bare wood. No sanding.
+- **Sheet layout** — `output/sheet_layout.svg`: one 48 x 48
+  panel saw-cuts into all six blanks (uses 884 x 1022).
 - **Gridfinity floor** — 7×11 blind socket grid (42 pitch, 37.8 sq
   × 2.8 + lattice relief bores) in the bottom's inside face; the
   floor stays sealed. `PARAMS["gridfinity"]["on"]` switches it off.

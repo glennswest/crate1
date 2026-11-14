@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -25 1269.2 1304.2" width="951.9000000000001" height="978.1500000000001">
+<title>sheet_layout - crate v0.4.0</title>
+<rect x="0" y="0" width="1219.2" height="1219.2" fill="none" stroke="#000" stroke-width="1.5"/>
+<line x1="358.3" y1="0" x2="358.3" y2="1219.2" stroke="#c0169c" stroke-width="0.8" stroke-dasharray="8,5"/>
+<rect x="0.0" y="0.0" width="356.8" height="510.5" fill="#1f6fd0" fill-opacity="0.12" stroke="#1f6fd0" stroke-width="0.8"/>
+<text x="8.0" y="20.0" font-size="16" fill="#222">lid  357 x 510 blank</text>
+<rect x="0.0" y="513.5" width="356.6" height="509.0" fill="#1f6fd0" fill-opacity="0.12" stroke="#1f6fd0" stroke-width="0.8"/>
+<text x="8.0" y="533.5" font-size="16" fill="#222">bottom  357 x 509 blank</text>
+<rect x="359.8" y="0.0" width="524.0" height="174.5" fill="#1f6fd0" fill-opacity="0.12" stroke="#1f6fd0" stroke-width="0.8"/>
+<text x="367.8" y="20.0" font-size="16" fill="#222">side_wall_a  524 x 174 blank</text>
+<rect x="359.8" y="177.5" width="524.0" height="174.5" fill="#1f6fd0" fill-opacity="0.12" stroke="#1f6fd0" stroke-width="0.8"/>
+<text x="367.8" y="197.5" font-size="16" fill="#222">side_wall_b  524 x 174 blank</text>
+<rect x="359.8" y="355.0" width="345.6" height="141.0" fill="#1f6fd0" fill-opacity="0.12" stroke="#1f6fd0" stroke-width="0.8"/>
+<text x="367.8" y="375.0" font-size="16" fill="#222">front_wall  346 x 141 blank</text>
+<rect x="359.8" y="499.0" width="345.6" height="166.5" fill="#1f6fd0" fill-opacity="0.12" stroke="#1f6fd0" stroke-width="0.8"/>
+<text x="367.8" y="519.0" font-size="16" fill="#222">back_wall  346 x 166 blank</text>
+<text x="0" y="1249.2" font-size="16" fill="#555">48 x 48 in panel (1219 sq). Dashed = first rip at 358. Blanks include 8 margin per side; kerf 3. Saw the blanks, then run the numbered .nc per blank.</text>
+</svg>

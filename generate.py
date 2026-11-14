@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 PARAMS = {
     "t": 13.0,              # measured primed-panel thickness
@@ -69,6 +69,9 @@ PARAMS = {
     # radius for the foot corners.
     "gridfinity": {"on": True, "pitch": 42.0, "cell": 37.8,
                    "depth": 2.8},
+    # 48x48 panel saw-cut layout (output/sheet_layout.svg): blanks =
+    # part + margin each way, kerf between saw cuts
+    "sheet": {"w": 1219.2, "h": 1219.2, "margin": 8.0, "kerf": 3.0},
     "engrave_d": 0.5,       # Kreg centerline ticks
     "gcode": {"tool_d": 6.35, "feed": 1800.0, "plunge": 500.0,
               "engrave_feed": 1200.0, "rpm": 18000, "stepdown": 4.0,
@@ -614,6 +617,58 @@ def build():
         print(f"  {nm:12s} {w:6.1f} x {h:6.1f}  x{n}")
     print(f"hardware: 12 Kreg tenons {tn['t']:.0f}x{tn['w']:.0f} "
           f"(edge plunge = len - {t:.0f}), 8 lock screws, glue")
+
+    sheet_layout(((("lid", lw, ll), ("bottom", bw, bd)),
+                  (("side_wall_a", D, H), ("side_wall_b", D, H),
+                   ("front_wall", iw, fw_h), ("back_wall", iw, bw_h))))
+
+
+def sheet_layout(cols):
+    """48x48 panel saw diagram: left column (lid+bottom) ripped off
+    first, then the right piece crosscut into wall strips. cols =
+    (left parts, right parts), each (name, part_w, part_h)."""
+    sh = PARAMS["sheet"]
+    mg, kf = sh["margin"], sh["kerf"]
+    place, rip = [], 0.0
+    for (nm, pw, ph) in cols[0]:
+        rip = max(rip, pw + 2 * mg)
+    y = 0.0
+    for nm, pw, ph in cols[0]:
+        place.append((nm, pw + 2 * mg, ph + 2 * mg, 0.0, y))
+        y += ph + 2 * mg + kf
+    x1, y = rip + kf, 0.0
+    for nm, pw, ph in cols[1]:
+        place.append((nm, pw + 2 * mg, ph + 2 * mg, x1, y))
+        y += ph + 2 * mg + kf
+    W, H = sh["w"], sh["h"]
+    L = [f'<svg xmlns="http://www.w3.org/2000/svg" '
+         f'viewBox="-25 -25 {W + 50} {H + 85}" '
+         f'width="{(W + 50) * 0.75}" height="{(H + 85) * 0.75}">',
+         f'<title>sheet_layout - crate v{VERSION}</title>',
+         f'<rect x="0" y="0" width="{W}" height="{H}" fill="none" '
+         f'stroke="#000" stroke-width="1.5"/>',
+         f'<line x1="{rip + kf / 2}" y1="0" x2="{rip + kf / 2}" '
+         f'y2="{H}" stroke="#c0169c" stroke-width="0.8" '
+         f'stroke-dasharray="8,5"/>']
+    for nm, bwx, bhy, x, yy in place:
+        L.append(f'<rect x="{x}" y="{yy}" width="{bwx}" '
+                 f'height="{bhy}" fill="#1f6fd0" fill-opacity="0.12" '
+                 f'stroke="#1f6fd0" stroke-width="0.8"/>')
+        L.append(f'<text x="{x + 8}" y="{yy + 20}" font-size="16" '
+                 f'fill="#222">{nm}  {bwx:.0f} x {bhy:.0f} blank'
+                 f'</text>')
+    L.append(f'<text x="0" y="{H + 30}" font-size="16" fill="#555">'
+             f'48 x 48 in panel ({W:.0f} sq). Dashed = first rip at '
+             f'{rip + kf / 2:.0f}. Blanks include {mg:.0f} margin '
+             f'per side; kerf {kf:.0f}. Saw the blanks, then run '
+             f'the numbered .nc per blank.</text>')
+    L.append("</svg>")
+    with open(os.path.join(OUT, "sheet_layout.svg"), "w") as f:
+        f.write("\n".join(L) + "\n")
+    used = max(p[3] + p[1] for p in place)
+    tall = max(p[4] + p[2] for p in place)
+    print(f"sheet layout -> output/sheet_layout.svg "
+          f"(uses {used:.0f} x {tall:.0f} of {W:.0f} sq)")
 
 
 if __name__ == "__main__":

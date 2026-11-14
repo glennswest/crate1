@@ -19,6 +19,9 @@ side-wall blanks, keep that lane clear too.
 (grooves live on the inner face; the lid groove exits the front).
 Cut one of each, never A twice.
 
+## Sheet layout
+One 48 x 48 in panel yields the whole crate: `output/sheet_layout.svg` shows the saw diagram - rip at 358, crosscut the left strip into lid + bottom blanks, crosscut the right piece into the four wall strips. Blanks include 8 mm margin per side (kerf 3). Everything cuts ONE-SIDED except the two end-wall blanks (grip pre-op, then the left-right flip).
+
 ## Joinery: Kreg EDGE loose tenons
 The end walls butt BETWEEN the side walls. Per corner, 3 tenons
 (8 × 22) + 2 lock screws:

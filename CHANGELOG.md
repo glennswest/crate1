@@ -1,5 +1,18 @@
 # Changelog
 
+## [v0.4.0] — 2026-11-14
+
+### Added
+- **feat:** 48x48 sheet layout — generate.py now also emits
+  `output/sheet_layout.svg`, the saw diagram cutting one 1219 sq
+  panel into all six blanks (left column lid + bottom, rip at 358,
+  right piece crosscut into the wall strips; blanks = part + 8/side,
+  kerf 3; uses 884 x 1022). `PARAMS["sheet"]`.
+
+### Documentation
+- **docs:** Sheet layout sections in README/ASSEMBLY; noted the
+  workflow is one-sided except the two end-wall grip flips.
+
 ## [v0.3.0] — 2026-11-14
 
 ### Added
