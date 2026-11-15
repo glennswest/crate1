@@ -1,8 +1,22 @@
 # Changelog
 
-## [Unreleased]
+## [v0.8.0] — 2026-11-15
 
-### 2026-11-14
+### Added
+- **feat:** `PARAMS["primed"]` stock switch (owner: production goes
+  to RAW sanded lightweight ply, stained army-green or black with
+  airbrushed stencil logos; the primed panels are test articles
+  only). primed=False drops every primer-skim pocket — glue bonds
+  raw wood directly and the walls seat at full depth. Verified:
+  primed=True output unchanged; primed=False emits all files with
+  zero skims and a clean nest.
+
+### Documentation
+- **docs:** ASSEMBLY "Stock finish" section — the raw-production
+  switch procedure (mic the sheet -> set t in BOTH repos) and the
+  military-crate finish schedule: stain/dye, dewaxed-shellac seal
+  (stops stencil wicking), airbrush stencil (CNC-cut template
+  option), flat topcoat.
 - **docs:** ASSEMBLY sheet route names the flip-dog options: 32 mm
   chamfered 3/4in dowel, or the printed two-step dogs in spoilboard
   `print/flip_dog.stl` (O19.2 upper section halves the panel-hole

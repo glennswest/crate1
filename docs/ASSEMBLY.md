@@ -68,7 +68,30 @@ The end walls butt BETWEEN the side walls. Per corner, 3 tenons
   tenons; GRK #8 into the end-wall edge. Dry-build rule: tenons
   align, screws lock, glue makes it permanent.
 
-## Glue prep — the machine strips the primer (v0.3.0)
+## Stock finish — primed test articles, raw production (v0.8.0)
+The test articles cut from the on-hand PRIMED panels; everything in
+the "Glue prep" section below applies to them. The production run is
+**raw sanded lightweight ply** — set `PARAMS["primed"] = False` and
+regenerate: every skim disappears (glue bonds raw wood directly) and
+the walls seat at full depth, no proud-tenon allowance. Mic the new
+sheet and set `PARAMS["t"]` in BOTH crate repos before cutting.
+
+Production finish schedule (military-crate look):
+1. Machine and assemble raw (glue needs no prep on raw wood).
+2. Stain or dye the assembled crate — army-green (olive-drab water
+   dye, or thinned milk paint so the grain shows) or black (ebony
+   stain / India-ink wash). Water-based keeps the weight down and
+   dries fast on thin ply.
+3. **Seal coat** — one light pass of dewaxed shellac. Stain alone
+   doesn't seal; without this the stencil paint wicks along the
+   grain and every logo edge fuzzes.
+4. Stencil the logos: airbrush at 15–25 psi, white/ivory, several
+   dust coats, template held flat with repositionable adhesive. The
+   CNC can cut the template from 3 mm hardboard (∅6.35 bit → ≥6.5 mm
+   strokes, 3.2 mm inside radii, bridges on enclosed letters).
+5. Flat/matte topcoat over everything.
+
+## Glue prep — the machine strips the primer (primed test stock only)
 PVA doesn't bond to primer; a glued joint on primed stock is only as
 strong as the primer's grip on the panel. The tenons, slots and Kreg
 mortises are all freshly machined bare wood. The one primed glue

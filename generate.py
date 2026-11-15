@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 
 PARAMS = {
     "t": 13.0,              # measured primed-panel thickness
@@ -55,9 +55,15 @@ PARAMS = {
     "hand_grip": {"on": True, "w": 100.0, "h": 30.0, "depth": 7.0,
                   "center_z": 70.0},   # center height above the feet
     "pull": {"w": 60.0, "h": 25.0, "depth": 7.0, "from_front": 35.0},
+    # STOCK FINISH: the test articles cut from primed panels; the
+    # production run is RAW sanded lightweight ply (stained army
+    # green / black, stenciled). primed=False drops every skim -
+    # glue bonds raw wood directly. Mic the new sheet -> set t.
+    "primed": True,
     # PVA won't bond to primer: skim the glue bands to bare wood
     # with the bit (owner: no sanding). ext = overshoot past the
-    # mating wall face, hidden margin inside the joint.
+    # mating wall face, hidden margin inside the joint. Only
+    # emitted when primed=True.
     "skim": {"d": 0.3, "ext": 0.5},
     # Gridfinity sockets in the bottom panel's INSIDE face, blind
     # (the floor is the pest seal - nothing goes through). A straight
@@ -488,12 +494,14 @@ def build():
         p.relief(fb + off, base - off)
     # primer skims (INNER face): the butt-joint glue bands where the
     # end-wall edges land - 0.3 off, glue meets bare wood. Cut before
-    # the slots (list order); hidden inside the joints.
-    sk = P["skim"]
-    p.pocket(0, base, t + sk["ext"], base + fw_h, sk["d"],
-             "primer skim - front wall butt face glue band")
-    p.pocket(D - t - sk["ext"], base, D, base + bw_h, sk["d"],
-             "primer skim - back wall butt face glue band")
+    # the slots (list order); hidden inside the joints. Primed test
+    # stock only - raw production ply glues as-is.
+    if P["primed"]:
+        sk = P["skim"]
+        p.pocket(0, base, t + sk["ext"], base + fw_h, sk["d"],
+                 "primer skim - front wall butt face glue band")
+        p.pocket(D - t - sk["ext"], base, D, base + bw_h, sk["d"],
+                 "primer skim - back wall butt face glue band")
     # grooves (INNER face): bottom stopped, lid open at the front
     p.pocket(t - gd, g1y0, D - t + gd, g1y1, gd,
              "bottom panel groove, stopped both ends")

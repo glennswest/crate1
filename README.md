@@ -27,6 +27,11 @@ same crate with CNC box-finger corners).
 - **Primer skims** — the bit strips the primed glue bands (butt
   faces on the side walls' inner faces, 0.3 deep) so the glue meets
   bare wood. No sanding.
+- **Raw-wood production (v0.8.0)** — test articles are primed;
+  production cuts from raw sanded lightweight ply with
+  `PARAMS["primed"] = False` (skims auto-drop), then army-green or
+  black stain, seal, airbrushed stencil logos, flat topcoat —
+  schedule in docs/ASSEMBLY.md.
 - **One panel, TWO crates, two runs** — no sawing: the short run
   bores two 3/4in flip holes over the bed's own dog grid + the four
   mirrored grips; flip left-right onto two dogs (914 mm baseline,
