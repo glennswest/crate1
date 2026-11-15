@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.9.0"
+VERSION = "0.10.0"
 
 PARAMS = {
     "t": 13.0,              # measured primed-panel thickness
@@ -55,6 +55,16 @@ PARAMS = {
     "hand_grip": {"on": True, "w": 100.0, "h": 30.0, "depth": 7.0,
                   "center_z": 70.0},   # center height above the feet
     "pull": {"w": 60.0, "h": 25.0, "depth": 7.0, "from_front": 35.0},
+    # Accessory mount grid: brass M6 x 10 screw-in inserts in the
+    # side walls' OUTER faces - bolt-on drawer rails, handles,
+    # french cleats, ganging; empty holes take black button heads.
+    # Blind d9 x 11 bores (10 insert + 1 chip room, 2 web to the
+    # inner face), cut OUTER FACE UP (side_wall_mount pre-op / the
+    # sheet short run). xs symmetric about D/2 so the pattern
+    # survives the sheet flip and the a/b mirror. Visible on the
+    # show face - set on=False for clean-sided crates.
+    "mount": {"on": True, "d": 9.0, "depth": 11.0, "z": 110.0,
+              "xs": (100.0, 254.0, 408.0)},
     # STOCK FINISH: the test articles cut from primed panels; the
     # production run is RAW sanded lightweight ply (stained army
     # green / black, stenciled). primed=False drops every skim -
@@ -167,6 +177,7 @@ class Part:
         self.dims, self.thrus, self.pockets = [], [], []
         self.engraves, self.marks, self.notes = [], [], []
         self.reliefs = []
+        self.bores = []
 
     def dimple(self, x, y, label, depth=2.0):
         self.dims.append((x, y, depth, label))
@@ -179,6 +190,11 @@ class Part:
 
     def pocket(self, x0, y0, x1, y1, depth, label):
         self.pockets.append((x0, y0, x1, y1, depth, label))
+
+    def bore(self, x, y, d, depth, label):
+        """Round bore > tool_d: orbit-cleared, blind (depth < t) or
+        through."""
+        self.bores.append((x, y, d, depth, label))
 
     def engrave_line(self, x0, y0, x1, y1):
         self.engraves.append([(x0, y0), (x1, y1)])
@@ -222,7 +238,13 @@ class Part:
             L.append(f'<circle cx="{x}" cy="{y}" r="3.0" fill="none" '
                      f'stroke="{COLORS["THRU"]}" stroke-width="0.7">'
                      f'<title>{lb}</title></circle>')
+        for x, y, d, dp, lb in self.bores:
+            L.append(f'<circle cx="{x}" cy="{y}" r="{d / 2}" '
+                     f'fill="none" stroke="{COLORS["BLIND"]}" '
+                     f'stroke-width="0.7"><title>{lb}</title>'
+                     '</circle>')
         for x, y in self.reliefs:
+
             L.append(f'<circle cx="{x}" cy="{y}" r="3.18" fill="none" '
                      f'stroke="{COLORS["THRU"]}" stroke-width="0.4" '
                      f'stroke-dasharray="1.5,1.5">'
@@ -275,6 +297,17 @@ class Part:
         for x0, y0, dp, lb in self.dims:
             rapid(x0 + ox, y0 + oy)
             L.append(f"G1 Z{-dp:.3f} F{G['plunge']:.0f}")
+            up()
+        for bx, by, bdi, dp, lb in self.bores:
+            ro = (bdi - td) / 2.0
+            zf = -min(dp, st + G["overcut"]) if dp < st else thru_z
+            rapid(bx - ro + ox, by + oy)
+            z = 0.0
+            while z > zf + 1e-6:
+                z = max(zf, z - 2.0)
+                L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
+                L.append(f"G2 X{bx - ro + ox:.3f} Y{by + oy:.3f} "
+                         f"I{ro:.3f} J0.000 F{G['feed']:.0f}")
             up()
         for px0, py0, px1, py1, dp, lb in self.pockets:
             x0, y0 = px0 + ox, py0 + oy
@@ -409,6 +442,8 @@ def mirrored(p, name, desc):
     q.dims = [(p.w - x, y, d, lb) for x, y, d, lb in p.dims]
     q.thrus = [(p.w - x, y, lb) for x, y, lb in p.thrus]
     q.reliefs = [(p.w - x, y) for x, y in p.reliefs]
+    q.bores = [(p.w - x, y, d, dp, lb)
+               for x, y, d, dp, lb in p.bores]
     q.pockets = [(p.w - x1, y0, p.w - x0, y1, dp, lb)
                  for x0, y0, x1, y1, dp, lb in p.pockets]
     q.engraves = [[(p.w - x, y) for x, y in pts]
@@ -519,6 +554,12 @@ def build():
         for cz in lks:
             p.thru(cx, cz, "lock screw clearance d6 into the end "
                    "wall edge")
+    mt = P["mount"]
+    if mt["on"]:
+        for mx in mt["xs"]:
+            p.mark_circle(mx, mt["z"], mt["d"],
+                          "M6 insert bore - OUTER face, cut in the "
+                          "side_wall_mount pre-op")
     p.mark_line(0, g2y0, 0, g2y1, "lid slides IN here")
     p.note(150, H - 25, "INNER face up - grooves on this face")
     p.write()
@@ -527,6 +568,23 @@ def build():
                  "MIRRORED (chiral pair), drawn INNER FACE UP, front "
                  "end at x=D side. Cut this file, not A twice.")
     q.write()
+    if mt["on"]:
+        m = Part("side_wall_mount",
+                 "accessory-mount pre-op - OUTER FACE UP: run on "
+                 "BOTH side-wall blanks BEFORE the wall files, then "
+                 "flip left-right (same bottom edge down). Blind "
+                 "d9 x 11 bores for brass M6 x 10 screw-in inserts "
+                 "- drawer rails / handles / cleats bolt on with M6 "
+                 "button heads; park screws in empty holes.",
+                 D, H, outline=False)
+        for mx in mt["xs"]:
+            m.bore(mx, mt["z"], mt["d"], mt["depth"],
+                   "M6 x 10 insert bore d9 x 11, blind")
+        for x0, y0, x1, y1 in ((0, 0, D, 0), (D, 0, D, H),
+                               (D, H, 0, H), (0, H, 0, 0)):
+            m.mark_line(x0, y0, x1, y1,
+                        "blank/part boundary - NOT cut here")
+        m.write()
 
     # ---------------- end walls -----------------------------------
     def end_wall(name, wh, tzs, desc):
@@ -672,6 +730,8 @@ def rotated(p, name):
     q.dims = [(y, p.w - x, d, lb) for x, y, d, lb in p.dims]
     q.thrus = [(y, p.w - x, lb) for x, y, lb in p.thrus]
     q.reliefs = [(y, p.w - x) for x, y in p.reliefs]
+    q.bores = [(y, p.w - x, d, dp, lb)
+               for x, y, d, dp, lb in p.bores]
     q.pockets = [(y0, p.w - x1, y1, p.w - x0, dp, lb)
                  for x0, y0, x1, y1, dp, lb in p.pockets]
     q.engraves = [[(y, p.w - x) for x, y in pts]
@@ -771,7 +831,7 @@ def sheet_layout(pl):
     tall = max(oy + p.h for p, ox, oy in pl)
     wn = sh["win"]
     if used + 3.3 > wn[1] or tall + 3.3 > wn[2] \
-            or min(ox for p, ox, oy in pl) - 8.1 < wn[0]:
+            or min(ox for p, ox, oy in pl) - 3.3 < wn[0]:
         print("  *** TRAVEL GUARD: nest exceeds the machine window"
               f" {wn} - DO NOT CUT, fix the layout")
     print(f"sheet layout -> {os.path.basename(OUT)}/sheet_layout.svg (2 crates, "
@@ -833,6 +893,16 @@ def sheet_files(pl):
         g.pocket(mx - gw / 2, ay - gh / 2,
                  mx + gw / 2, ay + gh / 2, hg["depth"],
                  f"{p.name} grip, mirrored (far side)")
+    mt = P["mount"]
+    if mt["on"]:
+        for p, ox, oy in pl:
+            if not p.name.startswith("side_wall"):
+                continue
+            # side walls lie rotated 90: part (x, z) -> (z, w - x)
+            for sx in mt["xs"]:
+                ax, ay = ox + mt["z"], oy + p.h - sx
+                g.bore(2 * A - ax, ay, mt["d"], mt["depth"],
+                       f"{p.name} M6 insert bore, mirrored")
     g.nc_features(C)
     C["L"] += ["M5"] + PARK + ["M30"]
     with open(os.path.join(OUT, "sheet_short_run.nc"), "w") as f:

@@ -10,10 +10,12 @@ green = engraved line, grey dashed = reference mark).
 ## Cut order (stick: /Volumes/MASSO/crate1/)
 10 sheet_short_run + 11 sheet_long_run = the full-sheet route
 (see Sheet routes below). Per-blank files:
-00 side_wall_a → 01 side_wall_b → 02 front_wall_grip →
-03 front_wall → 04 back_wall_grip → 05 back_wall → 06 bottom →
-07 lid. The *_grip files are OUTER-FACE-UP pre-ops: run the grip
-pocket on the blank's outer face first, flip the blank left-right
+00 side_wall_mount (run on BOTH side-wall blanks) →
+01 side_wall_a → 02 side_wall_b → 03 front_wall_grip →
+04 front_wall → 05 back_wall_grip → 06 back_wall → 07 bottom →
+08 lid. side_wall_mount and the *_grip files are OUTER-FACE-UP
+pre-ops: run the outer-face features (insert bores / grip
+pocket) on the blank's outer face first, flip the blank left-right
 (same bottom edge down), then run the wall file. A grip tolerates a
 few mm of registration error — no pins needed. Blanks cut inner-face-up; XY0 = blank lower-left,
 Z0 = stock top. Brad-nail the margins ≥15 mm off every cut line —
@@ -118,6 +120,42 @@ goes through — the floor stays a pest seal. Webs are 4.2 mm; any
 multi-cell bin fits (feet are per-cell). Cut the bottom blank
 **inside face up**. Set `PARAMS["gridfinity"]["on"] = False` for a
 plain floor.
+
+## Accessory mount grid (v0.10.0)
+Each side wall's OUTER face carries three blind d9 x 11 bores at
+x 100 / 254 / 408, center z 110 — thread in **brass M6 x 10
+screw-in inserts** (same family as the spoilboard bed inserts,
+short length for the 13 wall; a 2 mm web remains to the inner
+face). Everything bolts on with M6 button heads + washers.
+
+Rail options for side-hung drawer duty:
+- **UHMW bar 3/4 x 1/2** — slickest slide, no finish needed; drill
+  and counterbore 3 holes. The drawer feel winner.
+- **CNC-cut ply rail** (508 x 25 x 13, 3 counterbored holes) — free
+  from panel waste, stains with the crate; wax the bearing edge.
+- **Aluminum angle 3/4 x 3/4 x 1/16** — stiffest, the horizontal
+  leg doubles as a dust lip; hardware-store stock.
+- **Ball-bearing drawer slides** (~450 full extension) — real
+  drawer feel + soft close; mount through the slide's holes with
+  M6 heads (fit varies by slide — verify hole lineup at z 110).
+
+The rack side stays dumb: hardwood cleats or grooves the rails ride
+in; a pan-head stop screw at each groove's front retains the drawer
+(lift at full extension to remove the crate).
+
+Other uses of the same pattern: bolt-on handles, a french cleat for
+wall-hanging, ganging two crates side by side. Park black button
+heads in empty inserts — reads as transit-case hardware on the
+stained crates. The bores ARE visible on the show face: set
+`PARAMS["mount"]["on"] = False` for clean-sided crates. The pattern
+is symmetric about the wall center, so it survives the a/b mirror
+and the sheet flip.
+
+Cutting: the per-blank route runs **00 side_wall_mount** OUTER FACE
+UP on both side-wall blanks first, flip left-right (same bottom
+edge down), then the wall file — the same dance as the end-wall
+grips. On the sheet route the bores join the short run
+automatically (12 bores, mirrored about the flip axis).
 
 ## Assembly sequence
 1. Dry-fit everything first — no glue. Check the skim strips are

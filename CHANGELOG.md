@@ -1,5 +1,26 @@
 # Changelog
 
+## [v0.10.0] — 2026-11-15
+
+### Added
+- **feat:** accessory MOUNT GRID (owner: brass inserts + bolt-on
+  rails): three blind d9 x 11 bores per side wall OUTER face
+  (x 100/254/408, z 110, symmetric so the pattern survives mirror
+  and flip) for brass M6 x 10 screw-in inserts — drawer rails,
+  handles, french cleat, ganging. New Part.bore() orbit feature.
+  New 00 side_wall_mount outer-face pre-op (per-blank route);
+  the sheet short run gains the 12 bores mirrored about the flip
+  axis. Per-blank files renumbered 00-08 (walls shift +1).
+  `PARAMS["mount"]["on"] = False` deletes it all (visible on the
+  show face).
+
+### Fixed
+- **fix:** TRAVEL GUARD false positive — the left-edge margin used
+  8.1 where the true tool-radius margin is 3.3, so the guard fired
+  on every legal nest (leftmost toolpath -13.2 vs window -15). It
+  had printed unseen during the v0.8.0/v0.9.0 regenerations; the
+  shipped nests were verified in-window all along.
+
 ## [v0.9.0] — 2026-11-15
 
 ### Added
