@@ -32,10 +32,12 @@ same crate with CNC box-finger corners).
   `PARAMS["primed"] = False` (skims auto-drop), then army-green or
   black stain, seal, airbrushed stencil logos, flat topcoat —
   schedule in docs/ASSEMBLY.md.
-- **Accessory mount grid (v0.10.0)** — three brass M6x10 insert
-  bores per side wall (outer face, blind d9x11): bolt-on drawer
-  rails (UHMW / ply / alu angle / slides), handles, french cleat,
-  ganging. `PARAMS["mount"]["on"] = False` for clean sides.
+- **Soft-close drawer option (v0.11.0)** — three brass M4 insert
+  bores per side wall (outer face, blind d6.75x10.5) matched to
+  the **Accuride 3832-C18EC** full-extension soft-close slide:
+  the crate side-hangs as a kitchen-style drawer and still lifts
+  out (front disconnect). Same inserts take handles / cleats.
+  `PARAMS["mount"]["on"] = False` for clean sides.
 - **One panel, TWO crates, two runs** — no sawing: the short run
   bores two 3/4in flip holes over the bed's own dog grid + the four
   mirrored grips; flip left-right onto two dogs (914 mm baseline,

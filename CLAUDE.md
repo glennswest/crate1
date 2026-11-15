@@ -9,7 +9,7 @@ cheap stock. Sibling repo **crate2** is the identical crate with CNC
 box-finger corners instead; cut both, compare.
 
 ## Version
-- Current: **0.10.0**
+- Current: **0.11.0**
 - Version locations: this file, `CHANGELOG.md`, `generate.py` (`VERSION`)
 
 ## Owner constraints
@@ -73,9 +73,15 @@ box-finger corners instead; cut both, compare.
   tenons) or plan to trim tenons to plunge + 13
 - [ ] Cut, assemble dry (tenons + lock screws), compare with crate2
 
-## Pending (owner, 2026-11-15): soft-close drawer slides
-Rail choice = ball-bearing FULL-EXTENSION SOFT-CLOSE side-mount
-slides (kitchen-drawer feel). BUY FIRST, then regenerate:
+## Drawer slides (RESOLVED v0.11.0, owner 2026-11-15)
+Slide = **Accuride 3832-C18EC** (18in full-ext soft-close, 100lb,
+M4 fixing). Mount grid retargeted from its published tech sheet:
+inserts E-Z LOK 400-M4 brass, bores d6.75 x 10.5 at xs 38.1 /
+131.0 / 423.3, z 110; chiral pre-ops 00/01. REMAINING owner steps:
+buy slides + 400-M4 inserts; TEST-ARTICLE check = hold the real
+drawer member on a cut wall, confirm all three holes (rear is
+slotted, ~1mm slack) and insert grip in the ply (epoxy-set if it
+strips); rack bay 382.6. Superseded plan below kept for history:
 - 450 mm (18in) length (crate side is 508), 45 mm profile, 100 lb
   class, 12.7 mm per side clearance. One pair per drawer-crate.
 - Slide holes take #8 / ~4 mm screws -> the M6 grid will NOT pass

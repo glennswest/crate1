@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.10.0"
+VERSION = "0.11.0"
 
 PARAMS = {
     "t": 13.0,              # measured primed-panel thickness
@@ -55,16 +55,22 @@ PARAMS = {
     "hand_grip": {"on": True, "w": 100.0, "h": 30.0, "depth": 7.0,
                   "center_z": 70.0},   # center height above the feet
     "pull": {"w": 60.0, "h": 25.0, "depth": 7.0, "from_front": 35.0},
-    # Accessory mount grid: brass M6 x 10 screw-in inserts in the
-    # side walls' OUTER faces - bolt-on drawer rails, handles,
-    # french cleats, ganging; empty holes take black button heads.
-    # Blind d9 x 11 bores (10 insert + 1 chip room, 2 web to the
-    # inner face), cut OUTER FACE UP (side_wall_mount pre-op / the
-    # sheet short run). xs symmetric about D/2 so the pattern
-    # survives the sheet flip and the a/b mirror. Visible on the
-    # show face - set on=False for clean-sided crates.
-    "mount": {"on": True, "d": 9.0, "depth": 11.0, "z": 110.0,
-              "xs": (100.0, 254.0, 408.0)},
+    # Accessory mount grid, matched to the ACCURIDE 3832-C18EC
+    # 18in full-extension soft-close slide (kitchen-drawer feel;
+    # Accuride's own fixing spec is M4 screws, head <= d9.6 x 2.5).
+    # Inserts: E-Z LOK 400-M4 brass knife-thread, 9.5 long, 17/64
+    # (6.75) bore -> blind d6.75 x 10.5, 2.5 web to the inner face.
+    # xs = slide setback 3.0 + drawer-member holes 35.1 / 128.0 /
+    # ~420.3 (rear slot, +-1 slack - VERIFY on the test article
+    # against the real slide before production). z 110 = slide
+    # centerline; the 45.7 profile spans 87.2-132.8, inside the
+    # flat outer-face band. ASYMMETRIC pattern -> chiral pre-ops
+    # side_wall_a_mount / side_wall_b_mount, cut OUTER FACE UP.
+    # Same inserts also take handles / cleats / ganging screws.
+    # Visible on the show face - on=False for clean-sided crates.
+    "mount": {"on": True, "d": 6.75, "depth": 10.5, "z": 110.0,
+              "xs": (38.1, 131.0, 423.3),
+              "slide": "Accuride 3832-C18EC"},
     # STOCK FINISH: the test articles cut from primed panels; the
     # production run is RAW sanded lightweight ply (stained army
     # green / black, stenciled). primed=False drops every skim -
@@ -558,8 +564,8 @@ def build():
     if mt["on"]:
         for mx in mt["xs"]:
             p.mark_circle(mx, mt["z"], mt["d"],
-                          "M6 insert bore - OUTER face, cut in the "
-                          "side_wall_mount pre-op")
+                          "M4 insert bore - OUTER face, cut in the "
+                          "side_wall_*_mount pre-op")
     p.mark_line(0, g2y0, 0, g2y1, "lid slides IN here")
     p.note(150, H - 25, "INNER face up - grooves on this face")
     p.write()
@@ -569,22 +575,30 @@ def build():
                  "end at x=D side. Cut this file, not A twice.")
     q.write()
     if mt["on"]:
-        m = Part("side_wall_mount",
-                 "accessory-mount pre-op - OUTER FACE UP: run on "
-                 "BOTH side-wall blanks BEFORE the wall files, then "
-                 "flip left-right (same bottom edge down). Blind "
-                 "d9 x 11 bores for brass M6 x 10 screw-in inserts "
-                 "- drawer rails / handles / cleats bolt on with M6 "
-                 "button heads; park screws in empty holes.",
-                 D, H, outline=False)
-        for mx in mt["xs"]:
-            m.bore(mx, mt["z"], mt["d"], mt["depth"],
-                   "M6 x 10 insert bore d9 x 11, blind")
-        for x0, y0, x1, y1 in ((0, 0, D, 0), (D, 0, D, H),
-                               (D, H, 0, H), (0, H, 0, 0)):
-            m.mark_line(x0, y0, x1, y1,
-                        "blank/part boundary - NOT cut here")
-        m.write()
+        # The slide hole pattern is asymmetric, so A and B need
+        # chiral pre-ops. Cut outer-face-up, then the left-right
+        # blank flip maps pre-op x -> D - x in the wall file frame:
+        # A's pre-op bores at D - xs, B's at xs.
+        for mnm, mxs in (("side_wall_a_mount",
+                          [D - x for x in mt["xs"]]),
+                         ("side_wall_b_mount", list(mt["xs"]))):
+            m = Part(mnm,
+                     f"accessory-mount pre-op for {mnm[:11]} - "
+                     "OUTER FACE UP: run on that blank BEFORE its "
+                     "wall file, then flip left-right (same bottom "
+                     "edge down). Blind d6.75 x 10.5 bores for "
+                     "E-Z LOK 400-M4 brass inserts, matched to the "
+                     f"{mt['slide']} drawer member (M4 pan/button "
+                     "heads). CHIRAL - do not swap A/B.",
+                     D, H, outline=False)
+            for mx in mxs:
+                m.bore(mx, mt["z"], mt["d"], mt["depth"],
+                       "M4 insert bore d6.75 x 10.5, blind")
+            for x0, y0, x1, y1 in ((0, 0, D, 0), (D, 0, D, H),
+                                   (D, H, 0, H), (0, H, 0, 0)):
+                m.mark_line(x0, y0, x1, y1,
+                            "blank/part boundary - NOT cut here")
+            m.write()
 
     # ---------------- end walls -----------------------------------
     def end_wall(name, wh, tzs, desc):
@@ -895,14 +909,16 @@ def sheet_files(pl):
                  f"{p.name} grip, mirrored (far side)")
     mt = P["mount"]
     if mt["on"]:
+        # mark-driven: each wall part carries its insert-bore marks,
+        # already mapped through mirrored()/rotated(), so chirality
+        # is free - just mirror each mark about the flip axis.
         for p, ox, oy in pl:
-            if not p.name.startswith("side_wall"):
-                continue
-            # side walls lie rotated 90: part (x, z) -> (z, w - x)
-            for sx in mt["xs"]:
-                ax, ay = ox + mt["z"], oy + p.h - sx
+            for mk in p.marks:
+                if mk[0] != "c" or "insert bore" not in mk[4]:
+                    continue
+                ax, ay = ox + mk[1], oy + mk[2]
                 g.bore(2 * A - ax, ay, mt["d"], mt["depth"],
-                       f"{p.name} M6 insert bore, mirrored")
+                       f"{p.name} M4 insert bore, mirrored")
     g.nc_features(C)
     C["L"] += ["M5"] + PARK + ["M30"]
     with open(os.path.join(OUT, "sheet_short_run.nc"), "w") as f:

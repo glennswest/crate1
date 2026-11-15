@@ -1,5 +1,25 @@
 # Changelog
 
+## [v0.11.0] — 2026-11-15
+
+### Changed
+- **feat:** mount grid retargeted to the chosen slide (owner:
+  "quality at a modest price") — **Accuride 3832-C18EC** 18in
+  full-extension soft-close. Inserts switch M6 -> **E-Z LOK
+  400-M4 brass** (Accuride's fixing spec is M4; slide holes won't
+  pass M6): bores d9x11 -> **d6.75 x 10.5** at the C18EC
+  drawer-member holes **38.1 / 131.0 / 423.3** (setback 3.0 +
+  35.1 / 128.0 / ~420.3 rear slot), z 110 = slide centerline.
+  Pattern is asymmetric -> chiral pre-ops **00 side_wall_a_mount /
+  01 side_wall_b_mount** replace the shared file (per-blank files
+  renumbered 00-09); the sheet short run now generates its 12
+  bores from each wall's own marks, so chirality and any future
+  pattern change follow automatically. Verified: pre-op flip maps
+  exactly onto both walls' patterns; 12/12 sheet bores match
+  predicted positions. Rear hole position derives from the
+  published tech sheets (US next-gen + EU 450) - verify on a test
+  article before production.
+
 ## [Unreleased]
 
 ### 2026-11-15

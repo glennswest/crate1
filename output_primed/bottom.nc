@@ -1,4 +1,4 @@
-(bottom - crate1 v0.10.0)
+(bottom - crate1 v0.11.0)
 (bottom panel 340.6 x 493.0 - floats in the stopped grooves, captured at glue-up. Gridfinit)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)

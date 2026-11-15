@@ -12,11 +12,11 @@ STICK, SUB = "/Volumes/MASSO", "crate1"
 # the raw-production tree instead
 TREE = "output_raw" if "raw" in sys.argv[1:] else "output_primed"
 src = os.path.join(os.path.dirname(os.path.abspath(__file__)), TREE)
-NUM = {"side_wall_mount": "00",
-       "side_wall_a": "01", "side_wall_b": "02",
-       "front_wall_grip": "03", "front_wall": "04",
-       "back_wall_grip": "05", "back_wall": "06",
-       "bottom": "07", "lid": "08",
+NUM = {"side_wall_a_mount": "00", "side_wall_b_mount": "01",
+       "side_wall_a": "02", "side_wall_b": "03",
+       "front_wall_grip": "04", "front_wall": "05",
+       "back_wall_grip": "06", "back_wall": "07",
+       "bottom": "08", "lid": "09",
        "sheet_short_run": "10", "sheet_long_run": "11"}
 if not os.path.isdir(STICK):
     sys.exit("MASSO stick not mounted")

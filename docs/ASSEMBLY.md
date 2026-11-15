@@ -10,10 +10,10 @@ green = engraved line, grey dashed = reference mark).
 ## Cut order (stick: /Volumes/MASSO/crate1/)
 10 sheet_short_run + 11 sheet_long_run = the full-sheet route
 (see Sheet routes below). Per-blank files:
-00 side_wall_mount (run on BOTH side-wall blanks) →
-01 side_wall_a → 02 side_wall_b → 03 front_wall_grip →
-04 front_wall → 05 back_wall_grip → 06 back_wall → 07 bottom →
-08 lid. side_wall_mount and the *_grip files are OUTER-FACE-UP
+00 side_wall_a_mount (blank A) → 01 side_wall_b_mount (blank B —
+CHIRAL, don't swap) → 02 side_wall_a → 03 side_wall_b →
+04 front_wall_grip → 05 front_wall → 06 back_wall_grip →
+07 back_wall → 08 bottom → 09 lid. side_wall_mount and the *_grip files are OUTER-FACE-UP
 pre-ops: run the outer-face features (insert bores / grip
 pocket) on the blank's outer face first, flip the blank left-right
 (same bottom edge down), then run the wall file. A grip tolerates a
@@ -121,41 +121,45 @@ multi-cell bin fits (feet are per-cell). Cut the bottom blank
 **inside face up**. Set `PARAMS["gridfinity"]["on"] = False` for a
 plain floor.
 
-## Accessory mount grid (v0.10.0)
-Each side wall's OUTER face carries three blind d9 x 11 bores at
-x 100 / 254 / 408, center z 110 — thread in **brass M6 x 10
-screw-in inserts** (same family as the spoilboard bed inserts,
-short length for the 13 wall; a 2 mm web remains to the inner
-face). Everything bolts on with M6 button heads + washers.
+## Accessory mount grid (v0.11.0) — Accuride 3832-C18EC
+The chosen rail is the **Accuride 3832-C18EC**: 18in (450)
+full-extension ball-bearing side-mount with Easy-Close soft close,
+100 lb/pair, handed-lever front disconnect — the kitchen-cabinet
+slide. Accuride's fixing spec is **M4 screws** (head <= d9.6 x
+2.5), so each side wall's OUTER face carries three blind
+**d6.75 x 10.5** bores for **E-Z LOK 400-M4 brass knife-thread
+inserts** (9.5 long, 17/64 drill, 2.5 web to the inner face).
 
-Rail options for side-hung drawer duty:
-- **UHMW bar 3/4 x 1/2** — slickest slide, no finish needed; drill
-  and counterbore 3 holes. The drawer feel winner.
-- **CNC-cut ply rail** (508 x 25 x 13, 3 counterbored holes) — free
-  from panel waste, stains with the crate; wax the bearing edge.
-- **Aluminum angle 3/4 x 3/4 x 1/16** — stiffest, the horizontal
-  leg doubles as a dust lip; hardware-store stock.
-- **Ball-bearing drawer slides** (~450 full extension) — real
-  drawer feel + soft close; mount through the slide's holes with
-  M6 heads (fit varies by slide — verify hole lineup at z 110).
+Insert positions = slide setback 3.0 + the C18EC drawer-member
+holes: x **38.1 / 131.0 / 423.3**, z **110** (slide centerline;
+the 45.7 profile spans 87.2–132.8 on the flat outer band). The
+rear position (423.3) sits in a slotted hole with ~1 mm slack —
+**VERIFY all three against the real slide on a TEST ARTICLE wall
+before cutting production.** The cam adjuster goes unscrewed (CNC
+placement replaces its +-1.6 vertical adjustment). Knife-thread
+brass is spec'd for hardwood: test grip in the lightweight ply —
+if it strips, epoxy-set the inserts.
 
-The rack side stays dumb: hardwood cleats or grooves the rails ride
-in; a pan-head stop screw at each groove's front retains the drawer
-(lift at full extension to remove the crate).
+Crate-as-drawer numbers: construct opening = crate W + 27.0
+(Accuride: drawer 1-1/16 less than opening) -> rack bay ~382.6
+wide; slide front 3.0 back from the crate front; the front
+disconnect levers let a crate lift out and go back to stacking
+duty. Inserts also take handles / french cleat / ganging screws
+(M4 pan or button heads; park screws in empty inserts).
 
 Other uses of the same pattern: bolt-on handles, a french cleat for
-wall-hanging, ganging two crates side by side. Park black button
-heads in empty inserts — reads as transit-case hardware on the
+wall-hanging, ganging two crates side by side. Park black screws in empty inserts — reads as transit-case hardware on the
 stained crates. The bores ARE visible on the show face: set
 `PARAMS["mount"]["on"] = False` for clean-sided crates. The pattern
 is symmetric about the wall center, so it survives the a/b mirror
 and the sheet flip.
 
-Cutting: the per-blank route runs **00 side_wall_mount** OUTER FACE
-UP on both side-wall blanks first, flip left-right (same bottom
-edge down), then the wall file — the same dance as the end-wall
-grips. On the sheet route the bores join the short run
-automatically (12 bores, mirrored about the flip axis).
+Cutting: the pattern is ASYMMETRIC, so the pre-ops are CHIRAL —
+**00 side_wall_a_mount** on blank A, **01 side_wall_b_mount** on
+blank B (do not swap), each OUTER FACE UP, then flip left-right
+(same bottom edge down) and run the wall file. On the sheet route
+the 12 bores join the short run automatically, chirality included
+(they're generated from each wall's own marks).
 
 ## Assembly sequence
 1. Dry-fit everything first — no glue. Check the skim strips are
