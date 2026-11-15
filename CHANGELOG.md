@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+### 2026-11-15
+- **docs:** owner picked ball-bearing full-extension SOFT-CLOSE
+  side-mount slides as the drawer rail. Buy-first rule: the M6 grid
+  won't pass slide screws (#8/4mm holes), so on arrival the mount
+  pattern moves to the slide's real hole positions with brass M4
+  inserts; plan recorded in CLAUDE.md.
+
 ## [v0.10.0] — 2026-11-15
 
 ### Added

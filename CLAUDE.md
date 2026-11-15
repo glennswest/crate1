@@ -72,3 +72,18 @@ box-finger corners instead; cut both, compare.
 - [ ] Owner: confirm the Kreg EDGE max plunge ≥ 25 (for flush 38
   tenons) or plan to trim tenons to plunge + 13
 - [ ] Cut, assemble dry (tenons + lock screws), compare with crate2
+
+## Pending (owner, 2026-11-15): soft-close drawer slides
+Rail choice = ball-bearing FULL-EXTENSION SOFT-CLOSE side-mount
+slides (kitchen-drawer feel). BUY FIRST, then regenerate:
+- 450 mm (18in) length (crate side is 508), 45 mm profile, 100 lb
+  class, 12.7 mm per side clearance. One pair per drawer-crate.
+- Slide holes take #8 / ~4 mm screws -> the M6 grid will NOT pass
+  them. On arrival: measure the drawer-member hole positions (x from
+  the slide front, slot centers) -> set PARAMS["mount"]["xs"]/"z" to
+  the real holes and switch the inserts to brass M4 (smaller bore d
+  - update mount.d after checking the insert's drill spec).
+- Slide front sets back ~3 from the crate front; mount line must be
+  straight (it is - one z).
+- Rack bay = crate W 355.6 + 2 x 12.7 + play = ~382 opening; rack
+  generator (craterack) to be built once slides are in hand.
