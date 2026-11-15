@@ -1,5 +1,16 @@
 # Changelog
 
+## [v0.9.0] — 2026-11-15
+
+### Added
+- **feat:** every run now generates BOTH stock variants side by side:
+  `output_primed/` (on-hand primed test panels, with skims) and
+  `output_raw/` (production raw sanded lightweight ply, no skims) —
+  no flag-flipping. `stick.py` syncs primed by default, `python3
+  stick.py raw` syncs the production tree. The old `output/` tree is
+  removed. Verified: primed tree byte-identical to v0.8.0 output;
+  raw tree 10 files, zero skim plunges.
+
 ## [v0.8.0] — 2026-11-15
 
 ### Added

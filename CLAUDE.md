@@ -9,7 +9,7 @@ cheap stock. Sibling repo **crate2** is the identical crate with CNC
 box-finger corners instead; cut both, compare.
 
 ## Version
-- Current: **0.8.0**
+- Current: **0.9.0**
 - Version locations: this file, `CHANGELOG.md`, `generate.py` (`VERSION`)
 
 ## Owner constraints

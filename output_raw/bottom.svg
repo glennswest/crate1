@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15.0 -15.0 370.6 523.0" width="1111.8000000000002" height="1569.0">
+<title>bottom - crate1 v0.9.0</title>
+<desc>bottom panel 340.6 x 493.0 - floats in the stopped grooves, captured at glue-up. Gridfinity 7x11 blind socket grid on the INSIDE face - cut that face UP.</desc>
+<g transform="translate(0.0,0.0)">
+<path d="M 0.00 0.00 L 340.60 0.00 L 340.60 493.00 L 0.00 493.00 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
+<rect x="25.400000000000013" y="17.6" width="37.8" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="59.6" width="37.8" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="101.6" width="37.8" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="143.6" width="37.8" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="185.6" width="37.8" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="227.6" width="37.8" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="269.6" width="37.8" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="311.6" width="37.8" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="353.6" width="37.8" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="395.6" width="37.8" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="25.400000000000013" y="437.6" width="37.8" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="17.6" width="37.80000000000001" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="59.6" width="37.80000000000001" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="101.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="143.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="185.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="227.6" width="37.80000000000001" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="269.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="311.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="353.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="395.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="67.4" y="437.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="17.6" width="37.80000000000001" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="59.6" width="37.80000000000001" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="101.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="143.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="185.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="227.6" width="37.80000000000001" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="269.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="311.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="353.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="395.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="109.4" y="437.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="17.6" width="37.80000000000001" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="59.6" width="37.80000000000001" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="101.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="143.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="185.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="227.6" width="37.80000000000001" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="269.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="311.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="353.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="395.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="151.4" y="437.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="17.6" width="37.80000000000001" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="59.6" width="37.80000000000001" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="101.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="143.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="185.6" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="227.6" width="37.80000000000001" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="269.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="311.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="353.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="395.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="193.4" y="437.6" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="17.6" width="37.79999999999998" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="59.6" width="37.79999999999998" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="101.6" width="37.79999999999998" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="143.6" width="37.79999999999998" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="185.6" width="37.79999999999998" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="227.6" width="37.79999999999998" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="269.6" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="311.6" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="353.6" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="395.6" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="235.4" y="437.6" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="17.6" width="37.799999999999955" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="59.6" width="37.799999999999955" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="101.6" width="37.799999999999955" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="143.6" width="37.799999999999955" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="185.6" width="37.799999999999955" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="227.6" width="37.799999999999955" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="269.6" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="311.6" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="353.6" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="395.6" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="277.40000000000003" y="437.6" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<circle cx="23.30000000000001" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="23.30000000000001" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="65.30000000000001" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="107.30000000000001" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="149.3" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="191.3" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="233.3" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="275.3" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="15.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="57.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="99.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="141.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="183.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="225.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="267.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="309.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="351.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="393.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="435.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<circle cx="317.3" cy="477.5" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
+<text x="23.30000000000001" y="8" font-size="5" fill="#555">gridfinity 7x11 @ 42 - sockets 37.8 sq x 2.8 deep</text>
+<text x="0" y="503.0" font-size="5" fill="#555">bottom 341x493 - crate1 v0.9.0</text>
+</g>
+</svg>

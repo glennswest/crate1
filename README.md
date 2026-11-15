@@ -36,14 +36,14 @@ same crate with CNC box-finger corners).
   bores two 3/4in flip holes over the bed's own dog grid + the four
   mirrored grips; flip left-right onto two dogs (914 mm baseline,
   ~0.2 mm registration) and the long run cuts both crates complete.
-  `output/sheet_layout.svg` is the map; files 00-07 remain for
+  `output_*/sheet_layout.svg` is the map; files 00-07 remain for
   single-part re-cuts.
 - **Gridfinity floor** — 7×11 blind socket grid (42 pitch, 37.8 sq
   × 2.8 + lattice relief bores) in the bottom's inside face; the
   floor stays sealed. `PARAMS["gridfinity"]["on"]` switches it off.
 
 ```
-python3 generate.py     # -> output/*.svg + output/*.nc
+python3 generate.py     # -> output_primed/ + output_raw/ (.svg + .nc)
 python3 stick.py        # -> /Volumes/MASSO/crate1/ (numbered)
 ```
 

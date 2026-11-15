@@ -1,6 +1,9 @@
 # crate1 — Assembly & Joinery (Kreg loose-tenon variant)
 
-Drawings: `output/*.svg` (colors: black = through cut, blue =
+Drawings: `output_primed/*.svg` or `output_raw/*.svg` — primed =
+test articles (with skims), raw = production sanded lightweight ply
+(no skims); stick.py syncs primed by default, `stick.py raw` for
+production. (colors: black = through cut, blue =
 pocket/groove, magenta = through window/bore, orange = screw dimple,
 green = engraved line, grey dashed = reference mark).
 
@@ -22,7 +25,7 @@ side-wall blanks, keep that lane clear too.
 Cut one of each, never A twice.
 
 ## Sheet route (one 48 x 48 panel = TWO crates, no sawing)
-`output/sheet_layout.svg` is the map. Registration is a TWO-PIN
+`output_*/sheet_layout.svg` is the map. Registration is a TWO-PIN
 flip on the bed's own dog grid — no new holes in the spoilboard:
 
 1. Pull the three LEFT fence pins (the panel overhangs their line

@@ -8,8 +8,10 @@ import subprocess
 import sys
 
 STICK, SUB = "/Volumes/MASSO", "crate1"
-src = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                   "output")
+# default = primed test-article files; `python3 stick.py raw` syncs
+# the raw-production tree instead
+TREE = "output_raw" if "raw" in sys.argv[1:] else "output_primed"
+src = os.path.join(os.path.dirname(os.path.abspath(__file__)), TREE)
 NUM = {"side_wall_a": "00", "side_wall_b": "01",
        "front_wall_grip": "02", "front_wall": "03",
        "back_wall_grip": "04", "back_wall": "05",

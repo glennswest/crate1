@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.8.0"
+VERSION = "0.9.0"
 
 PARAMS = {
     "t": 13.0,              # measured primed-panel thickness
@@ -774,7 +774,7 @@ def sheet_layout(pl):
             or min(ox for p, ox, oy in pl) - 8.1 < wn[0]:
         print("  *** TRAVEL GUARD: nest exceeds the machine window"
               f" {wn} - DO NOT CUT, fix the layout")
-    print(f"sheet layout -> output/sheet_layout.svg (2 crates, "
+    print(f"sheet layout -> {os.path.basename(OUT)}/sheet_layout.svg (2 crates, "
           f"uses {used:.0f} x {tall:.0f}, window x<={wn[1]:.0f} "
           f"y<={wn[2]:.0f})")
 
@@ -861,7 +861,17 @@ def sheet_files(pl):
 
 
 if __name__ == "__main__":
-    os.makedirs(OUT, exist_ok=True)
+    # Two complete trees per run: output_primed/ (the on-hand primed
+    # test panels, with skims) and output_raw/ (production raw sanded
+    # lightweight ply, no skims). stick.py syncs primed by default,
+    # raw with `python3 stick.py raw`.
     print(f"crate1 v{VERSION}")
-    build()
-    print("done -> output/")
+    base = os.path.dirname(os.path.abspath(__file__))
+    for primed in (True, False):
+        PARAMS["primed"] = primed
+        OUT = os.path.join(base,
+                           "output_primed" if primed else "output_raw")
+        os.makedirs(OUT, exist_ok=True)
+        print(f"== {os.path.basename(OUT)} ==")
+        build()
+    print("done -> output_primed/ + output_raw/")
