@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### 2026-11-15
+- **docs:** link the new craterack cabinet repo (4 crate drawers
+  on 3832-C18EC under a worktop; lab-friendly).
+
 ## [v0.11.0] — 2026-11-15
 
 ### Changed

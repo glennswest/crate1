@@ -38,6 +38,9 @@ same crate with CNC box-finger corners).
   the crate side-hangs as a kitchen-style drawer and still lifts
   out (front disconnect). Same inserts take handles / cleats.
   `PARAMS["mount"]["on"] = False` for clean sides.
+- **Cabinet**: [craterack](https://github.com/glennswest/craterack)
+  runs four crates as soft-close drawers under a ~840 worktop
+  (office/shop or lab).
 - **One panel, TWO crates, two runs** — no sawing: the short run
   bores two 3/4in flip holes over the bed's own dog grid + the four
   mirrored grips; flip left-right onto two dogs (914 mm baseline,
