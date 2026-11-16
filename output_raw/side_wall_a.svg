@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-15.0 -15.0 538.0 188.5" width="1614.0" height="565.5">
-<title>side_wall_a - crate1 v0.11.0</title>
+<title>side_wall_a - crate1 v0.11.1</title>
 <desc>LEFT side wall 508 x 158.5 - drawn INNER FACE UP, front end at x=0. Feet below, stacking notches above, lid groove exits the FRONT, bottom groove stopped. Kreg tenon slots are THROUGH - tenon ends show flush on the outer face.</desc>
 <g transform="translate(0.0,0.0)">
 <path d="M 0.00 8.00 L 70.00 8.00 L 70.00 0.00 L 130.00 0.00 L 130.00 8.00 L 378.00 8.00 L 378.00 0.00 L 438.00 0.00 L 438.00 8.00 L 508.00 8.00 L 508.00 158.50 L 438.50 158.50 L 438.50 150.50 L 377.50 150.50 L 377.50 158.50 L 130.50 158.50 L 130.50 150.50 L 69.50 150.50 L 69.50 158.50 L 0.00 158.50 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
@@ -28,6 +28,6 @@
 <circle cx="423.3" cy="110.0" r="3.375" fill="none" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>M4 insert bore - OUTER face, cut in the side_wall_*_mount pre-op</title></circle>
 <line x1="0" y1="133.0" x2="0" y2="146.5" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>lid slides IN here</title></line>
 <text x="150" y="133.5" font-size="5" fill="#555">INNER face up - grooves on this face</text>
-<text x="0" y="168.5" font-size="5" fill="#555">side_wall_a 508x158 - crate1 v0.11.0</text>
+<text x="0" y="168.5" font-size="5" fill="#555">side_wall_a 508x158 - crate1 v0.11.1</text>
 </g>
 </svg>

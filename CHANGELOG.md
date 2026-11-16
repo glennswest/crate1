@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.11.1] — 2026-11-16
+
+### Fixed
+- **fix:** gridfinity socket + lattice passes serpentine their
+  columns (same drill-order audit as spoilboard 09_pins) -
+  bottom.nc runs monotone at 8.0 m of rapids.
+
 ## [Unreleased]
 
 ### 2026-11-15

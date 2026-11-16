@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.11.0"
+VERSION = "0.11.1"
 
 PARAMS = {
     "t": 13.0,              # measured primed-panel thickness
@@ -680,7 +680,8 @@ def build():
         gx0 = (bw - gfnx * gf["pitch"]) / 2.0
         gy0 = (bd - gfny * gf["pitch"]) / 2.0
         for i in range(gfnx):
-            for j in range(gfny):
+            js = range(gfny) if i % 2 == 0 else range(gfny - 1, -1, -1)
+            for j in js:                       # serpentine columns
                 cx = gx0 + (i + 0.5) * gf["pitch"]
                 cy = gy0 + (j + 0.5) * gf["pitch"]
                 p.pocket(cx - cs2, cy - cs2, cx + cs2, cy + cs2,
@@ -688,7 +689,9 @@ def build():
         # one blind relief bore per lattice junction clears the foot
         # corners of all 4 surrounding sockets (corner dist 2.97 < r)
         for i in range(gfnx + 1):
-            for j in range(gfny + 1):
+            js = range(gfny + 1) if i % 2 == 0 \
+                else range(gfny, -1, -1)
+            for j in js:                       # serpentine columns
                 p.dimple(gx0 + i * gf["pitch"],
                          gy0 + j * gf["pitch"],
                          "lattice relief - foot corners, blind",

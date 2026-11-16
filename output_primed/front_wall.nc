@@ -1,4 +1,4 @@
-(front_wall - crate1 v0.11.0)
+(front_wall - crate1 v0.11.1)
 (front wall 329.6 x 125.0 - SHORT: its top edge is the lid groove bottom, the lid slides in)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)
