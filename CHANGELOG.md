@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.13.1] — 2026-11-19
+
+### Fixed
+- **fix:** spiral-out flip holes + `13_clear_flip_slugs.nc`
+  (matches crate2 v0.13.1).
+
 ## [v0.13.0] — 2026-11-19
 
 ### Added

@@ -18,7 +18,7 @@ NUM = {"side_wall_a_mount": "00", "side_wall_b_mount": "01",
        "back_wall_grip": "06", "back_wall": "07",
        "bottom": "08", "lid": "09",
        "sheet_short_run": "10", "sheet_long_run": "11",
-       "set_xyz": "12"}
+       "set_xyz": "12", "clear_flip_slugs": "13"}
 if not os.path.isdir(STICK):
     sys.exit("MASSO stick not mounted")
 d = os.path.join(STICK, SUB)

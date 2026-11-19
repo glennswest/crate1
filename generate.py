@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.13.0"
+VERSION = "0.13.1"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
@@ -862,6 +862,31 @@ def sheet_layout(pl):
           f"y<={wn[2]:.0f})")
 
 
+def _clear_hole(C, hx, hy, ro, zf, G):
+    """Spiral-out thru bore: orbits from inside out at every depth
+    level so the FULL hole face is cleared - no slug, no core
+    (same fix as spoilboard v0.3.3)."""
+    L, rapid, up = C["L"], C["rapid"], C["up"]
+    radii = []
+    r = min(0.45 * G["tool_d"], ro)
+    while r < ro - 0.01:
+        radii.append(r)
+        r += 0.4 * G["tool_d"]
+    radii.append(ro)
+    rapid(hx, hy)
+    z = 0.0
+    while z > zf + 1e-6:
+        z = max(zf, z - 2.0)
+        L.append(f"G1 X{hx:.3f} Y{hy:.3f} F{G['feed']:.0f}")
+        L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
+        for rr in radii:
+            L.append(f"G1 X{hx + rr:.3f} Y{hy:.3f} "
+                     f"F{G['feed']:.0f}")
+            L.append(f"G2 X{hx + rr:.3f} Y{hy:.3f} I{-rr:.3f} "
+                     f"J0.000 F{G['feed']:.0f}")
+    up()
+
+
 def sheet_files(pl):
     """Short run, long run, done - TWO-PIN flip on the bed's own
     dog grid (owner: pins to flip on, good registration): the SHORT
@@ -892,14 +917,7 @@ def sheet_files(pl):
     ro = (fl["dog_d"] + fl["fit"] - G["tool_d"]) / 2.0
     zf = -(P["t"] + G["overcut"])
     for hx, hy in fl["dogs"]:
-        rapid(hx - ro, hy)
-        z = 0.0
-        while z > zf + 1e-6:
-            z = max(zf, z - 2.0)
-            L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
-            L.append(f"G2 X{hx - ro:.3f} Y{hy:.3f} I{ro:.3f} "
-                     f"J0.000 F{G['feed']:.0f}")
-        up()
+        _clear_hole(C, hx, hy, ro, zf, G)
     g = Part("sheet_grips", "", sh["w"], sh["h"], outline=False)
     for p, ox, oy in pl:
         if not (p.name.startswith("front_wall")
@@ -932,6 +950,17 @@ def sheet_files(pl):
     C["L"] += ["M5"] + PARK + ["M30"]
     with open(os.path.join(OUT, "sheet_short_run.nc"), "w") as f:
         f.write("\n".join(C["L"]) + "\n")
+
+    C2 = _nc_ctx("clear_flip_slugs",
+                 "UTILITY - re-cuts both flip holes FULL FACE in "
+                 "place, eating any stuck slug. Run after the "
+                 "short run, panel still pinned, before the flip. "
+                 "Safe to re-run.")
+    for hx, hy in fl["dogs"]:
+        _clear_hole(C2, hx, hy, ro, zf, G)
+    C2["L"] += ["M5"] + PARK + ["M30"]
+    with open(os.path.join(OUT, "clear_flip_slugs.nc"), "w") as f:
+        f.write("\n".join(C2["L"]) + "\n")
 
     C = _nc_ctx("sheet_long_run",
                 "LONG RUN - panel flipped onto the two 3/4in "
