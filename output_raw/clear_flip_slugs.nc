@@ -1,4 +1,4 @@
-(clear_flip_slugs - crate1 v0.16.0)
+(clear_flip_slugs - crate1 v0.16.1)
 (UTILITY - re-cuts both flip holes FULL FACE in place, eating any stuck slug. Run after the)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)

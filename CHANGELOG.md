@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.16.1] — 2026-11-19
+
+### Fixed
+- **fix:** M4 insert bores 9.5 deep (matches crate2 v0.16.1).
+
 ## [v0.16.0] — 2026-11-19
 
 ### Added

@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.16.0"
+VERSION = "0.16.1"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
@@ -69,7 +69,7 @@ PARAMS = {
     # side_wall_a_mount / side_wall_b_mount, cut OUTER FACE UP.
     # Same inserts also take handles / cleats / ganging screws.
     # Visible on the show face - on=False for clean-sided crates.
-    "mount": {"on": True, "d": 6.75, "depth": 10.5, "z": 110.0,
+    "mount": {"on": True, "d": 6.75, "depth": 9.5, "z": 110.0,
               "xs": (38.1, 131.0, 423.3),
               "slide": "Accuride 3832-C18EC"},
     # STOCK FINISH: the test articles cut from primed panels; the
