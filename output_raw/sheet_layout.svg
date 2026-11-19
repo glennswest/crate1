@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1279.2 1314.2" width="959.4000000000001" height="985.6500000000001">
-<title>sheet_layout - crate v0.15.1</title>
+<title>sheet_layout - crate v0.16.0</title>
 <rect x="0" y="0" width="1219.2" height="1219.2" fill="none" stroke="#000" stroke-width="1.5"/>
 <g transform="translate(-10.0,6.0)">
 <path d="M 8.00 508.00 L 8.00 438.00 L 0.00 438.00 L 0.00 378.00 L 8.00 378.00 L 8.00 130.00 L 0.00 130.00 L 0.00 70.00 L 8.00 70.00 L 8.00 0.00 L 156.40 0.00 L 156.40 69.50 L 148.40 69.50 L 148.40 130.50 L 156.40 130.50 L 156.40 377.50 L 148.40 377.50 L 148.40 438.50 L 156.40 438.50 L 156.40 508.00 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
@@ -28,7 +28,7 @@
 <circle cx="110.0" cy="84.69999999999999" r="3.375" fill="none" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>M4 insert bore - OUTER face, cut in the side_wall_*_mount pre-op</title></circle>
 <line x1="131.95" y1="508.0" x2="144.39999999999998" y2="508.0" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>lid slides IN here</title></line>
 <text x="131.39999999999998" y="358.0" font-size="5" fill="#555">INNER face up - grooves on this face</text>
-<text x="0" y="518.0" font-size="5" fill="#555">side_wall_a_r 156x508 - crate1 v0.15.1</text>
+<text x="0" y="518.0" font-size="5" fill="#555">side_wall_a_r 156x508 - crate1 v0.16.0</text>
 </g>
 <g transform="translate(-10.0,526.0)">
 <path d="M 156.40 0.00 L 156.40 69.50 L 148.40 69.50 L 148.40 130.50 L 156.40 130.50 L 156.40 377.50 L 148.40 377.50 L 148.40 438.50 L 156.40 438.50 L 156.40 508.00 L 8.00 508.00 L 8.00 438.00 L 0.00 438.00 L 0.00 378.00 L 8.00 378.00 L 8.00 130.00 L 0.00 130.00 L 0.00 70.00 L 8.00 70.00 L 8.00 0.00 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
@@ -57,7 +57,7 @@
 <circle cx="110.0" cy="423.3" r="3.375" fill="none" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>M4 insert bore - OUTER face, cut in the side_wall_*_mount pre-op</title></circle>
 <line x1="131.95" y1="0.0" x2="144.39999999999998" y2="0.0" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>lid slides IN here</title></line>
 <text x="131.39999999999998" y="230.0" font-size="5" fill="#555">INNER face up - grooves on this face</text>
-<text x="0" y="518.0" font-size="5" fill="#555">side_wall_b_r 156x508 - crate1 v0.15.1</text>
+<text x="0" y="518.0" font-size="5" fill="#555">side_wall_b_r 156x508 - crate1 v0.16.0</text>
 </g>
 <g transform="translate(153.39999999999998,6.0)">
 <path d="M 156.40 0.00 L 156.40 69.50 L 148.40 69.50 L 148.40 130.50 L 156.40 130.50 L 156.40 377.50 L 148.40 377.50 L 148.40 438.50 L 156.40 438.50 L 156.40 508.00 L 8.00 508.00 L 8.00 438.00 L 0.00 438.00 L 0.00 378.00 L 8.00 378.00 L 8.00 130.00 L 0.00 130.00 L 0.00 70.00 L 8.00 70.00 L 8.00 0.00 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
@@ -86,7 +86,7 @@
 <circle cx="110.0" cy="423.3" r="3.375" fill="none" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>M4 insert bore - OUTER face, cut in the side_wall_*_mount pre-op</title></circle>
 <line x1="131.95" y1="0.0" x2="144.39999999999998" y2="0.0" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>lid slides IN here</title></line>
 <text x="131.39999999999998" y="230.0" font-size="5" fill="#555">INNER face up - grooves on this face</text>
-<text x="0" y="518.0" font-size="5" fill="#555">side_wall_b_r 156x508 - crate1 v0.15.1</text>
+<text x="0" y="518.0" font-size="5" fill="#555">side_wall_b_r 156x508 - crate1 v0.16.0</text>
 </g>
 <g transform="translate(153.39999999999998,526.0)">
 <path d="M 8.00 508.00 L 8.00 438.00 L 0.00 438.00 L 0.00 378.00 L 8.00 378.00 L 8.00 130.00 L 0.00 130.00 L 0.00 70.00 L 8.00 70.00 L 8.00 0.00 L 156.40 0.00 L 156.40 69.50 L 148.40 69.50 L 148.40 130.50 L 156.40 130.50 L 156.40 377.50 L 148.40 377.50 L 148.40 438.50 L 156.40 438.50 L 156.40 508.00 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
@@ -115,7 +115,7 @@
 <circle cx="110.0" cy="84.69999999999999" r="3.375" fill="none" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>M4 insert bore - OUTER face, cut in the side_wall_*_mount pre-op</title></circle>
 <line x1="131.95" y1="508.0" x2="144.39999999999998" y2="508.0" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>lid slides IN here</title></line>
 <text x="131.39999999999998" y="358.0" font-size="5" fill="#555">INNER face up - grooves on this face</text>
-<text x="0" y="518.0" font-size="5" fill="#555">side_wall_a_r 156x508 - crate1 v0.15.1</text>
+<text x="0" y="518.0" font-size="5" fill="#555">side_wall_a_r 156x508 - crate1 v0.16.0</text>
 </g>
 <g transform="translate(316.79999999999995,6.0)">
 <path d="M 0.00 0.00 L 148.40 0.00 L 148.40 331.70 L 0.00 331.70 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
@@ -128,7 +128,7 @@
 <path d="M 126.80 15.00 L 126.80 0.00" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
 <circle cx="62.0" cy="165.85000000000002" r="20.0" fill="none" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>blind hand grip on the OUTER face - cut by the _grip pre-op, not this file</title></circle>
 <text x="138.39999999999998" y="311.70000000000005" font-size="5" fill="#555">Kreg EDGE: plunge the end edges at the engraved ticks - mortise depth = tenon len - 12</text>
-<text x="0" y="341.70000000000005" font-size="5" fill="#555">back_wall_r 148x332 - crate1 v0.15.1</text>
+<text x="0" y="341.70000000000005" font-size="5" fill="#555">back_wall_r 148x332 - crate1 v0.16.0</text>
 </g>
 <g transform="translate(316.79999999999995,349.70000000000005)">
 <path d="M 0.00 0.00 L 148.40 0.00 L 148.40 331.70 L 0.00 331.70 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
@@ -141,7 +141,7 @@
 <path d="M 126.80 15.00 L 126.80 0.00" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
 <circle cx="62.0" cy="165.85000000000002" r="20.0" fill="none" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>blind hand grip on the OUTER face - cut by the _grip pre-op, not this file</title></circle>
 <text x="138.39999999999998" y="311.70000000000005" font-size="5" fill="#555">Kreg EDGE: plunge the end edges at the engraved ticks - mortise depth = tenon len - 12</text>
-<text x="0" y="341.70000000000005" font-size="5" fill="#555">back_wall_r 148x332 - crate1 v0.15.1</text>
+<text x="0" y="341.70000000000005" font-size="5" fill="#555">back_wall_r 148x332 - crate1 v0.16.0</text>
 </g>
 <g transform="translate(316.79999999999995,693.4000000000001)">
 <path d="M 0.00 0.00 L 123.95 0.00 L 123.95 331.70 L 0.00 331.70 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
@@ -154,14 +154,14 @@
 <path d="M 100.85 15.00 L 100.85 0.00" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
 <circle cx="62.0" cy="165.85000000000002" r="20.0" fill="none" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>blind hand grip on the OUTER face - cut by the _grip pre-op, not this file</title></circle>
 <text x="113.94999999999999" y="311.70000000000005" font-size="5" fill="#555">Kreg EDGE: plunge the end edges at the engraved ticks - mortise depth = tenon len - 12</text>
-<text x="0" y="341.70000000000005" font-size="5" fill="#555">front_wall_r 124x332 - crate1 v0.15.1</text>
+<text x="0" y="341.70000000000005" font-size="5" fill="#555">front_wall_r 124x332 - crate1 v0.16.0</text>
 </g>
 <g transform="translate(472.19999999999993,6.0)">
 <path d="M 0.00 0.00 L 342.90 0.00 L 342.90 490.55 L 337.90 495.55 L 5.00 495.55 L 0.00 490.55 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
 <rect x="141.45000000000002" y="22.5" width="60.0" height="25.0" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>finger pull scoop, blind - slide the lid by its rear wall</title></rect>
 <circle cx="171.45000000000002" cy="5.975" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>optional retention screw - down into the front wall top edge</title></circle>
 <line x1="0" y1="0" x2="342.90000000000003" y2="0" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>FRONT edge (slides in this end first)</title></line>
-<text x="0" y="505.55" font-size="5" fill="#555">lid 343x496 - crate1 v0.15.1</text>
+<text x="0" y="505.55" font-size="5" fill="#555">lid 343x496 - crate1 v0.16.0</text>
 </g>
 <g transform="translate(472.19999999999993,513.55)">
 <path d="M 0.00 0.00 L 342.70 0.00 L 342.70 495.10 L 0.00 495.10 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
@@ -339,14 +339,14 @@
 <circle cx="318.35" cy="58.55000000000001" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
 <circle cx="318.35" cy="16.55000000000001" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
 <text x="24.350000000000023" y="8" font-size="5" fill="#555">gridfinity 7x11 @ 42 - sockets 37.8 sq x 2.8 deep</text>
-<text x="0" y="505.1" font-size="5" fill="#555">bottom 343x495 - crate1 v0.15.1</text>
+<text x="0" y="505.1" font-size="5" fill="#555">bottom 343x495 - crate1 v0.16.0</text>
 </g>
 <g transform="translate(850.4959999999999,6.0)">
 <path d="M 0.00 0.00 L 342.90 0.00 L 342.90 490.55 L 337.90 495.55 L 5.00 495.55 L 0.00 490.55 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
 <rect x="141.45000000000002" y="22.5" width="60.0" height="25.0" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>finger pull scoop, blind - slide the lid by its rear wall</title></rect>
 <circle cx="171.45000000000002" cy="5.975" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>optional retention screw - down into the front wall top edge</title></circle>
 <line x1="0" y1="0" x2="342.90000000000003" y2="0" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>FRONT edge (slides in this end first)</title></line>
-<text x="0" y="505.55" font-size="5" fill="#555">lid 343x496 - crate1 v0.15.1</text>
+<text x="0" y="505.55" font-size="5" fill="#555">lid 343x496 - crate1 v0.16.0</text>
 </g>
 <g transform="translate(850.4959999999999,513.55)">
 <path d="M 0.00 0.00 L 342.70 0.00 L 342.70 495.10 L 0.00 495.10 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
@@ -524,7 +524,7 @@
 <circle cx="318.35" cy="58.55000000000001" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
 <circle cx="318.35" cy="16.55000000000001" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
 <text x="24.350000000000023" y="8" font-size="5" fill="#555">gridfinity 7x11 @ 42 - sockets 37.8 sq x 2.8 deep</text>
-<text x="0" y="505.1" font-size="5" fill="#555">bottom 343x495 - crate1 v0.15.1</text>
+<text x="0" y="505.1" font-size="5" fill="#555">bottom 343x495 - crate1 v0.16.0</text>
 </g>
 <g transform="translate(603.6999999999999,1020.65)">
 <path d="M 0.00 0.00 L 331.70 0.00 L 331.70 123.95 L 0.00 123.95 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
@@ -537,7 +537,7 @@
 <path d="M 316.70 100.85 L 331.70 100.85" fill="none" stroke="#1a8a3c" stroke-width="0.5"/>
 <circle cx="165.85000000000002" cy="62.0" r="20.0" fill="none" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>blind hand grip on the OUTER face - cut by the _grip pre-op, not this file</title></circle>
 <text x="20" y="113.94999999999999" font-size="5" fill="#555">Kreg EDGE: plunge the end edges at the engraved ticks - mortise depth = tenon len - 12</text>
-<text x="0" y="133.95" font-size="5" fill="#555">front_wall 332x124 - crate1 v0.15.1</text>
+<text x="0" y="133.95" font-size="5" fill="#555">front_wall 332x124 - crate1 v0.16.0</text>
 </g>
 <circle cx="80.0" cy="-4.0" r="4" fill="none" stroke="#c0169c" stroke-width="1.2"/>
 <circle cx="-4.0" cy="80.0" r="4" fill="none" stroke="#c0169c" stroke-width="1.2"/>

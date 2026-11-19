@@ -1,4 +1,4 @@
-(set_xyz - crate1 v0.15.1)
+(set_xyz - crate1 v0.16.0)
 (programs G55 -> machine X18.184 Y68.584 Z-1.700)
 (XY0 = fence corner; Z0 = top of 11.95 stock on slats)
 (no touching needed - works through tool offsets)

@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.15.1"
+VERSION = "0.16.0"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
@@ -127,7 +127,9 @@ PARAMS = {
     "engrave_d": 0.5,       # Kreg centerline ticks
     "gcode": {"tool_d": 6.35, "feed": 1800.0, "plunge": 500.0,
               "engrave_feed": 1200.0, "rpm": 18000, "stepdown": 4.0,
-              "stepover": 2.4, "safe_z": 6.0, "overcut": 0.2,
+              # overcut 0.8 (was 0.2): ply thickness varies ~+0.5
+              # over the measured spot - flip holes skinned at 0.2
+              "stepover": 2.4, "safe_z": 6.0, "overcut": 0.8,
               "tab_h": 3.0, "tab_w": 8.0},
 }
 
@@ -370,13 +372,14 @@ class Part:
         st = PARAMS["t"]
         thru_z = -(st + G["overcut"])
         tab_z = -(st - G["tab_h"])
-        path = offset_poly([(x + ox, y + oy)
-                            for x, y in self.outline_pts()], r)
-        L.append(f"(-- {self.name} outline, snap-out tabs --)")
-        z = 0.0
-        while z > thru_z + 1e-6:
-            z = max(thru_z, z - G["stepdown"])
-            rapid(*path[0])
+        pts = [(x + ox, y + oy) for x, y in self.outline_pts()]
+        # ROUGH at +0.3 (leaves a skin on the part edge), then one
+        # light full-depth FINISH pass at the true line - same
+        # recipe as the grip skim: clean edges off the machine
+        rough = offset_poly(pts, r + 0.3)
+        fin = offset_poly(pts, r)
+
+        def trace(path, z):
             L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
             for i in range(len(path)):
                 sx, sy = path[i]
@@ -396,7 +399,17 @@ class Part:
                              f"F{G['feed']:.0f}")
                     L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
                 L.append(f"G1 X{ex:.3f} Y{ey:.3f} F{G['feed']:.0f}")
-            up()
+
+        L.append(f"(-- {self.name} outline, snap-out tabs --)")
+        z = 0.0
+        while z > thru_z + 1e-6:
+            z = max(thru_z, z - G["stepdown"])
+            rapid(*rough[0])
+            trace(rough, z)
+        L.append(f"(-- {self.name} outline FINISH skim --)")
+        rapid(*fin[0])
+        trace(fin, thru_z)
+        up()
 
     def nc(self):
         C = _nc_ctx(self.name, self.desc)

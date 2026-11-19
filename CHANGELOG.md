@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.16.0] — 2026-11-19
+
+### Added
+- **feat:** outline finish skim + 0.8 thru overcut (matches crate2
+  v0.16.0).
+
 ## [v0.15.1] — 2026-11-19
 
 ### Fixed
