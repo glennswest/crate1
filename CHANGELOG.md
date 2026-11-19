@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.15.0] — 2026-11-19
+
+### Added
+- **feat:** grip finish skim pass (matches crate2 v0.15.0).
+
 ## [v0.14.0] — 2026-11-19
 
 ### Changed

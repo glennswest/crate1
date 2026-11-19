@@ -1,4 +1,4 @@
-(sheet_long_run - crate1 v0.14.0)
+(sheet_long_run - crate1 v0.15.0)
 (LONG RUN - panel flipped onto the two 3/4in dogs LEFT dog column, holes y 50.8 + 965.2; le)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)

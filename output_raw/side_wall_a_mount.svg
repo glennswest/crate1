@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-15.0 -15.0 538.0 186.39999999999998" width="1614.0" height="559.1999999999999">
-<title>side_wall_a_mount - crate1 v0.14.0</title>
+<title>side_wall_a_mount - crate1 v0.15.0</title>
 <desc>accessory-mount pre-op for side_wall_a - OUTER FACE UP: run on that blank BEFORE its wall file, then flip left-right (same bottom edge down). Blind d6.75 x 10.5 bores for E-Z LOK 400-M4 brass inserts, matched to the Accuride 3832-C18EC drawer member (M4 pan/button heads). CHIRAL - do not swap A/B.</desc>
 <g transform="translate(0.0,0.0)">
 <circle cx="469.9" cy="110.0" r="3.375" fill="none" stroke="#e07b00" stroke-width="0.7"><title>M4 insert bore d6.75 x 10.5, blind</title></circle>
@@ -9,6 +9,6 @@
 <line x1="508.0" y1="0" x2="508.0" y2="156.39999999999998" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>blank/part boundary - NOT cut here</title></line>
 <line x1="508.0" y1="156.39999999999998" x2="0" y2="156.39999999999998" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>blank/part boundary - NOT cut here</title></line>
 <line x1="0" y1="156.39999999999998" x2="0" y2="0" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>blank/part boundary - NOT cut here</title></line>
-<text x="0" y="166.39999999999998" font-size="5" fill="#555">side_wall_a_mount 508x156 - crate1 v0.14.0</text>
+<text x="0" y="166.39999999999998" font-size="5" fill="#555">side_wall_a_mount 508x156 - crate1 v0.15.0</text>
 </g>
 </svg>
