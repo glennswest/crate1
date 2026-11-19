@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.12.0"
+VERSION = "0.13.0"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
@@ -135,6 +135,9 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
 # end-of-file park: mid-X at the FRONT at full height (the owner's
 # machine park, spindle within reach)
 PARK = ["G53 Z0", "G53 X610.000 Y30.000"]
+# machine-coord zero programming (12_set_xyz) - spoilboard-measured
+CNC_ZERO = {"origin": (18.184, 68.584),   # fence-corner XY0, machine
+            "slat_z": -13.650}            # slat top, machine Z
 PARTS = {}   # every written part, for the sheet files
 COLORS = {"CUT": "#000000", "POCKET": "#1f6fd0", "BLIND": "#e07b00",
           "THRU": "#c0169c", "ENGRAVE": "#1a8a3c", "MARK": "#9a9a9a"}
@@ -420,8 +423,10 @@ def _nc_ctx(name, desc):
          f"(MASSO / ISO; single d{G['tool_d']:.2f} end mill; units "
          "mm; Z0 = STOCK TOP)",
          "(SAFE START: full Z retract, XY move, only then Z down)",
-         "(G54 XY0 = the BLANK lower-left corner; Z0 = stock top)",
+         "(G55 XY0 = the BLANK lower-left corner; Z0 = stock top)",
+         "(G55 = CRATE workspace, programmed by 12_set_xyz)",
          "G21 G90 G94 G17",
+         "G55",
          "G53 Z0",
          f"M3 S{G['rpm']:.0f}"]
     first = [True]
@@ -950,6 +955,35 @@ def sheet_files(pl):
           "(2 crates; flip left-right onto the two 3/4in dogs)")
 
 
+def write_set_xyz():
+    """12_set_xyz - programs G55, the crate workspace: XY0 = the
+    fence corner (same XY as spoilboard G54), Z0 = top of the
+    t-thick board on the slats. Run ONCE; persists in the
+    controller. Re-run only when board thickness changes."""
+    o, t = CNC_ZERO["origin"], PARAMS["t"]
+    z = CNC_ZERO["slat_z"] + t
+    L = [f"(set_xyz - crate1 v{VERSION})",
+         f"(programs G55 -> machine X{o[0]:.3f} Y{o[1]:.3f} "
+         f"Z{z:.3f})",
+         f"(XY0 = fence corner; Z0 = top of {t:.2f} stock on slats)",
+         "(no touching needed - works through tool offsets)",
+         "(all crate2 files select G55; spoilboard G54 untouched)",
+         "(re-run only if board thickness changes)",
+         "(confirm: parks over XY0, feeds DOWN to work Z0 - tip)",
+         "(kisses the board corner. M00, CYCLE START parks)",
+         "G21 G90",
+         f"G10 L2 P2 X{o[0]:.3f} Y{o[1]:.3f} Z{z:.3f}",
+         "G55",
+         "G53 Z0",
+         "G0 X0.000 Y0.000",
+         "G0 Z5.000",
+         "G1 Z0.000 F300",
+         "M00"] + PARK + ["M30"]
+    with open(os.path.join(OUT, "set_xyz.nc"), "w") as f:
+        f.write("\n".join(L) + "\n")
+    print("set_xyz -> set_xyz.nc (programs G55)")
+
+
 if __name__ == "__main__":
     # Two complete trees per run: output_primed/ (the on-hand primed
     # test panels, with skims) and output_raw/ (production raw sanded
@@ -964,4 +998,5 @@ if __name__ == "__main__":
         os.makedirs(OUT, exist_ok=True)
         print(f"== {os.path.basename(OUT)} ==")
         build()
+        write_set_xyz()
     print("done -> output_primed/ + output_raw/")

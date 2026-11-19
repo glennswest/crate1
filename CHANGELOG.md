@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.13.0] — 2026-11-19
+
+### Added
+- **feat:** G55 crate workspace + `12_set_xyz.nc` zero programmer,
+  identical to crate2 v0.13.0 (XY0 fence corner, Z0 = slat + t
+  11.95 = machine −1.700; spoilboard G54 untouched). One set_xyz
+  run covers both crates - same offset, same stock.
+
 ## [v0.12.0] — 2026-11-19
 
 ### Changed

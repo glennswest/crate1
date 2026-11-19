@@ -1,9 +1,11 @@
-(side_wall_a - crate1 v0.12.0)
+(side_wall_a - crate1 v0.13.0)
 (LEFT side wall 508 x 156.4 - drawn INNER FACE UP, front end at x=0. Feet below, stacking n)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)
-(G54 XY0 = the BLANK lower-left corner; Z0 = stock top)
+(G55 XY0 = the BLANK lower-left corner; Z0 = stock top)
+(G55 = CRATE workspace, programmed by 12_set_xyz)
 G21 G90 G94 G17
+G55
 G53 Z0
 M3 S18000
 (-- side_wall_a features --)
