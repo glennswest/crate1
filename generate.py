@@ -30,10 +30,11 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.11.1"
+VERSION = "0.12.0"
 
 PARAMS = {
-    "t": 13.0,              # measured primed-panel thickness
+    "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
+                            # over spoilboard zero, tip on board top)
     # OUTSIDE footprint: 14 x 20 in. (Meant inside? Set these to
     # inside + 2*t and regenerate.)
     "crate": {"w": 355.6, "d": 508.0},

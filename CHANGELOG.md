@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.12.0] — 2026-11-19
+
+### Changed
+- **feat:** stock thickness 13.0 -> 11.95, machine-measured on the
+  same lightweight-ply batch as crate2 v0.12.0 (DRO 0.4705 in over
+  spoilboard zero with the tip on the board top).
+
 ## [v0.11.1] — 2026-11-16
 
 ### Fixed

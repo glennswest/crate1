@@ -1,4 +1,4 @@
-(side_wall_b_mount - crate1 v0.11.1)
+(side_wall_b_mount - crate1 v0.12.0)
 (accessory-mount pre-op for side_wall_b - OUTER FACE UP: run on that blank BEFORE its wall )
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)
