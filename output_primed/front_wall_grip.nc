@@ -1,4 +1,4 @@
-(front_wall_grip - crate1 v0.15.0)
+(front_wall_grip - crate1 v0.15.1)
 (hand grip pre-op - OUTER FACE UP: run on the blank BEFORE the wall file, then flip the bla)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)

@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.15.1] — 2026-11-19
+
+### Fixed
+- **fix/perf:** 1.0 flip-hole overcut + inline grip finish skim
+  (matches crate2 v0.15.1).
+
 ## [v0.15.0] — 2026-11-19
 
 ### Added

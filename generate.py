@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.15.0"
+VERSION = "0.15.1"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
@@ -915,11 +915,15 @@ def sheet_files(pl):
     L, rapid, up = C["L"], C["rapid"], C["up"]
     fl = sh["flip"]
     ro = (fl["dog_d"] + fl["fit"] - G["tool_d"]) / 2.0
-    zf = -(P["t"] + G["overcut"])
+    # registration holes get 1.0 overcut (not the usual 0.2): ply
+    # thickness varies and the dogs MUST pass clean; the slat spot
+    # below is sacrificial (owner: holes skinned at the bottom)
+    zf = -(P["t"] + 1.0)
     for hx, hy in fl["dogs"]:
         _clear_hole(C, hx, hy, ro, zf, G)
     g = Part("sheet_grips", "", sh["w"], sh["h"], outline=False)
-    grects = []
+    tr = G["tool_d"] / 2.0
+    gn = 0
     for p, ox, oy in pl:
         if not (p.name.startswith("front_wall")
                 or p.name.startswith("back_wall")):
@@ -932,11 +936,23 @@ def sheet_files(pl):
             gw, gh = hg["w"], hg["h"]
         ax, ay = ox + cx, oy + cy
         mx = 2 * A - ax
-        g.pocket(mx - gw / 2, ay - gh / 2,
-                 mx + gw / 2, ay + gh / 2, hg["depth"],
-                 f"{p.name} grip, mirrored (far side)")
-        grects.append((mx - gw / 2, ay - gh / 2,
-                       mx + gw / 2, ay + gh / 2))
+        x0, y0 = mx - gw / 2, ay - gh / 2
+        x1, y1 = mx + gw / 2, ay + gh / 2
+        gn += 1
+        gp = Part(f"grip_{gn}", "", sh["w"], sh["h"], outline=False)
+        gp.pocket(x0, y0, x1, y1, hg["depth"],
+                  f"{p.name} grip, mirrored (far side)")
+        gp.nc_features(C)
+        # finish skim right here - the bit is already in the grip
+        fx0, fy0 = x0 - 0.3 + tr, y0 - 0.3 + tr
+        fx1, fy1 = x1 + 0.3 - tr, y1 + 0.3 - tr
+        L.append("(grip finish skim)")
+        rapid(fx0, fy0)
+        L.append(f"G1 Z{-hg['depth']:.3f} F{G['plunge']:.0f}")
+        for xx, yy in ((fx1, fy0), (fx1, fy1),
+                       (fx0, fy1), (fx0, fy0)):
+            L.append(f"G1 X{xx:.3f} Y{yy:.3f} F{G['feed']:.0f}")
+        up()
     mt = P["mount"]
     if mt["on"]:
         # mark-driven: each wall part carries its insert-bore marks,
@@ -950,20 +966,6 @@ def sheet_files(pl):
                 g.bore(2 * A - ax, ay, mt["d"], mt["depth"],
                        f"{p.name} M4 insert bore, mirrored")
     g.nc_features(C)
-    # grip FINISH pass (owner: pocket walls rough): one light
-    # full-depth perimeter skim 0.3 OUTSIDE the roughed wall,
-    # CCW = climb - shears the ply fuzz, leaves a clean wall.
-    tr = G["tool_d"] / 2.0
-    for x0, y0, x1, y1 in grects:
-        fx0, fy0 = x0 - 0.3 + tr, y0 - 0.3 + tr
-        fx1, fy1 = x1 + 0.3 - tr, y1 + 0.3 - tr
-        L.append("(grip finish skim)")
-        rapid(fx0, fy0)
-        L.append(f"G1 Z{-hg['depth']:.3f} F{G['plunge']:.0f}")
-        for xx, yy in ((fx1, fy0), (fx1, fy1),
-                       (fx0, fy1), (fx0, fy0)):
-            L.append(f"G1 X{xx:.3f} Y{yy:.3f} F{G['feed']:.0f}")
-        up()
     C["L"] += ["M5"] + PARK + ["M30"]
     with open(os.path.join(OUT, "sheet_short_run.nc"), "w") as f:
         f.write("\n".join(C["L"]) + "\n")
