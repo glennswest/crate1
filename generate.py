@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.13.1"
+VERSION = "0.14.0"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in

@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.14.0] — 2026-11-19
+
+### Changed
+- **feat:** stick run-order layout (matches crate2 v0.14.0):
+  00_set_xyz, 01_sheet_short_run, 02_sheet_long_run,
+  03_clear_flip_slugs; per-blank files in crate1/blanks/.
+
 ## [v0.13.1] — 2026-11-19
 
 ### Fixed
