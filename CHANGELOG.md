@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.19.0] — 2026-11-23
+
+### Changed
+- **BREAKING (sheet workflow):** one-rule fence registration both
+  runs; dogs become oversize check pins in waste; rapid dog-jump
+  guard. Matches crate2 v0.18.1 + v0.19.0.
+
 ## [v0.18.0] — 2026-11-23
 
 ### Changed
