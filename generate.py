@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.20.0"
+VERSION = "0.20.1"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
@@ -558,7 +558,9 @@ def build():
     bw_h = H - base                      # back wall height
     iw, idp = W - 2 * t, D - 2 * t       # interior
     r = P["gcode"]["tool_d"] / 2.0
-    off = r * 0.71                       # relief bore center offset
+    # (r - cover)/sqrt(2): drill covers the corner by 0.6 - a true
+    # dogbone (r/sqrt(2) was tangent = zero clearance, interfered)
+    off = (r - 0.6) * 0.7071
 
     # stacking feet / top notches (side walls only)
     fe, fw2 = P["foot_from_end"], P["foot_w"] / 2.0

@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.20.1] — 2026-11-23
+
+### Fixed
+- **fix:** true dogbone reliefs - 0.6 corner cover (matches
+  crate2 v0.20.1).
+
 ## [v0.20.0] — 2026-11-23
 
 ### Changed
