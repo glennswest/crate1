@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.24.0] — 2026-11-23
+
+### Changed
+- **feat:** envelope-only tabs (matches crate2 v0.24.0).
+
 ## [v0.23.0] — 2026-11-23
 
 ### Changed

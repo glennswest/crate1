@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-15.0 -15.0 372.70000000000005 525.1" width="1118.1000000000001" height="1575.3000000000002">
-<title>bottom - crate1 v0.23.0</title>
+<title>bottom - crate1 v0.24.0</title>
 <desc>bottom panel 342.7 x 495.1 - floats in the stopped grooves, captured at glue-up. Plain rectangle.</desc>
 <g transform="translate(0.0,0.0)">
 <path d="M 0.00 0.00 L 342.70 0.00 L 342.70 495.10 L 0.00 495.10 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
-<text x="0" y="505.1" font-size="5" fill="#555">bottom 343x495 - crate1 v0.23.0</text>
+<text x="0" y="505.1" font-size="5" fill="#555">bottom 343x495 - crate1 v0.24.0</text>
 </g>
 </svg>

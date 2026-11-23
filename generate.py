@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.23.0"
+VERSION = "0.24.0"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
@@ -416,12 +416,31 @@ class Part:
         fin = offset_poly(pts, r)
 
         def trace(path, z):
+            # tabs ONLY on envelope segments (the part's outer
+            # extremes) - NEVER on recessed segments: notch
+            # floors, foot roots, stacking seats are female joint
+            # surfaces and a tab stub there ruins the fit (owner)
+            bx0 = min(p[0] for p in path)
+            bx1 = max(p[0] for p in path)
+            by0 = min(p[1] for p in path)
+            by1 = max(p[1] for p in path)
+
+            def on_envelope(sx, sy, ex, ey):
+                if abs(sy - ey) < 0.01:
+                    return (abs(sy - by0) < 1.0
+                            or abs(sy - by1) < 1.0)
+                if abs(sx - ex) < 0.01:
+                    return (abs(sx - bx0) < 1.0
+                            or abs(sx - bx1) < 1.0)
+                return False
+
             L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
             for i in range(len(path)):
                 sx, sy = path[i]
                 ex, ey = path[(i + 1) % len(path)]
                 seg = math.hypot(ex - sx, ey - sy)
-                if z < tab_z and seg > 3 * G["tab_w"]:
+                if z < tab_z and seg > 3 * G["tab_w"] \
+                        and on_envelope(sx, sy, ex, ey):
                     # TRIANGLE tab (owner: thin/fat/thin pares
                     # easy): ramp up to the apex at mid, ramp
                     # straight back down - feather ends, 3mm core
