@@ -1,4 +1,4 @@
-(side_wall_b - crate2 v0.20.1)
+(side_wall_b - crate2 v0.21.0)
 (RIGHT side wall 508 x 156.4 - side_wall_a MIRRORED chiral pair, drawn INNER FACE UP, front)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)

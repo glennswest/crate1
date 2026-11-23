@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.20.1"
+VERSION = "0.21.0"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
@@ -1146,11 +1146,16 @@ if __name__ == "__main__":
     print(f"crate1 v{VERSION}")
     base = os.path.dirname(os.path.abspath(__file__))
     for primed in (True, False):
-        PARAMS["primed"] = primed
-        OUT = os.path.join(base,
-                           "output_primed" if primed else "output_raw")
-        os.makedirs(OUT, exist_ok=True)
-        print(f"== {os.path.basename(OUT)} ==")
-        build()
-        write_set_xyz()
-    print("done -> output_primed/ + output_raw/")
+        for gfon in (True, False):
+            PARAMS["primed"] = primed
+            PARAMS["gridfinity"]["on"] = gfon
+            OUT = os.path.join(
+                base,
+                ("output_primed" if primed else "output_raw")
+                + ("" if gfon else "_plain"))
+            os.makedirs(OUT, exist_ok=True)
+            print(f"== {os.path.basename(OUT)} ==")
+            build()
+            write_set_xyz()
+    print("done -> output_[primed|raw][_plain]/ "
+          "(plain = no gridfinity)")

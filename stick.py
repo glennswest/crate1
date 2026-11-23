@@ -12,7 +12,9 @@ import sys
 
 STICK, SUB = "/Volumes/MASSO", "crate1"
 TREE = "output_raw" if "raw" in sys.argv[1:] else "output_primed"
-src = os.path.join(os.path.dirname(os.path.abspath(__file__)), TREE)
+HERE = os.path.dirname(os.path.abspath(__file__))
+src = os.path.join(HERE, TREE)
+src_plain = os.path.join(HERE, TREE + "_plain")
 MAIN = {"set_xyz": "00", "sheet_short_run": "01",
         "sheet_long_run": "02", "clear_flip_slugs": "03"}
 BLANKS = {"side_wall_a_mount": "00", "side_wall_b_mount": "01",
@@ -24,7 +26,7 @@ if not os.path.isdir(STICK):
     sys.exit("MASSO stick not mounted")
 
 
-def sync(dest, num):
+def sync(dest, num, source=None):
     os.makedirs(dest, exist_ok=True)
     for f in glob.glob(os.path.join(dest, "*.nc"))             + glob.glob(os.path.join(dest, "._*")):
         try:
@@ -33,7 +35,7 @@ def sync(dest, num):
             pass
     n = 0
     for base, nn in sorted(num.items(), key=lambda kv: kv[1]):
-        p = os.path.join(src, base + ".nc")
+        p = os.path.join(source or src, base + ".nc")
         if os.path.exists(p):
             shutil.copyfile(p, os.path.join(dest, f"{nn}_{base}.nc"))
             n += 1
@@ -43,10 +45,15 @@ def sync(dest, num):
 d = os.path.join(STICK, SUB)
 n = sync(d, MAIN)
 nb = sync(os.path.join(d, "blanks"), BLANKS)
+# plain variant (no gridfinity) in its own subfolder
+dp = os.path.join(d, "plain")
+np_ = sync(dp, MAIN, src_plain)
+npb = sync(os.path.join(dp, "blanks"), BLANKS, src_plain)
 subprocess.run(["dot_clean", "-m", STICK], capture_output=True)
 for f in glob.glob(os.path.join(d, "._*"))         + glob.glob(os.path.join(d, "blanks", "._*")):
     try:
         os.remove(f)
     except FileNotFoundError:
         pass
-print(f"{SUB}: {n} nc files -> {d}, {nb} -> {d}/blanks")
+print(f"{SUB}: {n} -> {d}, {nb} -> blanks, "
+      f"{np_}+{npb} -> plain (no gridfinity)")

@@ -1,4 +1,4 @@
-(lid - crate2 v0.20.1)
+(lid - crate2 v0.21.0)
 (slide-in lid 342.9 x 495.6 - front edge y=0, flush with the crate front; rear corners cham)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)

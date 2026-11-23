@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.21.0] — 2026-11-23
+
+### Added
+- **feat:** gridfinity/plain output trees + stick plain/ subfolder
+  (matches crate2 v0.21.0).
+
 ## [v0.20.1] — 2026-11-23
 
 ### Fixed
