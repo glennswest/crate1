@@ -1,4 +1,4 @@
-(clear_flip_slugs - crate2 v0.21.0)
+(clear_flip_slugs - crate2 v0.22.0)
 (UTILITY - re-cuts both flip holes FULL FACE in place, eating any stuck slug. Run after the)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)
@@ -8,6 +8,7 @@ G21 G90 G94 G17
 G55
 G53 Z0
 M3 S18000
+M8  (coolant relay = dust collection ON)
 G0 X1126.971 Y1066.800
 G0 Z6.00
 G1 X1126.971 Y1066.800 F1800
@@ -154,6 +155,7 @@ G1 X135.907 Y1066.800 F1800
 G2 X135.907 Y1066.800 I-8.350 J0.000 F1800
 G0 Z6.00
 M5
+M9
 G53 Z0
 G53 X610.000 Y30.000
 M30

@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.22.0] — 2026-11-23
+
+### Changed
+- **feat/fix:** M8/M9 dust collection + 1.3 thru overcut (matches
+  crate2 v0.22.0).
+
 ## [v0.21.0] — 2026-11-23
 
 ### Added

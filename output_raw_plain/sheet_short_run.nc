@@ -1,4 +1,4 @@
-(sheet_short_run - crate2 v0.21.0)
+(sheet_short_run - crate2 v0.22.0)
 (SHORT RUN - full 48x48 panel, future BOTTOM face up, hard on BOTTOM + LEFT fence pins. Bor)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)
@@ -8,6 +8,7 @@ G21 G90 G94 G17
 G55
 G53 Z0
 M3 S18000
+M8  (coolant relay = dust collection ON)
 G0 X1126.971 Y1066.800
 G0 Z6.00
 G1 X1126.971 Y1066.800 F1800
@@ -559,6 +560,7 @@ G1 Z-9.500 F500
 G2 X925.600 Y610.700 I0.200 J0.000 F1800
 G0 Z6.00
 M5
+M9
 G53 Z0
 G53 X610.000 Y30.000
 M30

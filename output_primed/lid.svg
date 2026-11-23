@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-15.0 -15.0 372.90000000000003 525.55" width="1118.7" height="1576.6499999999999">
-<title>lid - crate1 v0.21.0</title>
+<title>lid - crate1 v0.22.0</title>
 <desc>slide-in lid 342.9 x 495.6 - front edge y=0, flush with the crate front; rear corners chamfered to clear the groove-end fillets. Rides the side grooves over the front wall top edge.</desc>
 <g transform="translate(0.0,0.0)">
 <path d="M 0.00 0.00 L 342.90 0.00 L 342.90 490.55 L 337.90 495.55 L 5.00 495.55 L 0.00 490.55 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
 <rect x="141.45000000000002" y="22.5" width="60.0" height="25.0" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>finger pull scoop, blind - slide the lid by its rear wall</title></rect>
 <circle cx="171.45000000000002" cy="5.975" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>optional retention screw - down into the front wall top edge</title></circle>
 <line x1="0" y1="0" x2="342.90000000000003" y2="0" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>FRONT edge (slides in this end first)</title></line>
-<text x="0" y="505.55" font-size="5" fill="#555">lid 343x496 - crate1 v0.21.0</text>
+<text x="0" y="505.55" font-size="5" fill="#555">lid 343x496 - crate1 v0.22.0</text>
 </g>
 </svg>

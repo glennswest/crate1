@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.21.0"
+VERSION = "0.22.0"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
@@ -137,9 +137,10 @@ PARAMS = {
     "engrave_d": 0.5,       # Kreg centerline ticks
     "gcode": {"tool_d": 6.35, "feed": 1800.0, "plunge": 500.0,
               "engrave_feed": 1200.0, "rpm": 18000, "stepdown": 4.0,
-              # overcut 0.8 (was 0.2): ply thickness varies ~+0.5
-              # over the measured spot - flip holes skinned at 0.2
-              "stepover": 2.4, "safe_z": 6.0, "overcut": 0.8,
+              # overcut 1.3 (0.2 and 0.8 both skinned on this
+              # lightweight ply - thickness swings ~+1 over the
+              # measured spot; slats are sacrificial)
+              "stepover": 2.4, "safe_z": 6.0, "overcut": 1.3,
               "tab_h": 3.0, "tab_w": 8.0},
 }
 
@@ -448,7 +449,7 @@ class Part:
         C = _nc_ctx(self.name, self.desc)
         self.nc_features(C)
         self.nc_outline(C)
-        C["L"] += ["M5"] + PARK + ["M30"]
+        C["L"] += ["M5", "M9"] + PARK + ["M30"]
         return "\n".join(C["L"]) + "\n"
 
     def write(self):
@@ -477,7 +478,8 @@ def _nc_ctx(name, desc, guards=()):
          "G21 G90 G94 G17",
          "G55",
          "G53 Z0",
-         f"M3 S{G['rpm']:.0f}"]
+         f"M3 S{G['rpm']:.0f}",
+         "M8  (coolant relay = dust collection ON)"]
     first = [True]
     last = [None]
 
@@ -1072,7 +1074,7 @@ def sheet_files(pl):
                 g.bore(2 * A - ax, ay, mt["d"], mt["depth"],
                        f"{p.name} M4 insert bore, mirrored")
     g.nc_features(C)
-    C["L"] += ["M5"] + PARK + ["M30"]
+    C["L"] += ["M5", "M9"] + PARK + ["M30"]
     with open(os.path.join(OUT, "sheet_short_run.nc"), "w") as f:
         f.write("\n".join(C["L"]) + "\n")
 
@@ -1083,7 +1085,7 @@ def sheet_files(pl):
                  "Safe to re-run.")
     for hx, hy in fl["dogs"]:
         _clear_hole(C2, hx, hy, ro, zf, G)
-    C2["L"] += ["M5"] + PARK + ["M30"]
+    C2["L"] += ["M5", "M9"] + PARK + ["M30"]
     with open(os.path.join(OUT, "clear_flip_slugs.nc"), "w") as f:
         f.write("\n".join(C2["L"]) + "\n")
 
@@ -1102,7 +1104,7 @@ def sheet_files(pl):
         C["L"].append(f"(==== {p.name} @ {ox:.0f},{oy:.0f} "
                       f"outline ====)")
         p.nc_outline(C, ox, oy)
-    C["L"] += ["M5"] + PARK + ["M30"]
+    C["L"] += ["M5", "M9"] + PARK + ["M30"]
     with open(os.path.join(OUT, "sheet_long_run.nc"), "w") as f:
         f.write("\n".join(C["L"]) + "\n")
     print("sheet route -> sheet_short_run.nc + sheet_long_run.nc "

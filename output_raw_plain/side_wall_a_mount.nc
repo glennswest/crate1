@@ -1,4 +1,4 @@
-(side_wall_a_mount - crate2 v0.21.0)
+(side_wall_a_mount - crate2 v0.22.0)
 (accessory-mount pre-op for side_wall_a - OUTER FACE UP: run on that blank BEFORE its wall )
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)
@@ -8,6 +8,7 @@ G21 G90 G94 G17
 G55
 G53 Z0
 M3 S18000
+M8  (coolant relay = dust collection ON)
 (-- side_wall_a_mount features --)
 G0 X469.700 Y110.000
 G0 Z6.00
@@ -47,6 +48,7 @@ G1 Z-9.500 F500
 G2 X84.500 Y110.000 I0.200 J0.000 F1800
 G0 Z6.00
 M5
+M9
 G53 Z0
 G53 X610.000 Y30.000
 M30
