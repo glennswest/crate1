@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.22.2"
+VERSION = "0.23.0"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
@@ -422,6 +422,9 @@ class Part:
                 ex, ey = path[(i + 1) % len(path)]
                 seg = math.hypot(ex - sx, ey - sy)
                 if z < tab_z and seg > 3 * G["tab_w"]:
+                    # TRIANGLE tab (owner: thin/fat/thin pares
+                    # easy): ramp up to the apex at mid, ramp
+                    # straight back down - feather ends, 3mm core
                     mx, my = (sx + ex) / 2, (sy + ey) / 2
                     ux, uy = (ex - sx) / seg, (ey - sy) / seg
                     t0 = (mx - ux * G["tab_w"] / 2,
@@ -430,10 +433,10 @@ class Part:
                           my + uy * G["tab_w"] / 2)
                     L.append(f"G1 X{t0[0]:.3f} Y{t0[1]:.3f} "
                              f"F{G['feed']:.0f}")
-                    L.append(f"G1 Z{tab_z:.3f} F{G['plunge']:.0f}")
+                    L.append(f"G1 X{mx:.3f} Y{my:.3f} "
+                             f"Z{tab_z:.3f} F{G['feed']:.0f}")
                     L.append(f"G1 X{t1[0]:.3f} Y{t1[1]:.3f} "
-                             f"F{G['feed']:.0f}")
-                    L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
+                             f"Z{z:.3f} F{G['feed']:.0f}")
                 L.append(f"G1 X{ex:.3f} Y{ey:.3f} F{G['feed']:.0f}")
 
         L.append(f"(-- {self.name} outline, snap-out tabs --)")

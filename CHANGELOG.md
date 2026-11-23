@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.23.0] — 2026-11-23
+
+### Changed
+- **feat:** triangle snap tabs (matches crate2 v0.23.0).
+
 ## [v0.22.2] — 2026-11-23
 
 ### Fixed
