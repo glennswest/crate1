@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.20.0] — 2026-11-23
+
+### Changed
+- **BREAKING:** check dogs use EXISTING bed grid holes only - the
+  bolted spoilboard is never cut (matches crate2 v0.20.0).
+
 ## [v0.19.0] — 2026-11-23
 
 ### Changed

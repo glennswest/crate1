@@ -14,8 +14,7 @@ STICK, SUB = "/Volumes/MASSO", "crate1"
 TREE = "output_raw" if "raw" in sys.argv[1:] else "output_primed"
 src = os.path.join(os.path.dirname(os.path.abspath(__file__)), TREE)
 MAIN = {"set_xyz": "00", "sheet_short_run": "01",
-        "sheet_long_run": "02", "clear_flip_slugs": "03",
-        "cut_flip_sockets": "04"}
+        "sheet_long_run": "02", "clear_flip_slugs": "03"}
 BLANKS = {"side_wall_a_mount": "00", "side_wall_b_mount": "01",
           "side_wall_a": "02", "side_wall_b": "03",
           "front_wall_grip": "04", "front_wall": "05",

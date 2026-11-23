@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.19.0"
+VERSION = "0.20.0"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
@@ -125,7 +125,15 @@ PARAMS = {
               # hard on bottom + left fence; flip back into the
               # same corner. Dogs = oversize CHECK pins in waste.
               "flip": {"dog_d": 19.05, "check_slack": 4.0,
-                       "keepout_r": 20.0, "min_sep": 500.0}},
+                       "keepout_r": 20.0, "min_sep": 500.0,
+                       # the BOLTED spoilboard's as-cut dog grid
+                       # (09_pins v0.3.3) - we never cut the bed:
+                       # check dogs go in EXISTING holes only
+                       "bed_cols": (92.229, 349.226, 591.936,
+                                    834.645, 1091.643),
+                       "bed_rows": (50.8, 152.4, 254.0, 355.6,
+                                    457.2, 660.4, 762.0, 863.6,
+                                    965.2, 1066.8)}},
     "engrave_d": 0.5,       # Kreg centerline ticks
     "gcode": {"tool_d": 6.35, "feed": 1800.0, "plunge": 500.0,
               "engrave_feed": 1200.0, "rpm": 18000, "stepdown": 4.0,
@@ -883,18 +891,17 @@ def flip_spots(pl):
     clear = fl["keepout_r"] + G["tool_d"] / 2.0
     boxes = [(ox, oy, ox + p.w, oy + p.h) for p, ox, oy in pl]
     cands = []
-    y = 30.0
-    while y <= min(sh["h"] - 30.0, wn[2] - 12.0):
-        x = 30.0
-        while x <= min(sh["w"] - 30.0, wn[1] - 12.0):
+    for x in fl["bed_cols"]:
+        for y in fl["bed_rows"]:
+            if y > wn[2] - 12.0:
+                continue
             ax = 2 * A - x          # side-A bore position
-            if 15.0 <= ax <= wn[1] - 12.0:
-                if all(x < b[0] - clear or x > b[2] + clear
-                       or y < b[1] - clear or y > b[3] + clear
-                       for b in boxes):
-                    cands.append((x, y))
-            x += 10.0
-        y += 10.0
+            if not (15.0 <= ax <= wn[1] - 12.0):
+                continue
+            if all(x < b[0] - clear or x > b[2] + clear
+                   or y < b[1] - clear or y > b[3] + clear
+                   for b in boxes):
+                cands.append((x, y))
     best, bd = None, 0.0
     import itertools
     for a, b in itertools.combinations(cands, 2):
@@ -902,14 +909,15 @@ def flip_spots(pl):
         if d > bd:
             bd, best = d, (a, b)
     if not best or bd < fl["min_sep"]:
-        raise SystemExit(f"*** flip_spots: no valid socket pair "
-                         f"(best sep {bd:.0f} < {fl['min_sep']:.0f})")
+        raise SystemExit(f"*** flip_spots: no EXISTING bed dog "
+                         f"hole pair clears the nest (best sep "
+                         f"{bd:.0f} < {fl['min_sep']:.0f})")
     (s1, s2) = sorted(best, key=lambda p: (p[1], p[0]))
     fl["sockets"] = (s1, s2)
     fl["dogs"] = ((2 * A - s1[0], s1[1]), (2 * A - s2[0], s2[1]))
-    print(f"flip spots: check-dog sockets {s1[0]:.1f},{s1[1]:.1f}"
-          f" + {s2[0]:.1f},{s2[1]:.1f} (sep {bd:.0f}) - in waste; "
-          f"fences are the datum, axis {A:.1f}")
+    print(f"flip spots: EXISTING bed dogs {s1[0]:.1f},{s1[1]:.1f}"
+          f" + {s2[0]:.1f},{s2[1]:.1f} (sep {bd:.0f}) - panel "
+          f"holes in waste; fences are the datum, axis {A:.1f}")
 
 
 def sheet_layout(pl):
@@ -984,33 +992,6 @@ def _clear_hole(C, hx, hy, ro, zf, G):
             L.append(f"G2 X{hx + rr:.3f} Y{hy:.3f} I{-rr:.3f} "
                      f"J0.000 F{G['feed']:.0f}")
     up()
-
-
-def write_flip_sockets():
-    """04_cut_flip_sockets - bores the two 3/4in dog SOCKETS at the
-    mirror column, TODAY, in G55: run with the SHEET OFF the bed,
-    then drop dogs in these fresh sockets and flip onto them.
-    Registration cut in the same session it is used is immune to
-    any machine-home drift between days (owner hit a 1.5in shift
-    between the grid day and the sheet day). Z0 = board top, so
-    the slat surface is at -t; sockets go 15 below the slats."""
-    P, G = PARAMS, PARAMS["gcode"]
-    fl = P["sheet"]["flip"]
-    A = fl["axis_x"]
-    ro = (fl["dog_d"] - G["tool_d"]) / 2.0
-    zf = -(P["t"] + 15.0)
-    C = _nc_ctx("cut_flip_sockets",
-                "SHEET OFF THE BED. Bores 2 dog sockets at the "
-                "mirror column in TODAY's coords - then dogs in, "
-                "sheet holes onto dogs, run the long run. Re-run "
-                "any day; it self-heals home drift.")
-    for hx, hy in fl["dogs"]:
-        _clear_hole(C, 2 * A - hx, hy, ro, zf, G)
-    C["L"] += ["M5"] + PARK + ["M30"]
-    with open(os.path.join(OUT, "cut_flip_sockets.nc"), "w") as f:
-        f.write("\n".join(C["L"]) + "\n")
-    print("flip sockets -> cut_flip_sockets.nc (mirror column, "
-          f"x={2*A-fl['dogs'][0][0]:.1f})")
 
 
 def sheet_files(pl):
