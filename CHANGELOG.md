@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.22.1] — 2026-11-23
+
+### Fixed
+- **fix:** gridfinity cell 38.4 (matches crate2 v0.22.1).
+
 ## [v0.22.0] — 2026-11-23
 
 ### Changed

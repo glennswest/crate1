@@ -1,85 +1,85 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-15.0 -15.0 372.70000000000005 525.1" width="1118.1000000000001" height="1575.3000000000002">
-<title>bottom - crate1 v0.22.0</title>
+<title>bottom - crate1 v0.22.1</title>
 <desc>bottom panel 342.7 x 495.1 - floats in the stopped grooves, captured at glue-up. Gridfinity 7x11 blind socket grid on the INSIDE face - cut that face UP.</desc>
 <g transform="translate(0.0,0.0)">
 <path d="M 0.00 0.00 L 342.70 0.00 L 342.70 495.10 L 0.00 495.10 Z" fill="none" stroke="#000000" stroke-width="0.8"/>
-<rect x="26.450000000000024" y="18.650000000000013" width="37.800000000000004" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="26.450000000000024" y="60.65000000000001" width="37.800000000000004" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="26.450000000000024" y="102.65" width="37.800000000000004" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="26.450000000000024" y="144.65" width="37.800000000000004" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="26.450000000000024" y="186.65" width="37.800000000000004" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="26.450000000000024" y="228.65" width="37.800000000000004" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="26.450000000000024" y="270.65000000000003" width="37.800000000000004" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="26.450000000000024" y="312.65000000000003" width="37.800000000000004" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="26.450000000000024" y="354.65000000000003" width="37.800000000000004" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="26.450000000000024" y="396.65000000000003" width="37.800000000000004" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="26.450000000000024" y="438.65000000000003" width="37.800000000000004" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="68.45000000000002" y="438.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="68.45000000000002" y="396.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="68.45000000000002" y="354.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="68.45000000000002" y="312.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="68.45000000000002" y="270.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="68.45000000000002" y="228.65" width="37.80000000000001" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="68.45000000000002" y="186.65" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="68.45000000000002" y="144.65" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="68.45000000000002" y="102.65" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="68.45000000000002" y="60.65000000000001" width="37.80000000000001" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="68.45000000000002" y="18.650000000000013" width="37.80000000000001" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="110.45000000000002" y="18.650000000000013" width="37.80000000000001" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="110.45000000000002" y="60.65000000000001" width="37.80000000000001" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="110.45000000000002" y="102.65" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="110.45000000000002" y="144.65" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="110.45000000000002" y="186.65" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="110.45000000000002" y="228.65" width="37.80000000000001" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="110.45000000000002" y="270.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="110.45000000000002" y="312.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="110.45000000000002" y="354.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="110.45000000000002" y="396.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="110.45000000000002" y="438.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="152.45000000000002" y="438.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="152.45000000000002" y="396.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="152.45000000000002" y="354.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="152.45000000000002" y="312.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="152.45000000000002" y="270.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="152.45000000000002" y="228.65" width="37.80000000000001" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="152.45000000000002" y="186.65" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="152.45000000000002" y="144.65" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="152.45000000000002" y="102.65" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="152.45000000000002" y="60.65000000000001" width="37.80000000000001" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="152.45000000000002" y="18.650000000000013" width="37.80000000000001" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="194.45000000000002" y="18.650000000000013" width="37.80000000000001" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="194.45000000000002" y="60.65000000000001" width="37.80000000000001" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="194.45000000000002" y="102.65" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="194.45000000000002" y="144.65" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="194.45000000000002" y="186.65" width="37.80000000000001" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="194.45000000000002" y="228.65" width="37.80000000000001" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="194.45000000000002" y="270.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="194.45000000000002" y="312.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="194.45000000000002" y="354.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="194.45000000000002" y="396.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="194.45000000000002" y="438.65000000000003" width="37.80000000000001" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="236.45000000000002" y="438.65000000000003" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="236.45000000000002" y="396.65000000000003" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="236.45000000000002" y="354.65000000000003" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="236.45000000000002" y="312.65000000000003" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="236.45000000000002" y="270.65000000000003" width="37.79999999999998" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="236.45000000000002" y="228.65" width="37.79999999999998" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="236.45000000000002" y="186.65" width="37.79999999999998" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="236.45000000000002" y="144.65" width="37.79999999999998" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="236.45000000000002" y="102.65" width="37.79999999999998" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="236.45000000000002" y="60.65000000000001" width="37.79999999999998" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="236.45000000000002" y="18.650000000000013" width="37.79999999999998" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="278.45000000000005" y="18.650000000000013" width="37.799999999999955" height="37.8" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="278.45000000000005" y="60.65000000000001" width="37.799999999999955" height="37.800000000000004" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="278.45000000000005" y="102.65" width="37.799999999999955" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="278.45000000000005" y="144.65" width="37.799999999999955" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="278.45000000000005" y="186.65" width="37.799999999999955" height="37.80000000000001" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="278.45000000000005" y="228.65" width="37.799999999999955" height="37.79999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="278.45000000000005" y="270.65000000000003" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="278.45000000000005" y="312.65000000000003" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="278.45000000000005" y="354.65000000000003" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="278.45000000000005" y="396.65000000000003" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
-<rect x="278.45000000000005" y="438.65000000000003" width="37.799999999999955" height="37.799999999999955" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="26.150000000000023" y="18.350000000000012" width="38.400000000000006" height="38.400000000000006" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="26.150000000000023" y="60.35000000000001" width="38.400000000000006" height="38.400000000000006" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="26.150000000000023" y="102.35000000000001" width="38.400000000000006" height="38.39999999999999" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="26.150000000000023" y="144.35000000000002" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="26.150000000000023" y="186.35000000000002" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="26.150000000000023" y="228.35000000000002" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="26.150000000000023" y="270.35" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="26.150000000000023" y="312.35" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="26.150000000000023" y="354.35" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="26.150000000000023" y="396.35" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="26.150000000000023" y="438.35" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="68.15000000000002" y="438.35" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="68.15000000000002" y="396.35" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="68.15000000000002" y="354.35" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="68.15000000000002" y="312.35" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="68.15000000000002" y="270.35" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="68.15000000000002" y="228.35000000000002" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="68.15000000000002" y="186.35000000000002" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="68.15000000000002" y="144.35000000000002" width="38.400000000000006" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="68.15000000000002" y="102.35000000000001" width="38.400000000000006" height="38.39999999999999" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="68.15000000000002" y="60.35000000000001" width="38.400000000000006" height="38.400000000000006" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="68.15000000000002" y="18.350000000000012" width="38.400000000000006" height="38.400000000000006" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="110.15000000000002" y="18.350000000000012" width="38.39999999999999" height="38.400000000000006" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="110.15000000000002" y="60.35000000000001" width="38.39999999999999" height="38.400000000000006" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="110.15000000000002" y="102.35000000000001" width="38.39999999999999" height="38.39999999999999" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="110.15000000000002" y="144.35000000000002" width="38.39999999999999" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="110.15000000000002" y="186.35000000000002" width="38.39999999999999" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="110.15000000000002" y="228.35000000000002" width="38.39999999999999" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="110.15000000000002" y="270.35" width="38.39999999999999" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="110.15000000000002" y="312.35" width="38.39999999999999" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="110.15000000000002" y="354.35" width="38.39999999999999" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="110.15000000000002" y="396.35" width="38.39999999999999" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="110.15000000000002" y="438.35" width="38.39999999999999" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="152.15000000000003" y="438.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="152.15000000000003" y="396.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="152.15000000000003" y="354.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="152.15000000000003" y="312.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="152.15000000000003" y="270.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="152.15000000000003" y="228.35000000000002" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="152.15000000000003" y="186.35000000000002" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="152.15000000000003" y="144.35000000000002" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="152.15000000000003" y="102.35000000000001" width="38.39999999999998" height="38.39999999999999" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="152.15000000000003" y="60.35000000000001" width="38.39999999999998" height="38.400000000000006" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="152.15000000000003" y="18.350000000000012" width="38.39999999999998" height="38.400000000000006" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="194.15000000000003" y="18.350000000000012" width="38.39999999999998" height="38.400000000000006" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="194.15000000000003" y="60.35000000000001" width="38.39999999999998" height="38.400000000000006" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="194.15000000000003" y="102.35000000000001" width="38.39999999999998" height="38.39999999999999" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="194.15000000000003" y="144.35000000000002" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="194.15000000000003" y="186.35000000000002" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="194.15000000000003" y="228.35000000000002" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="194.15000000000003" y="270.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="194.15000000000003" y="312.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="194.15000000000003" y="354.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="194.15000000000003" y="396.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="194.15000000000003" y="438.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="236.15000000000003" y="438.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="236.15000000000003" y="396.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="236.15000000000003" y="354.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="236.15000000000003" y="312.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="236.15000000000003" y="270.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="236.15000000000003" y="228.35000000000002" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="236.15000000000003" y="186.35000000000002" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="236.15000000000003" y="144.35000000000002" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="236.15000000000003" y="102.35000000000001" width="38.39999999999998" height="38.39999999999999" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="236.15000000000003" y="60.35000000000001" width="38.39999999999998" height="38.400000000000006" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="236.15000000000003" y="18.350000000000012" width="38.39999999999998" height="38.400000000000006" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="278.15000000000003" y="18.350000000000012" width="38.39999999999998" height="38.400000000000006" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="278.15000000000003" y="60.35000000000001" width="38.39999999999998" height="38.400000000000006" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="278.15000000000003" y="102.35000000000001" width="38.39999999999998" height="38.39999999999999" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="278.15000000000003" y="144.35000000000002" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="278.15000000000003" y="186.35000000000002" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="278.15000000000003" y="228.35000000000002" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="278.15000000000003" y="270.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="278.15000000000003" y="312.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="278.15000000000003" y="354.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="278.15000000000003" y="396.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
+<rect x="278.15000000000003" y="438.35" width="38.39999999999998" height="38.39999999999998" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>gridfinity socket</title></rect>
 <circle cx="24.350000000000023" cy="16.55000000000001" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
 <circle cx="24.350000000000023" cy="58.55000000000001" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
 <circle cx="24.350000000000023" cy="100.55000000000001" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
@@ -176,7 +176,7 @@
 <circle cx="318.35" cy="100.55000000000001" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
 <circle cx="318.35" cy="58.55000000000001" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
 <circle cx="318.35" cy="16.55000000000001" r="3.0" fill="none" stroke="#e07b00" stroke-width="0.5"><title>lattice relief - foot corners, blind</title></circle>
-<text x="24.350000000000023" y="8" font-size="5" fill="#555">gridfinity 7x11 @ 42 - sockets 37.8 sq x 2.8 deep</text>
-<text x="0" y="505.1" font-size="5" fill="#555">bottom 343x495 - crate1 v0.22.0</text>
+<text x="24.350000000000023" y="8" font-size="5" fill="#555">gridfinity 7x11 @ 42 - sockets 38.4 sq x 2.8 deep</text>
+<text x="0" y="505.1" font-size="5" fill="#555">bottom 343x495 - crate1 v0.22.1</text>
 </g>
 </svg>

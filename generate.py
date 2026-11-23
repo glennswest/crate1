@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.22.0"
+VERSION = "0.22.1"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
@@ -90,7 +90,9 @@ PARAMS = {
     # panel stock; this leaves 4.2 webs and fits any multi-cell bin
     # (feet are per-cell). Blind corner dimples relieve the bit
     # radius for the foot corners.
-    "gridfinity": {"on": True, "pitch": 42.0, "cell": 37.8,
+    # cell 38.4: bin corner r~1.9 vs pocket r3.175 bound at
+    # 0.3/side (matches crate2 v0.22.1)
+    "gridfinity": {"on": True, "pitch": 42.0, "cell": 38.4,
                    "depth": 2.8},
     # 48x48 panel saw-cut layout (output/sheet_layout.svg): blanks =
     # part + margin each way, kerf between saw cuts

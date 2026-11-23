@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-15.0 -15.0 361.70000000000005 153.95" width="1085.1000000000001" height="461.84999999999997">
-<title>front_wall_grip - crate1 v0.22.0</title>
+<title>front_wall_grip - crate1 v0.22.1</title>
 <desc>hand grip pre-op - OUTER FACE UP: run on the blank BEFORE the wall file, then flip the blank left-right (same bottom edge down). Blind - no through windows (insects/rodents).</desc>
 <g transform="translate(0.0,0.0)">
 <rect x="115.85000000000002" y="47.0" width="100.0" height="30.0" fill="#1f6fd0" fill-opacity="0.25" stroke="#1f6fd0" stroke-width="0.4"><title>hand grip 7 deep, blind</title></rect>
@@ -7,6 +7,6 @@
 <line x1="331.70000000000005" y1="0" x2="331.70000000000005" y2="123.94999999999999" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>blank/part boundary - NOT cut here</title></line>
 <line x1="331.70000000000005" y1="123.94999999999999" x2="0" y2="123.94999999999999" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>blank/part boundary - NOT cut here</title></line>
 <line x1="0" y1="123.94999999999999" x2="0" y2="0" stroke="#9a9a9a" stroke-width="0.4" stroke-dasharray="2,2"><title>blank/part boundary - NOT cut here</title></line>
-<text x="0" y="133.95" font-size="5" fill="#555">front_wall_grip 332x124 - crate1 v0.22.0</text>
+<text x="0" y="133.95" font-size="5" fill="#555">front_wall_grip 332x124 - crate1 v0.22.1</text>
 </g>
 </svg>

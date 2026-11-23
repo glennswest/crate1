@@ -1,4 +1,4 @@
-(back_wall - crate2 v0.22.0)
+(back_wall - crate2 v0.22.1)
 (back wall 331.7 x 148.4 - full height. Butts between the side walls - Kreg tenons + lock s)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)
