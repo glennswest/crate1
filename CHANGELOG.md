@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.22.2] — 2026-11-23
+
+### Fixed
+- **revert:** gridfinity cell 37.8 (matches crate2 v0.22.2).
+
 ## [v0.22.1] — 2026-11-23
 
 ### Fixed

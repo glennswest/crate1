@@ -1,4 +1,4 @@
-(sheet_long_run - crate2 v0.22.1)
+(sheet_long_run - crate2 v0.22.2)
 (LONG RUN - flip left-right, back HARD into the same bottom + left fence corner one rule, b)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)
