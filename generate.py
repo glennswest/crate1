@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.16.1"
+VERSION = "0.18.0"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
@@ -121,9 +121,9 @@ PARAMS = {
               # (axis = mid column 591.936) they land on the LEFT
               # column (349.226) holes at the same heights: drop two
               # dogs there. Dog stick-up <= 18 above the slat.
-              "flip": {"axis_x": 591.936, "dog_d": 19.05,
+              "flip": {"edge_standoff": 3.0, "dog_d": 19.05,
                        "fit": 0.3,
-                       "dogs": ((834.646, 50.8), (834.646, 965.2))}},  # web between neighboring toolpaths
+                       "keepout_r": 20.0, "min_sep": 500.0}},
     "engrave_d": 0.5,       # Kreg centerline ticks
     "gcode": {"tool_d": 6.35, "feed": 1800.0, "plunge": 500.0,
               "engrave_feed": 1200.0, "rpm": 18000, "stepdown": 4.0,
@@ -331,19 +331,42 @@ class Part:
                 iy0 = iy1 = (y0 + y1) / 2
             zf = -min(dp, st + G["overcut"]) if dp < st \
                 else thru_z
+            # rip along the LONG axis - never the short one (the
+            # "wiggle" chatter the owner saw on tall grooves), then
+            # ONE clean full-depth wall lap (finish skim)
+            along_x = (ix1 - ix0) >= (iy1 - iy0)
             z = 0.0
             while z > zf + 1e-6:
                 z = max(zf, z - G["stepdown"])
                 rapid(ix0, iy0)
                 L.append(f"G1 Z{z:.3f} F{G['plunge']:.0f}")
-                L.append(f"G1 X{ix1:.3f} F{G['feed']:.0f}")
-                at_right, y = True, iy0
-                while y < iy1 - 1e-6:
-                    y = min(iy1, y + G["stepover"])
-                    L.append(f"G1 Y{y:.3f} F{G['feed']:.0f}")
-                    L.append(f"G1 X{(ix0 if at_right else ix1):.3f} "
+                if along_x:
+                    L.append(f"G1 X{ix1:.3f} F{G['feed']:.0f}")
+                    at_far, v = True, iy0
+                    while v < iy1 - 1e-6:
+                        v = min(iy1, v + G["stepover"])
+                        L.append(f"G1 Y{v:.3f} F{G['feed']:.0f}")
+                        L.append(f"G1 X{(ix0 if at_far else ix1):.3f} "
+                                 f"F{G['feed']:.0f}")
+                        at_far = not at_far
+                else:
+                    L.append(f"G1 Y{iy1:.3f} F{G['feed']:.0f}")
+                    at_far, v = True, ix0
+                    while v < ix1 - 1e-6:
+                        v = min(ix1, v + G["stepover"])
+                        L.append(f"G1 X{v:.3f} F{G['feed']:.0f}")
+                        L.append(f"G1 Y{(iy0 if at_far else iy1):.3f} "
+                                 f"F{G['feed']:.0f}")
+                        at_far = not at_far
+                up()
+            if ix1 > ix0 and iy1 > iy0:
+                L.append("(pocket wall finish lap)")
+                rapid(ix0, iy0)
+                L.append(f"G1 Z{zf:.3f} F{G['plunge']:.0f}")
+                for xx, yy in ((ix1, iy0), (ix1, iy1),
+                               (ix0, iy1), (ix0, iy0)):
+                    L.append(f"G1 X{xx:.3f} Y{yy:.3f} "
                              f"F{G['feed']:.0f}")
-                    at_right = not at_right
                 up()
         for pts in self.engraves:
             rapid(pts[0][0] + ox, pts[0][1] + oy)
@@ -752,6 +775,7 @@ def build():
           f"(edge plunge = len - {t:.0f}), 8 lock screws, glue")
 
     pl = sheet_nest()
+    flip_spots(pl)
     sheet_layout(pl)
     sheet_files(pl)
 
@@ -804,11 +828,7 @@ def sheet_nest():
     xs2 = xs1 + rsa.w + gx         # side wall col 2
     xe = xs2 + rsa.w + gx          # end-wall col: 2 backs + 1 front
     xb1 = xe + rbw.w + gx          # big col 1
-    # big col 2 sits RIGHT of the flip-pin lane (the x=834.646 dog
-    # column): lane edge = hole radius + web + tool radius
-    fl = sh["flip"]
-    xb2 = fl["dogs"][0][0] + (fl["dog_d"] + fl["fit"]) / 2.0 \
-        + 3.0 + PARAMS["gcode"]["tool_d"] / 2.0
+    xb2 = xb1 + lid.w + gx         # big col 2
     y2 = ey + rsa.h + gy           # side wall row 2
     yb2 = ey + lid.h + gy          # bottoms above lids
     yt = yb2 + bot.h + gy          # top band over the big cols
@@ -819,6 +839,52 @@ def sheet_nest():
             (lid, xb1, ey), (bot, xb1, yb2),
             (lid, xb2, ey), (bot, xb2, yb2),
             (fw, xb1 + 131.5, yt)]
+
+
+def flip_spots(pl):
+    """Pick the two flip-dog spots INSIDE nest waste (owner: no
+    more dog holes in the middle of parts). Scans the sheet for
+    points >= keepout_r+tool clear of every part, inside the
+    machine window, >= 30 from sheet edges; takes the farthest-
+    apart valid pair (needs min_sep for rotation stiffness).
+    Stores side-A bore positions in fl["dogs"] (the SOCKETS and
+    the physical holes sit at the MIRROR of these)."""
+    sh, G = PARAMS["sheet"], PARAMS["gcode"]
+    fl = sh["flip"]
+    fl["axis_x"] = (sh["w"] + fl["edge_standoff"]) / 2.0
+    A = fl["axis_x"]
+    wn = sh["win"]
+    clear = fl["keepout_r"] + G["tool_d"] / 2.0
+    boxes = [(ox, oy, ox + p.w, oy + p.h) for p, ox, oy in pl]
+    cands = []
+    y = 30.0
+    while y <= min(sh["h"] - 30.0, wn[2] - 12.0):
+        x = 30.0
+        while x <= min(sh["w"] - 30.0, wn[1] - 12.0):
+            ax = 2 * A - x          # side-A bore position
+            if 15.0 <= ax <= wn[1] - 12.0:
+                if all(x < b[0] - clear or x > b[2] + clear
+                       or y < b[1] - clear or y > b[3] + clear
+                       for b in boxes):
+                    cands.append((x, y))
+            x += 10.0
+        y += 10.0
+    best, bd = None, 0.0
+    import itertools
+    for a, b in itertools.combinations(cands, 2):
+        d = math.hypot(a[0] - b[0], a[1] - b[1])
+        if d > bd:
+            bd, best = d, (a, b)
+    if not best or bd < fl["min_sep"]:
+        raise SystemExit(f"*** flip_spots: no valid socket pair "
+                         f"(best sep {bd:.0f} < {fl['min_sep']:.0f})")
+    (s1, s2) = sorted(best, key=lambda p: (p[1], p[0]))
+    fl["sockets"] = (s1, s2)
+    fl["dogs"] = ((2 * A - s1[0], s1[1]), (2 * A - s2[0], s2[1]))
+    print(f"flip spots: sockets {s1[0]:.1f},{s1[1]:.1f} + "
+          f"{s2[0]:.1f},{s2[1]:.1f} (sep {bd:.0f}) - in waste, "
+          f"axis {A:.1f}, sheet seats {fl['edge_standoff']:.0f}mm "
+          f"shy of the left pins")
 
 
 def sheet_layout(pl):
@@ -841,25 +907,22 @@ def sheet_layout(pl):
                      f'fill="none" stroke="#c0169c" '
                      f'stroke-width="1.2"/>')
     fl = sh["flip"]
-    for hx, hy in fl["dogs"]:
-        L.append(f'<circle cx="{hx}" cy="{hy}" '
+    for sx, sy in fl["sockets"]:
+        L.append(f'<circle cx="{sx}" cy="{sy}" '
                  f'r="{fl["dog_d"] / 2}" fill="none" '
                  f'stroke="#c0169c" stroke-width="1.6"/>')
-        mx = 2 * fl["axis_x"] - hx
-        L.append(f'<circle cx="{mx}" cy="{hy}" '
-                 f'r="{fl["dog_d"] / 2}" fill="none" '
-                 f'stroke="#c0169c" stroke-width="0.8" '
-                 f'stroke-dasharray="4,3"/>')
-    L.append(f'<text x="{fl["dogs"][0][0] - 240}" '
-             f'y="{fl["dogs"][0][1] - 16}" font-size="16" '
-             f'fill="#c0169c">3/4in flip holes (solid) - land on '
-             f'the dashed bed dogs after the flip</text>')
+    L.append(f'<text x="{fl["sockets"][0][0] - 120}" '
+             f'y="{fl["sockets"][0][1] - 16}" font-size="16" '
+             f'fill="#c0169c">3/4in flip holes + bed dogs - IN THE '
+             f'WASTE, never in a part</text>')
     L.append(f'<text x="0" y="{H + 45}" font-size="16" fill="#555">'
-             f'48 x 48 panel, TWO crates, no sawing. Short run: '
-             f'panel on the fence (d8 pins, magenta). Flip '
-             f'left-right onto the 3/4in dog + bottom fence; pull '
-             f'the LEFT fence pins (panel overhangs them). The nest '
-             f'is centered on the dog column.</text>')
+             f'48 x 48 panel, TWO crates, no sawing. BOTH fences '
+             f'stay in for both runs. Short run: panel hard on '
+             f'bottom + left pins. 04 cuts the sockets (sheet '
+             f'off). Flip left-right, bottom on the pins, slide '
+             f'to the dogs - the sheet seats '
+             f'{fl["edge_standoff"]:.0f}mm shy of the left pins.'
+             f'</text>')
     L.append("</svg>")
     with open(os.path.join(OUT, "sheet_layout.svg"), "w") as f:
         f.write("\n".join(L) + "\n")
@@ -900,6 +963,33 @@ def _clear_hole(C, hx, hy, ro, zf, G):
     up()
 
 
+def write_flip_sockets():
+    """04_cut_flip_sockets - bores the two 3/4in dog SOCKETS at the
+    mirror column, TODAY, in G55: run with the SHEET OFF the bed,
+    then drop dogs in these fresh sockets and flip onto them.
+    Registration cut in the same session it is used is immune to
+    any machine-home drift between days (owner hit a 1.5in shift
+    between the grid day and the sheet day). Z0 = board top, so
+    the slat surface is at -t; sockets go 15 below the slats."""
+    P, G = PARAMS, PARAMS["gcode"]
+    fl = P["sheet"]["flip"]
+    A = fl["axis_x"]
+    ro = (fl["dog_d"] - G["tool_d"]) / 2.0
+    zf = -(P["t"] + 15.0)
+    C = _nc_ctx("cut_flip_sockets",
+                "SHEET OFF THE BED. Bores 2 dog sockets at the "
+                "mirror column in TODAY's coords - then dogs in, "
+                "sheet holes onto dogs, run the long run. Re-run "
+                "any day; it self-heals home drift.")
+    for hx, hy in fl["dogs"]:
+        _clear_hole(C, 2 * A - hx, hy, ro, zf, G)
+    C["L"] += ["M5"] + PARK + ["M30"]
+    with open(os.path.join(OUT, "cut_flip_sockets.nc"), "w") as f:
+        f.write("\n".join(C["L"]) + "\n")
+    print("flip sockets -> cut_flip_sockets.nc (mirror column, "
+          f"x={2*A-fl['dogs'][0][0]:.1f})")
+
+
 def sheet_files(pl):
     """Short run, long run, done - TWO-PIN flip on the bed's own
     dog grid (owner: pins to flip on, good registration): the SHORT
@@ -919,12 +1009,10 @@ def sheet_files(pl):
 
     C = _nc_ctx("sheet_short_run",
                 "SHORT RUN - full 48x48 panel, future BOTTOM "
-                "face up: LEFT fence pins OUT, bottom edge on the "
-                "bottom fence, left edge 17mm (+-4) past the left "
-                "pin line. Bores 2 3/4in flip holes over bed dog "
-                "holes + the 4 grips mirrored. Flip left-right "
-                "onto 2 dogs in the LEFT column (y 50.8 + 965.2), "
-                "run the long run.")
+                "face up: hard on BOTTOM + LEFT fence pins (both "
+                "stay in). Bores 2 flip holes (land in waste) + "
+                "grips + insert bores, all mirrored. Then flip "
+                "left-right onto the 04 sockets' dogs.")
     L, rapid, up = C["L"], C["rapid"], C["up"]
     fl = sh["flip"]
     ro = (fl["dog_d"] + fl["fit"] - G["tool_d"]) / 2.0
@@ -995,12 +1083,12 @@ def sheet_files(pl):
         f.write("\n".join(C2["L"]) + "\n")
 
     C = _nc_ctx("sheet_long_run",
-                "LONG RUN - panel flipped onto the two 3/4in "
-                "dogs (LEFT dog column, holes y 50.8 + 965.2; left "
-                "fence pins stay OUT), cut face up: all features "
-                "for both crates, then all outlines on snap-out "
-                "tabs. Brad the waste first; dog stick-up <= 5 "
-                "above the panel top.")
+                "LONG RUN - panel flipped left-right onto the 2 "
+                "dogs in the 04 sockets, bottom edge on the "
+                "bottom pins, left edge lands ~3mm shy of the "
+                "left pins (ALL pins stay in). All features, "
+                "then outlines on snap-out tabs. Raptor the "
+                "waste webs first.")
     for p, ox, oy in pl:
         C["L"].append(f"(==== {p.name} @ {ox:.0f},{oy:.0f} "
                       f"features ====)")

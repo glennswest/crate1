@@ -1,5 +1,14 @@
 # Changelog
 
+## [v0.18.0] — 2026-11-23
+
+### Changed
+- **BREAKING (sheet workflow):** flip spots searched into nest
+  waste, mirror axis (w+3)/2 so both fences stay in, 04 cuts
+  sockets fresh each sheet; long-axis pocket raster + wall finish
+  laps. Includes the 04_cut_flip_sockets writer (crate2 v0.17).
+  Matches crate2 v0.18.0.
+
 ## [v0.16.1] — 2026-11-19
 
 ### Fixed

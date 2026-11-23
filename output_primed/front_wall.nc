@@ -1,4 +1,4 @@
-(front_wall - crate1 v0.16.1)
+(front_wall - crate1 v0.18.0)
 (front wall 331.7 x 123.9 - SHORT: its top edge is the lid groove bottom, the lid slides in)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)
@@ -29,6 +29,14 @@ G1 Y11.975 F1800
 G1 X336.525 F1800
 G1 Y13.275 F1800
 G1 X-4.825 F1800
+G0 Z6.00
+(pocket wall finish lap)
+G0 X-4.825 Y7.175
+G1 Z-6.000 F500
+G1 X336.525 Y7.175 F1800
+G1 X336.525 Y13.275 F1800
+G1 X-4.825 Y13.275 F1800
+G1 X-4.825 Y7.175 F1800
 G0 Z6.00
 G0 X0.000 Y32.000
 G1 Z-0.500 F500

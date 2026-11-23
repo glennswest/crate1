@@ -1,4 +1,4 @@
-(front_wall_grip - crate1 v0.16.1)
+(front_wall_grip - crate1 v0.18.0)
 (hand grip pre-op - OUTER FACE UP: run on the blank BEFORE the wall file, then flip the bla)
 (MASSO / ISO; single d6.35 end mill; units mm; Z0 = STOCK TOP)
 (SAFE START: full Z retract, XY move, only then Z down)
@@ -57,6 +57,14 @@ G1 Y71.775 F1800
 G1 X119.025 F1800
 G1 Y73.825 F1800
 G1 X212.675 F1800
+G0 Z6.00
+(pocket wall finish lap)
+G0 X119.025 Y50.175
+G1 Z-7.000 F500
+G1 X212.675 Y50.175 F1800
+G1 X212.675 Y73.825 F1800
+G1 X119.025 Y73.825 F1800
+G1 X119.025 Y50.175 F1800
 G0 Z6.00
 M5
 G53 Z0
