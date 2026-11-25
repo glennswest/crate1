@@ -30,7 +30,7 @@ glennswest/thetable + benchbox.
 import math
 import os
 
-VERSION = "0.24.0"
+VERSION = "0.24.1"
 
 PARAMS = {
     "t": 11.95,             # MACHINE-MEASURED 2026-11-19 (DRO 0.4705 in
@@ -137,7 +137,7 @@ PARAMS = {
                                     457.2, 660.4, 762.0, 863.6,
                                     965.2, 1066.8)}},
     "engrave_d": 0.5,       # Kreg centerline ticks
-    "gcode": {"tool_d": 6.35, "feed": 1800.0, "plunge": 500.0,
+    "gcode": {"tool_d": 6.35, "feed": 2500.0, "plunge": 500.0,
               "engrave_feed": 1200.0, "rpm": 18000, "stepdown": 4.0,
               # overcut 1.3 (0.2 and 0.8 both skinned on this
               # lightweight ply - thickness swings ~+1 over the

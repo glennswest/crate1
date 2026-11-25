@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.24.1] — 2026-11-24
+
+### Changed
+- **perf:** cutting feed 1800 -> 2500 mm/min (chipload 0.05 ->
+  0.07 per tooth at 18k/2F): real chips instead of rubbing - runs
+  cooler, preserves bit edge life. Owner-approved.
+
 ## [v0.24.0] — 2026-11-23
 
 ### Changed
